@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abituriyent yöriqnomasi — OTM qabul ballari va yönalişlar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+          },
+          colors: {
+            base: '#0B0E14',
+            surface: '#121620',
+            elevated: '#171C28',
+            line: '#222A3A',
+            accent: {
+              400: '#60A5FA',
+              500: '#3B82F6',
+              600: '#2563EB',
+              700: '#1D4ED8'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #0B0E14;
+      color: #F3F4F6;
+      -webkit-font-smoothing: antialiased;
+      color-scheme: dark;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Dark custom select arrow & options */
+    select option {
+      background-color: #121620;
+      color: #F3F4F6;
+    }
+
+    /* Custom range slider for dark mode */
+    input[type="range"].score-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #222A3A;
+      outline: none;
+    }
+
+    input[type="range"].score-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #3B82F6;
+      border: 3px solid #0B0E14;
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.5), 0 2px 6px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"].score-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.08);
+    }
+
+    input[type="range"].score-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #3B82F6;
+      border: 3px solid #0B0E14;
+      cursor: pointer;
+    }
+
+    /* Subtle dark scrollbars */
+    .thin-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: #2A3346;
+      border-radius: 999px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb:hover {
+      background: #3B465E;
+    }
+
+    @media print {
+      header, nav#bottomNav, #statusBanner, #toastContainer, .no-print {
+        display: none !important;
+      }
+      body, html {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+      }
+      #savedModal {
+        position: static !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      #savedModalPanel {
+        background: #FFFFFF !important;
+        color: #111827 !important;
+        border: none !important;
+        box-shadow: none !important;
+        max-height: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-base text-gray-100 selection:bg-accent-600/30 selection:text-white">
+
+  <!-- Minimal Top Header -->
+  <header class="sticky top-0 z-30 bg-base/85 backdrop-blur-xl border-b border-line">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-accent-600/15 border border-accent-500/30 text-accent-400 flex items-center justify-center shrink-0">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-semibold text-white leading-tight truncate" style="color:#F3F4F6">
+            Abituriyent yöriqnomasi
+          </h1>
+          <p class="text-[11px] sm:text-xs text-gray-400 truncate">
+            Maktab maslahatçisi Rahmatjon Bekimmatov
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="datasetMeta" class="hidden md:inline-flex items-center px-2.5 py-1 text-[11px] text-gray-400 bg-surface border border-line rounded-lg tabular-nums">
+          Yuklanmoqda...
+        </span>
+
+        <button id="openCalcBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-200 bg-surface border border-line rounded-lg hover:bg-elevated hover:border-gray-700 transition-colors" title="DTM ball kalkulyatori">
+          <i data-lucide="calculator" class="w-4 h-4 text-gray-400"></i>
+          <span class="hidden sm:inline">Kalkulyator</span>
+        </button>
+
+        <button id="openSavedBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-200 bg-surface border border-line rounded-lg hover:bg-elevated hover:border-gray-700 transition-colors">
+          <i data-lucide="bookmark" class="w-4 h-4 text-accent-400"></i>
+          <span class="hidden sm:inline">Tanlovim</span>
+          <span id="savedCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[11px] font-semibold rounded-full bg-accent-500/20 text-accent-400 tabular-nums">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fallback / Connection Status Banner -->
+  <div id="statusBanner" class="hidden border-b border-amber-500/25 bg-amber-500/10">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-200">
+      <div class="flex items-center gap-2">
+        <i data-lucide="alert-circle" class="w-4 h-4 text-amber-400 shrink-0"></i>
+        <span id="statusBannerText">GitHub bazasiga ulanişda muammo yuz berdi.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="retryFetchBtn" type="button" class="px-2.5 py-1 rounded-md bg-surface border border-amber-500/30 text-amber-200 font-medium hover:bg-elevated transition-colors">
+          Qayta uriniş
+        </button>
+        <label class="px-2.5 py-1 rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-100 font-medium hover:bg-amber-500/30 transition-colors cursor-pointer">
+          JSON fayl yuklaş
+          <input id="localJsonInput" type="file" accept=".json,application/json" class="hidden">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Viewport -->
+  <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-6 pt-5 pb-28">
+
+    <!-- Loading Indicator -->
+    <div id="loadingState" class="bg-surface border border-line rounded-2xl p-12 text-center space-y-3 my-4">
+      <div class="w-8 h-8 border-2 border-accent-500 border-t-transparent rounded-full animate-spin mx-auto"></div>
+      <p class="text-sm font-medium text-gray-200">Oliygohlar bazasi yuklanmoqda...</p>
+      <p class="text-xs text-gray-500">Yönalişlar va ötiş ballari tayyorlanmoqda.</p>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: ASOSIY (Yil, Hudud, OTM, Ta'lim şakli -> Çiroyli jadval)       -->
+    <!-- ===================================================================== -->
+    <section id="viewHome" class="hidden space-y-5">
+      <div class="bg-surface border border-line rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-semibold text-gray-100">Oliygoh va yönalişlar jadvali</h2>
+            <p class="text-xs text-gray-400 mt-0.5">Yil, hudud, OTM va ta'lim şaklini tanlab ötiş ballarini körişingiz mumkin.</p>
+          </div>
+          <button id="homeResetBtn" type="button" class="text-xs font-medium text-accent-400 hover:text-accent-300 transition-colors">
+            Filtrlarni tozalaş
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="homeYear" class="block text-xs font-medium text-gray-400 mb-1.5">Qabul yili</label>
+            <select id="homeYear" class="w-full h-10 px-3 text-sm bg-base border border-line rounded-xl text-gray-100 focus:outline-none focus:border-accent-500 transition-colors"></select>
+          </div>
+          <div>
+            <label for="homeRegion" class="block text-xs font-medium text-gray-400 mb-1.5">Hudud</label>
+            <select id="homeRegion" class="w-full h-10 px-3 text-sm bg-base border border-line rounded-xl text-gray-100 focus:outline-none focus:border-accent-500 transition-colors">
+              <option value="">Barcha hududlar</option>
+            </select>
+          </div>
+          <div>
+            <label for="homeOtm" class="block text-xs font-medium text-gray-400 mb-1.5">Oliy ta'lim muassasasi (OTM)</label>
+            <select id="homeOtm" class="w-full h-10 px-3 text-sm bg-base border border-line rounded-xl text-gray-100 focus:outline-none focus:border-accent-500 transition-colors">
+              <option value="">Barcha OTMlar</option>
+            </select>
+          </div>
+          <div>
+            <label for="homeForm" class="block text-xs font-medium text-gray-400 mb-1.5">Ta'lim şakli</label>
+            <select id="homeForm" class="w-full h-10 px-3 text-sm bg-base border border-line rounded-xl text-gray-100 focus:outline-none focus:border-accent-500 transition-colors">
+              <option value="">Barcha şakllar</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-1">
+        <div class="flex items-center gap-3">
+          <span id="homeCountLabel" class="text-xs sm:text-sm text-gray-400 tabular-nums">0 ta yönaliş</span>
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <div class="relative flex-1 sm:w-64">
+            <i data-lucide="search" class="w-4 h-4 text-gray-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="homeQuickSearch" type="text" placeholder="Jadval içidan izlaş..." class="w-full h-9 pl-9 pr-3 text-xs sm:text-sm bg-surface border border-line rounded-xl text-gray-100 placeholder:text-gray-500 focus:outline-none focus:border-accent-500">
+          </div>
+          <select id="homeSort" class="h-9 px-2.5 text-xs bg-surface border border-line rounded-xl text-gray-200 focus:outline-none focus:border-accent-500">
+            <option value="grant_desc">Grant: yuqoridan</option>
+            <option value="grant_asc">Grant: pastdan</option>
+            <option value="kontrakt_desc">Kontrakt: yuqoridan</option>
+            <option value="kontrakt_asc">Kontrakt: pastdan</option>
+            <option value="dir_asc">Yönaliş (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Clean Dark Table -->
+      <div class="bg-surface border border-line rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-elevated/70 border-b border-line text-[11px] font-medium text-gray-400">
+                <th class="py-3.5 px-4">Yönaliş va şifr</th>
+                <th class="py-3.5 px-3">Oliygoh va hudud</th>
+                <th class="py-3.5 px-3">Fanlar majmuasi</th>
+                <th class="py-3.5 px-3 whitespace-nowrap">Şakl / Til</th>
+                <th class="py-3.5 px-3 text-right whitespace-nowrap">Grant</th>
+                <th class="py-3.5 px-3 text-right whitespace-nowrap">Kontrakt</th>
+                <th class="py-3.5 px-4 text-right whitespace-nowrap">Tanlov</th>
+              </tr>
+            </thead>
+            <tbody id="homeTableBody" class="divide-y divide-line/80 text-sm"></tbody>
+          </table>
+        </div>
+
+        <div id="homeEmptyState" class="hidden py-12 px-4 text-center space-y-2">
+          <p class="text-sm font-medium text-gray-200">Tanlangan parametrlar böyiça ma'lumot topilmadi</p>
+          <p class="text-xs text-gray-500">Boşqa hudud, OTM yoki ta'lim şaklini tanlab köring.</p>
+        </div>
+
+        <!-- Home Pagination -->
+        <div id="homePagination" class="hidden px-4 py-3 border-t border-line bg-elevated/40 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <span id="homePagInfo" class="text-gray-400 tabular-nums"></span>
+          <div class="flex items-center gap-1.5">
+            <button id="homePrevBtn" type="button" class="px-3 py-1.5 rounded-lg bg-surface border border-line text-gray-200 hover:bg-elevated disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+              Oldingi
+            </button>
+            <span id="homePageBadge" class="px-2.5 py-1.5 text-gray-300 font-medium tabular-nums">1 / 1</span>
+            <button id="homeNextBtn" type="button" class="px-3 py-1.5 rounded-lg bg-surface border border-line text-gray-200 hover:bg-elevated disabled:opacity-35 disabled:cursor-not-allowed transition-colors">
+              Keyingi
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: KENGAYTIRILGAN QIDIRUV                                        -->
+    <!-- ===================================================================== -->
+    <section id="viewAdvanced" class="hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-semibold text-gray-100">Kengaytirilgan qidiruv</h2>
+          <p class="text-xs text-gray-400 mt-0.5">Barcha mezonlar böyiça çuqur filtrlaş, OTMlar kesimida guruhlaş va statistika.</p>
+        </div>
+        <button id="advMobileFilterBtn" type="button" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-accent-600 rounded-xl hover:bg-accent-700 transition-colors">
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+          <span>Filtrlar</span>
+          <span id="advFilterCountBadge" class="hidden px-1.5 py-0.2 rounded-full bg-white/20 text-[11px] tabular-nums">0</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-5 items-start">
+        <!-- Mobile Backdrop -->
+        <div id="advBackdrop" class="fixed inset-0 z-40 bg-black/60 backdrop-blur-[2px] hidden lg:hidden"></div>
+
+        <!-- Collapsible / Sticky Filter Sidebar -->
+        <aside id="advSidebar" class="fixed inset-y-0 left-0 z-50 w-[310px] max-w-[88vw] bg-surface lg:bg-transparent lg:static lg:z-auto lg:w-[295px] lg:shrink-0 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col lg:block">
+          <div class="h-full lg:h-auto lg:sticky lg:top-20 bg-surface border-r lg:border border-line lg:rounded-2xl flex flex-col max-h-screen lg:max-h-[calc(100vh-8.5rem)]">
+            <div class="px-4 py-3.5 border-b border-line flex items-center justify-between shrink-0">
+              <span class="text-xs font-semibold text-gray-200 flex items-center gap-1.5">
+                <i data-lucide="filter" class="w-3.5 h-3.5 text-accent-400"></i>
+                Filtrlar paneli
+              </span>
+              <div class="flex items-center gap-2">
+                <button id="advResetBtn" type="button" class="text-xs font-medium text-accent-400 hover:text-accent-300">
+                  Tozalaş
+                </button>
+                <button id="advCloseDrawerBtn" type="button" class="lg:hidden p-1 rounded-md text-gray-400 hover:bg-elevated" aria-label="Yopiş">
+                  <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="p-4 space-y-4 overflow-y-auto thin-scroll flex-1 text-xs">
+              <!-- Search -->
+              <div>
+                <label for="advSearch" class="block font-medium text-gray-400 mb-1.5">Kalit söz yoki şifr</label>
+                <div class="relative">
+                  <i data-lucide="search" class="w-3.5 h-3.5 text-gray-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input id="advSearch" type="text" placeholder="OTM, yönaliş, şifr..." class="w-full h-9 pl-8 pr-3 text-xs bg-base border border-line rounded-xl text-gray-100 placeholder:text-gray-500 focus:outline-none focus:border-accent-500">
+                </div>
+              </div>
+
+              <!-- Year -->
+              <div>
+                <span class="block font-medium text-gray-400 mb-1.5">Qabul yili</span>
+                <div id="advYearPills" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <!-- OTM Type -->
+              <div>
+                <span class="block font-medium text-gray-400 mb-1.5">OTM turi</span>
+                <div id="advOtmTypePills" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <!-- Regions Multi-select -->
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="font-medium text-gray-400">Hududlar</span>
+                  <span id="advRegionCount" class="text-[11px] text-accent-400 hidden"></span>
+                </div>
+                <input id="advRegionSearch" type="text" placeholder="Hududni izlaş..." class="w-full h-8 px-2.5 mb-1.5 text-xs bg-base border border-line rounded-lg text-gray-200 placeholder:text-gray-500 focus:outline-none focus:border-accent-500">
+                <div id="advRegionList" class="max-h-36 overflow-y-auto thin-scroll space-y-1 pr-1"></div>
+              </div>
+
+              <!-- Specific OTM -->
+              <div>
+                <label for="advOtmSelect" class="block font-medium text-gray-400 mb-1.5">Muayyan oliygoh</label>
+                <select id="advOtmSelect" class="w-full h-9 px-2.5 text-xs bg-base border border-line rounded-xl text-gray-100 focus:outline-none focus:border-accent-500">
+                  <option value="">Barcha oliygohlar</option>
+                </select>
+              </div>
+
+              <!-- Subject Block -->
+              <div>
+                <label for="advBlockSelect" class="block font-medium text-gray-400 mb-1.5">Fanlar majmuasi</label>
+                <select id="advBlockSelect" class="w-full h-9 px-2.5 text-xs bg-base border border-line rounded-xl text-gray-100 focus:outline-none focus:border-accent-500">
+                  <option value="">Barcha fan bloklari</option>
+                </select>
+              </div>
+
+              <!-- Single Subject -->
+              <div>
+                <label for="advSingleSubSelect" class="block font-medium text-gray-400 mb-1.5">Alohida fan (istalgan biri)</label>
+                <select id="advSingleSubSelect" class="w-full h-9 px-2.5 text-xs bg-base border border-line rounded-xl text-gray-100 focus:outline-none focus:border-accent-500">
+                  <option value="">Istalgan fan</option>
+                </select>
+              </div>
+
+              <!-- Study Forms -->
+              <div>
+                <span class="block font-medium text-gray-400 mb-1.5">Ta'lim şakli</span>
+                <div id="advFormPills" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <!-- Languages -->
+              <div>
+                <span class="block font-medium text-gray-400 mb-1.5">Ta'lim tili</span>
+                <div id="advLangPills" class="flex flex-wrap gap-1.5"></div>
+              </div>
+
+              <!-- Maqsadli -->
+              <div>
+                <label for="advMaqsadli" class="block font-medium text-gray-400 mb-1.5">Maqsadli qabul</label>
+                <select id="advMaqsadli" class="w-full h-9 px-2.5 text-xs bg-base border border-line rounded-xl text-gray-100 focus:outline-none focus:border-accent-500">
+                  <option value="all">Barchasi (oddiy va maqsadli)</option>
+                  <option value="regular">Faqat oddiy qabul</option>
+                  <option value="only">Faqat maqsadli qabul</option>
+                </select>
+              </div>
+
+              <!-- Grant only -->
+              <label class="flex items-center gap-2 cursor-pointer select-none pt-1">
+                <input id="advGrantOnly" type="checkbox" class="w-4 h-4 rounded border-line bg-base text-accent-500 focus:ring-accent-500">
+                <span class="text-gray-300">Faqat granti mavjud yönalişlar</span>
+              </label>
+
+              <!-- Min/Max Scores -->
+              <div class="pt-3 border-t border-line space-y-3">
+                <div>
+                  <span class="block font-medium text-gray-400 mb-1.5">Grant bali oraliği</span>
+                  <div class="grid grid-cols-2 gap-2">
+                    <input id="advMinGrant" type="number" min="0" max="189" step="0.1" placeholder="Dan" class="w-full h-8 px-2.5 tabular-nums bg-base border border-line rounded-lg text-gray-100 placeholder:text-gray-500 focus:outline-none focus:border-accent-500">
+                    <input id="advMaxGrant" type="number" min="0" max="189" step="0.1" placeholder="Gaça" class="w-full h-8 px-2.5 tabular-nums bg-base border border-line rounded-lg text-gray-100 placeholder:text-gray-500 focus:outline-none focus:border-accent-500">
+                  </div>
+                </div>
+                <div>
+                  <span class="block font-medium text-gray-400 mb-1.5">Kontrakt bali oraliği</span>
+                  <div class="grid grid-cols-2 gap-2">
+                    <input id="advMinKontrakt" type="number" min="0" max="189" step="0.1" placeholder="Dan" class="w-full h-8 px-2.5 tabular-nums bg-base border border-line rounded-lg text-gray-100 placeholder:text-gray-500 focus:outline-none focus:border-accent-500">
+                    <input id="advMaxKontrakt" type="number" min="0" max="189" step="0.1" placeholder="Gaça" class="w-full h-8 px-2.5 tabular-nums bg-base border border-line rounded-lg text-gray-100 placeholder:text-gray-500 focus:outline-none focus:border-accent-500">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Advanced Results Column -->
+        <div class="flex-1 min-w-0 w-full space-y-4">
+          <div class="bg-surface border border-line rounded-2xl p-3 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+              <div class="inline-flex bg-base p-1 rounded-xl border border-line" role="tablist">
+                <button type="button" data-adv-subtab="list" class="adv-subtab-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-elevated text-gray-100 transition-colors">
+                  Yönalişlar
+                </button>
+                <button type="button" data-adv-subtab="grouped" class="adv-subtab-btn px-3 py-1.5 text-xs font-medium rounded-lg text-gray-400 hover:text-gray-200 transition-colors">
+                  OTMlar kesimida
+                </button>
+                <button type="button" data-adv-subtab="stats" class="adv-subtab-btn px-3 py-1.5 text-xs font-medium rounded-lg text-gray-400 hover:text-gray-200 transition-colors">
+                  Statistika
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="advCountLabel" class="text-xs text-gray-400 tabular-nums mr-1">0 ta yönaliş</span>
+                <select id="advSort" class="h-8 px-2.5 text-xs bg-base border border-line rounded-lg text-gray-200 focus:outline-none focus:border-accent-500">
+                  <option value="grant_desc">Grant: yuqoridan</option>
+                  <option value="grant_asc">Grant: pastdan</option>
+                  <option value="kontrakt_desc">Kontrakt: yuqoridan</option>
+                  <option value="kontrakt_asc">Kontrakt: pastdan</option>
+                  <option value="otm_asc">OTM nomi (A–Z)</option>
+                  <option value="dir_asc">Yönaliş nomi (A–Z)</option>
+                </select>
+                <div id="advLayoutToggle" class="inline-flex border border-line rounded-lg overflow-hidden bg-base">
+                  <button id="advCardsBtn" type="button" class="px-2 py-1.5 text-gray-100 bg-elevated" title="Karta körinişi" aria-label="Karta körinişi">
+                    <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button id="advTableBtn" type="button" class="px-2 py-1.5 text-gray-500 hover:text-gray-300" title="Jadval körinişi" aria-label="Jadval körinişi">
+                    <i data-lucide="list" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="advActiveChips" class="hidden flex flex-wrap items-center gap-1.5 pt-2 border-t border-line"></div>
+          </div>
+
+          <!-- Subtab: List -->
+          <div id="advListWrap" class="space-y-4">
+            <div id="advCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            <div id="advTableBox" class="hidden bg-surface border border-line rounded-2xl overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-elevated/70 border-b border-line text-[11px] font-medium text-gray-400">
+                      <th class="py-3 px-3.5">Yönaliş va OTM</th>
+                      <th class="py-3 px-3">Fanlar</th>
+                      <th class="py-3 px-3 whitespace-nowrap">Şakl / Til</th>
+                      <th class="py-3 px-3 text-right">Grant</th>
+                      <th class="py-3 px-3 text-right">Kontrakt</th>
+                      <th class="py-3 px-3 text-right">Tanlov</th>
+                    </tr>
+                  </thead>
+                  <tbody id="advTableBody" class="divide-y divide-line/80 text-sm"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div id="advEmptyState" class="hidden bg-surface border border-line rounded-2xl p-10 text-center space-y-2.5">
+              <p class="text-sm font-medium text-gray-200">Mos yönaliş topilmadi</p>
+              <p class="text-xs text-gray-500">Ayrim filtrlarni yumşating yoki tozalaş tugmasini bosing.</p>
+              <button id="advEmptyResetBtn" type="button" class="px-3.5 py-2 text-xs font-medium text-white bg-accent-600 rounded-xl hover:bg-accent-700">
+                Filtrlarni tozalaş
+              </button>
+            </div>
+
+            <div id="advPagination" class="hidden flex flex-wrap items-center justify-between gap-3 bg-surface border border-line rounded-2xl px-4 py-3 text-xs">
+              <span id="advPagInfo" class="text-gray-400 tabular-nums"></span>
+              <div class="flex items-center gap-1.5">
+                <button id="advPrevBtn" type="button" class="px-3 py-1.5 rounded-lg bg-base border border-line text-gray-200 hover:bg-elevated disabled:opacity-35">Oldingi</button>
+                <span id="advPageBadge" class="px-2.5 py-1.5 text-gray-300 font-medium tabular-nums">1 / 1</span>
+                <button id="advNextBtn" type="button" class="px-3 py-1.5 rounded-lg bg-base border border-line text-gray-200 hover:bg-elevated disabled:opacity-35">Keyingi</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab: Grouped by OTM -->
+          <div id="advGroupedWrap" class="hidden space-y-3"></div>
+
+          <!-- Subtab: Statistics -->
+          <div id="advStatsWrap" class="hidden space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="bg-surface border border-line rounded-2xl p-4">
+                <p class="text-xs text-gray-400">Topilgan yönalişlar</p>
+                <p id="statTotalDirs" class="text-xl font-semibold text-gray-100 mt-1 tabular-nums">0</p>
+              </div>
+              <div class="bg-surface border border-line rounded-2xl p-4">
+                <p class="text-xs text-gray-400">Oliygohlar soni</p>
+                <p id="statTotalOtms" class="text-xl font-semibold text-gray-100 mt-1 tabular-nums">0</p>
+              </div>
+              <div class="bg-surface border border-line rounded-2xl p-4">
+                <p class="text-xs text-gray-400">Örtaça grant bali</p>
+                <p id="statAvgGrant" class="text-xl font-semibold text-emerald-400 mt-1 tabular-nums">—</p>
+              </div>
+              <div class="bg-surface border border-line rounded-2xl p-4">
+                <p class="text-xs text-gray-400">Örtaça kontrakt bali</p>
+                <p id="statAvgKontrakt" class="text-xl font-semibold text-accent-400 mt-1 tabular-nums">—</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="bg-surface border border-line rounded-2xl p-4">
+                <h3 class="text-xs font-semibold text-gray-200 mb-3">Hududlar böyiça yönalişlar (top 10)</h3>
+                <div class="relative h-72">
+                  <canvas id="regionChart"></canvas>
+                </div>
+              </div>
+              <div class="bg-surface border border-line rounded-2xl p-4">
+                <h3 class="text-xs font-semibold text-gray-200 mb-3">Ta'lim şakli kesimida taqsimot</h3>
+                <div class="relative h-72">
+                  <canvas id="formChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-surface border border-line rounded-2xl p-4">
+              <h3 class="text-xs font-semibold text-gray-200 mb-3">Ötiş ballari taqsimoti (grant va kontrakt)</h3>
+              <div class="relative h-64">
+                <canvas id="scoreDistChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: MENGA MOS OTM TOPIŞ (Fan bloki + Ball + Ixtiyoriy parametrlar) -->
+    <!-- ===================================================================== -->
+    <section id="viewMatch" class="hidden space-y-5">
+      <div class="bg-surface border border-line rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-semibold text-gray-100">Menga mos OTM topiş</h2>
+            <p class="text-xs sm:text-sm text-gray-400 mt-0.5">Fan blokingizni tanlang va kutilayotgan balingizni kiriting — qaysi yönalişlarga kirişingizni hisoblab beramiz.</p>
+          </div>
+          <button id="matchCalcShortcut" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-accent-400 bg-accent-500/10 border border-accent-500/25 rounded-lg hover:bg-accent-500/20 transition-colors">
+            <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+            <span>Ballni hisoblaş</span>
+          </button>
+        </div>
+
+        <!-- Primary 2 Steps: Subject Block + Score -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+          <div class="md:col-span-5">
+            <label for="matchBlockSelect" class="block text-xs font-medium text-gray-300 mb-1.5">
+              1. Fanlar majmuasi (blok)
+            </label>
+            <select id="matchBlockSelect" class="w-full h-11 px-3.5 text-sm bg-base border border-line rounded-xl text-gray-100 focus:outline-none focus:border-accent-500">
+              <option value="">Barcha fan bloklari</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-4">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="matchScoreInput" class="text-xs font-medium text-gray-300">2. Töplagan balingiz (0 – 189)</label>
+              <button id="matchClearScoreBtn" type="button" class="hidden text-xs text-gray-400 hover:text-gray-200">Tozalaş</button>
+            </div>
+            <div class="flex items-center gap-3">
+              <input id="matchScoreInput" type="number" min="0" max="189" step="0.1" placeholder="Mas: 138.5" class="w-28 h-11 px-3 text-sm font-semibold tabular-nums bg-base border border-line rounded-xl text-gray-100 placeholder:text-gray-500 focus:outline-none focus:border-accent-500 shrink-0">
+              <input id="matchScoreRange" type="range" min="0" max="189" step="0.5" value="0" class="score-slider flex-1" aria-label="Ball slayderi">
+            </div>
+          </div>
+
+          <div class="md:col-span-3">
+            <label for="matchModeSelect" class="block text-xs font-medium text-gray-300 mb-1.5">Kiriş turi</label>
+            <select id="matchModeSelect" class="w-full h-11 px-3 text-sm bg-base border border-line rounded-xl text-gray-100 focus:outline-none focus:border-accent-500">
+              <option value="all">Barcha kiradiganlar</option>
+              <option value="grant">Faqat grant</option>
+              <option value="kontrakt">Faqat kontrakt</option>
+              <option value="near">Yaqinlar (+5 ball)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Popular Quick Blocks -->
+        <div id="matchPopularBlocks" class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-xs text-gray-500 mr-1">Ommabop bloklar:</span>
+        </div>
+
+        <!-- Collapsible Optional Parameters -->
+        <div class="pt-3 border-t border-line">
+          <button id="toggleOptionalBtn" type="button" class="inline-flex items-center gap-2 text-xs font-medium text-gray-300 hover:text-white transition-colors">
+            <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-accent-400"></i>
+            <span>Xohişga köra qöşimça parametrlar</span>
+            <span id="optActiveCount" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-accent-500/20 text-accent-400 tabular-nums">0</span>
+            <i id="optChevron" data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-500 transition-transform"></i>
+          </button>
+
+          <div id="optionalParamsPanel" class="hidden mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div>
+              <label for="matchYear" class="block text-[11px] text-gray-400 mb-1">Qabul yili</label>
+              <select id="matchYear" class="w-full h-9 px-2.5 text-xs bg-base border border-line rounded-xl text-gray-100 focus:outline-none focus:border-accent-500"></select>
+            </div>
+            <div>
+              <label for="matchRegion" class="block text-[11px] text-gray-400 mb-1">Hudud</label>
+              <select id="matchRegion" class="w-full h-9 px-2.5 text-xs bg-base border border-line rounded-xl text-gray-100 focus:outline-none focus:border-accent-500">
+                <option value="">Barcha hududlar</option>
+              </select>
+            </div>
+            <div>
+              <label for="matchOtmType" class="block text-[11px] text-gray-400 mb-1">OTM turi</label>
+              <select id="matchOtmType" class="w-full h-9 px-2.5 text-xs bg-base border border-line rounded-xl text-gray-100 focus:outline-none focus:border-accent-500">
+                <option value="">Barcha turlar</option>
+              </select>
+            </div>
+            <div>
+              <label for="matchForm" class="block text-[11px] text-gray-400 mb-1">Ta'lim şakli</label>
+              <select id="matchForm" class="w-full h-9 px-2.5 text-xs bg-base border border-line rounded-xl text-gray-100 focus:outline-none focus:border-accent-500">
+                <option value="">Barcha şakllar</option>
+              </select>
+            </div>
+            <div>
+              <label for="matchLang" class="block text-[11px] text-gray-400 mb-1">Ta'lim tili</label>
+              <select id="matchLang" class="w-full h-9 px-2.5 text-xs bg-base border border-line rounded-xl text-gray-100 focus:outline-none focus:border-accent-500">
+                <option value="">Barcha tillar</option>
+              </select>
+            </div>
+            <div>
+              <label for="matchMaqsadli" class="block text-[11px] text-gray-400 mb-1">Maqsadli qabul</label>
+              <select id="matchMaqsadli" class="w-full h-9 px-2.5 text-xs bg-base border border-line rounded-xl text-gray-100 focus:outline-none focus:border-accent-500">
+                <option value="regular">Faqat oddiy qabul</option>
+                <option value="all">Barchasi (oddiy va maqsadli)</option>
+                <option value="only">Faqat maqsadli qabul</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Match Summary Cards (visible when score is set) -->
+        <div id="matchSummaryRow" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+          <button type="button" data-match-bucket="grant" class="match-bucket-btn text-left p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 hover:bg-emerald-500/15 transition-colors">
+            <span class="text-xs text-emerald-300 block">Grantga kiriş imkoni</span>
+            <strong id="matchGrantCnt" class="text-xl font-bold text-emerald-400 tabular-nums mt-0.5 block">0</strong>
+          </button>
+          <button type="button" data-match-bucket="kontrakt" class="match-bucket-btn text-left p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/25 hover:bg-blue-500/15 transition-colors">
+            <span class="text-xs text-blue-300 block">Kontraktga kiriş imkoni</span>
+            <strong id="matchKontraktCnt" class="text-xl font-bold text-blue-400 tabular-nums mt-0.5 block">0</strong>
+          </button>
+          <button type="button" data-match-bucket="near" class="match-bucket-btn text-left p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 hover:bg-amber-500/15 transition-colors">
+            <span class="text-xs text-amber-300 block">Yaqin yönalişlar (+5 ball)</span>
+            <strong id="matchNearCnt" class="text-xl font-bold text-amber-400 tabular-nums mt-0.5 block">0</strong>
+          </button>
+        </div>
+      </div>
+
+      <!-- Prompt before entering score -->
+      <div id="matchPromptState" class="bg-surface border border-dashed border-line rounded-2xl p-10 text-center space-y-2">
+        <div class="w-11 h-11 rounded-2xl bg-accent-500/10 text-accent-400 flex items-center justify-center mx-auto mb-1">
+          <i data-lucide="compass" class="w-5 h-5"></i>
+        </div>
+        <h3 class="text-sm sm:text-base font-semibold text-gray-200">Balingizni kiriting</h3>
+        <p class="text-xs sm:text-sm text-gray-400 max-w-md mx-auto">
+          Yuqorida fan blokingizni tanlab, töplagan yoki rejalashtirgan balingizni yozing — mos keladigan barcha OTM va yönalişlar darhol çiqadi.
+        </p>
+      </div>
+
+      <!-- Match Results -->
+      <div id="matchResultsWrap" class="hidden space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <span id="matchResultCount" class="text-xs sm:text-sm text-gray-400 tabular-nums">0 ta yönaliş</span>
+          <button id="matchResetAllBtn" type="button" class="text-xs text-accent-400 hover:text-accent-300">Qaytadan boşlaş</button>
+        </div>
+
+        <div id="matchCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+        <div id="matchEmptyState" class="hidden bg-surface border border-line rounded-2xl p-10 text-center space-y-2">
+          <p class="text-sm font-medium text-gray-200">Bu ball bilan mos yönaliş topilmadi</p>
+          <p class="text-xs text-gray-500">Kiriş turini "Yaqinlar (+5 ball)"ga ötkazing yoki qöşimça filtrlarni kengaytiring.</p>
+        </div>
+
+        <div id="matchPagination" class="hidden flex flex-wrap items-center justify-between gap-3 bg-surface border border-line rounded-2xl px-4 py-3 text-xs">
+          <span id="matchPagInfo" class="text-gray-400 tabular-nums"></span>
+          <div class="flex items-center gap-1.5">
+            <button id="matchPrevBtn" type="button" class="px-3 py-1.5 rounded-lg bg-base border border-line text-gray-200 hover:bg-elevated disabled:opacity-35">Oldingi</button>
+            <span id="matchPageBadge" class="px-2.5 py-1.5 text-gray-300 font-medium tabular-nums">1 / 1</span>
+            <button id="matchNextBtn" type="button" class="px-3 py-1.5 rounded-lg bg-base border border-line text-gray-200 hover:bg-elevated disabled:opacity-35">Keyingi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating / Docked Bottom Navigation Bar -->
+  <nav id="bottomNav" aria-label="Asosiy menyu" class="fixed bottom-0 inset-x-0 sm:bottom-4 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 z-40 bg-surface/95 backdrop-blur-xl border-t sm:border border-line sm:rounded-2xl shadow-2xl shadow-black/60">
+    <div class="max-w-md sm:max-w-none mx-auto px-2 py-2 grid grid-cols-3 gap-1 sm:gap-1.5 sm:min-w-[440px]">
+      <button type="button" data-nav="home" class="nav-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-3 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-medium transition-colors bg-accent-600 text-white">
+        <i data-lucide="table-2" class="w-4 h-4 shrink-0"></i>
+        <span>Asosiy</span>
+      </button>
+      <button type="button" data-nav="advanced" class="nav-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-3 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-medium transition-colors text-gray-400 hover:text-gray-200 hover:bg-elevated">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4 shrink-0"></i>
+        <span>Kengaytirilgan</span>
+      </button>
+      <button type="button" data-nav="match" class="nav-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-3 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-medium transition-colors text-gray-400 hover:text-gray-200 hover:bg-elevated">
+        <i data-lucide="compass" class="w-4 h-4 shrink-0"></i>
+        <span>Menga mos OTM</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
+    <div class="bg-surface rounded-2xl border border-line shadow-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-line flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <div id="detailBadges" class="flex flex-wrap items-center gap-1.5 mb-1.5"></div>
+          <h3 id="detailTitle" class="text-base sm:text-lg font-semibold text-gray-100 leading-snug"></h3>
+          <p id="detailOtm" class="text-xs sm:text-sm text-gray-400 mt-0.5"></p>
+        </div>
+        <button id="closeDetailBtn" type="button" class="p-1.5 rounded-lg text-gray-400 hover:bg-elevated hover:text-gray-200 shrink-0" aria-label="Yopiş">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="detailBody" class="p-5 overflow-y-auto thin-scroll space-y-5 text-sm"></div>
+      <div class="px-5 py-3.5 border-t border-line bg-elevated/40 flex flex-wrap items-center justify-between gap-2">
+        <button id="detailSaveBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-xl border transition-colors"></button>
+        <div id="detailLinks" class="flex items-center gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DTM Score Calculator Modal -->
+  <div id="calcModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
+    <div class="bg-surface rounded-2xl border border-line shadow-2xl w-full max-w-lg max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-semibold text-gray-100">DTM ball kalkulyatori</h3>
+          <p class="text-xs text-gray-400 mt-0.5">Töğri javoblar sonini kiriting — maksimal 189.0 ball</p>
+        </div>
+        <button id="closeCalcBtn" type="button" class="p-1.5 rounded-lg text-gray-400 hover:bg-elevated" aria-label="Yopiş">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto thin-scroll">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <label for="calcSub1" class="block text-sm font-medium text-gray-200">1-asosiy fan (3.1 ball)</label>
+              <span class="text-xs text-gray-500">0 dan 30 tagaça savol</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="calcSub1" type="number" min="0" max="30" value="25" class="w-20 h-9 px-2.5 text-sm font-semibold text-center tabular-nums bg-base border border-line rounded-lg text-gray-100">
+              <span id="calcSub1Pts" class="w-14 text-right text-xs font-medium text-gray-400 tabular-nums">77.5</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <label for="calcSub2" class="block text-sm font-medium text-gray-200">2-asosiy fan (2.1 ball)</label>
+              <span class="text-xs text-gray-500">0 dan 30 tagaça savol</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="calcSub2" type="number" min="0" max="30" value="22" class="w-20 h-9 px-2.5 text-sm font-semibold text-center tabular-nums bg-base border border-line rounded-lg text-gray-100">
+              <span id="calcSub2Pts" class="w-14 text-right text-xs font-medium text-gray-400 tabular-nums">46.2</span>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-line space-y-2.5">
+            <p class="text-xs font-medium text-gray-500">Majburiy fanlar (har biri 1.1 ball)</p>
+            <div class="flex items-center justify-between gap-3">
+              <label for="calcM1" class="text-sm text-gray-300">Ona tili (0–10)</label>
+              <div class="flex items-center gap-2">
+                <input id="calcM1" type="number" min="0" max="10" value="8" class="w-20 h-8 px-2 text-sm text-center tabular-nums bg-base border border-line rounded-lg text-gray-100">
+                <span id="calcM1Pts" class="w-14 text-right text-xs text-gray-400 tabular-nums">8.8</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <label for="calcM2" class="text-sm text-gray-300">Matematika (0–10)</label>
+              <div class="flex items-center gap-2">
+                <input id="calcM2" type="number" min="0" max="10" value="7" class="w-20 h-8 px-2 text-sm text-center tabular-nums bg-base border border-line rounded-lg text-gray-100">
+                <span id="calcM2Pts" class="w-14 text-right text-xs text-gray-400 tabular-nums">7.7</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <label for="calcM3" class="text-sm text-gray-300">Özbekiston tarixi (0–10)</label>
+              <div class="flex items-center gap-2">
+                <input id="calcM3" type="number" min="0" max="10" value="8" class="w-20 h-8 px-2 text-sm text-center tabular-nums bg-base border border-line rounded-lg text-gray-100">
+                <span id="calcM3Pts" class="w-14 text-right text-xs text-gray-400 tabular-nums">8.8</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-accent-500/10 border border-accent-500/25 rounded-xl p-4 flex items-center justify-between">
+          <div>
+            <p class="text-xs text-accent-400 font-medium">Jami hisoblangan ball</p>
+            <p class="text-xs text-gray-400 mt-0.5">Maksimal ball: 189.0</p>
+          </div>
+          <div id="calcTotalDisplay" class="text-2xl font-bold text-accent-400 tabular-nums">149.0</div>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 border-t border-line bg-elevated/40 flex items-center justify-end gap-2">
+        <button id="cancelCalcBtn" type="button" class="px-3.5 py-2 text-xs font-medium text-gray-300 bg-base border border-line rounded-xl hover:bg-elevated">
+          Bekor qiliş
+        </button>
+        <button id="applyCalcBtn" type="button" class="px-4 py-2 text-xs font-medium text-white bg-accent-600 rounded-xl hover:bg-accent-700">
+          Şu ball bilan OTM izlaş
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saved 5 Choices Modal -->
+  <div id="savedModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
+    <div id="savedModalPanel" class="bg-surface rounded-2xl border border-line shadow-2xl w-full max-w-3xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-semibold text-gray-100">Mening 5 ta tanlovim</h3>
+          <p class="text-xs text-gray-400 mt-0.5">Ustuvorlik tartibida 5 tagaça yönalişni saqlang va soliştiring</p>
+        </div>
+        <button id="closeSavedBtn" type="button" class="no-print p-1.5 rounded-lg text-gray-400 hover:bg-elevated" aria-label="Yopiş">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="savedModalBody" class="p-5 overflow-y-auto thin-scroll space-y-3"></div>
+      <div class="no-print px-5 py-3.5 border-t border-line bg-elevated/40 flex flex-wrap items-center justify-between gap-2">
+        <button id="clearSavedBtn" type="button" class="text-xs font-medium text-rose-400 hover:text-rose-300">
+          Röyxatni tozalaş
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="copySavedBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-gray-200 bg-base border border-line rounded-xl hover:bg-elevated">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>Nusxa oliş</span>
+          </button>
+          <button id="printSavedBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium text-white bg-accent-600 rounded-xl hover:bg-accent-700">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span>Çop etiş</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-20 sm:bottom-20 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DATA_URL = 'https://raw.githubusercontent.com/Bekimmatov/html/refs/heads/main/maktab26/otm/data.json';
+      const STORAGE_KEY = 'abituriyent_yoriqnoma_saved_v1';
+      const PAGE_SIZE = 24;
+
+      const FALLBACK_DATA = {
+        "Oliygohlar_Bazasi": [
+          {
+            "OTM turi": "Davlat OTM",
+            "OTM nomi": "Andijon davlat tibbiyot instituti",
+            "Hudud": "Andijon",
+            "Qabul yili": "2026",
+            "Ta'lim şakli": "Kunduzgi",
+            "Ta'lim tili": "Özbek",
+            "Yönaliş nomi": "Biotibbiyot muhandisligi",
+            "Yönaliş şifri": "60711100",
+            "Fanlar majmuasi": "Fizika, Matematika",
+            "Grant bali": "74.6",
+            "Kontrakt bali": "58.9",
+            "Manzil va aloqa": "Manzil: Andijon shahar, Yu.Otabekov köçasi, https://adti.uz",
+            "Manba havolasi": "https://oliygoh.uz/oliygohlar/andijon-davlat-tibbiyot-instituti"
+          },
+          {
+            "OTM turi": "Davlat OTM",
+            "OTM nomi": "Andijon davlat tibbiyot instituti",
+            "Hudud": "Andijon",
+            "Qabul yili": "2026",
+            "Ta'lim şakli": "Kunduzgi",
+            "Ta'lim tili": "Özbek",
+            "Yönaliş nomi": "Davolash ishi",
+            "Yönaliş şifri": "60910200",
+            "Fanlar majmuasi": "Biologiya, Kimyo",
+            "Grant bali": "187.4",
+            "Kontrakt bali": "186.6",
+            "Manzil va aloqa": "Manzil: Andijon shahar, Yu.Otabekov köçasi, https://adti.uz",
+            "Manba havolasi": "https://oliygoh.uz/oliygohlar/andijon-davlat-tibbiyot-instituti"
+          },
+          {
+            "OTM turi": "Davlat OTM",
+            "OTM nomi": "Andijon davlat tibbiyot instituti",
+            "Hudud": "Andijon",
+            "Qabul yili": "2026",
+            "Ta'lim şakli": "Kunduzgi",
+            "Ta'lim tili": "Özbek",
+            "Yönaliş nomi": "Davolash ishi (Andijon shahri) maqsadli",
+            "Yönaliş şifri": "6091020033",
+            "Fanlar majmuasi": "Biologiya, Kimyo",
+            "Grant bali": "187.6",
+            "Kontrakt bali": "",
+            "Manzil va aloqa": "Manzil: Andijon shahar, Yu.Otabekov köçasi, https://adti.uz",
+            "Manba havolasi": "https://oliygoh.uz/oliygohlar/andijon-davlat-tibbiyot-instituti"
+          },
+          {
+            "OTM turi": "Davlat OTM",
+            "OTM nomi": "Andijon davlat tibbiyot instituti",
+            "Hudud": "Andijon",
+            "Qabul yili": "2026",
+            "Ta'lim şakli": "Kunduzgi",
+            "Ta'lim tili": "Özbek",
+            "Yönaliş nomi": "Davolash ishi (Andijon tumani) maqsadli",
+            "Yönaliş şifri": "60910200105",
+            "Fanlar majmuasi": "Biologiya, Kimyo",
+            "Grant bali": "189.0",
+            "Kontrakt bali": "",
+            "Manzil va aloqa": "Manzil: Andijon shahar, Yu.Otabekov köçasi, https://adti.uz",
+            "Manba havolasi": "https://oliygoh.uz/oliygohlar/andijon-davlat-tibbiyot-instituti"
+          }
+        ]
+      };
+
+      const state = {
+        allRecords: [],
+        historyIndex: new Map(),
+        activeNav: 'home', // 'home' | 'advanced' | 'match'
+        meta: {
+          years: [],
+          otmTypes: [],
+          regions: [],
+          otms: [],
+          subjectBlocks: [],
+          popularBlocks: [],
+          singleSubjects: [],
+          studyForms: [],
+          languages: []
+        },
+        // View 1: Home (simple 4-filter table)
+        home: {
+          year: '',
+          region: '',
+          otm: '',
+          form: '',
+          query: '',
+          sort: 'grant_desc',
+          page: 1,
+          filtered: []
+        },
+        // View 2: Advanced search
+        adv: {
+          query: '',
+          year: '',
+          otmTypes: new Set(),
+          regions: new Set(),
+          otmName: '',
+          subjectBlock: '',
+          singleSubject: '',
+          studyForms: new Set(),
+          languages: new Set(),
+          maqsadli: 'all',
+          grantOnly: false,
+          minGrant: null,
+          maxGrant: null,
+          minKontrakt: null,
+          maxKontrakt: null,
+          sortBy: 'grant_desc',
+          subtab: 'list', // 'list' | 'grouped' | 'stats'
+          viewMode: 'cards', // 'cards' | 'table'
+          page: 1,
+          filtered: []
+        },
+        // View 3: Score matcher
+        match: {
+          subjectBlock: '',
+          score: null,
+          mode: 'all',
+          year: '',
+          region: '',
+          otmType: '',
+          form: '',
+          lang: '',
+          maqsadli: 'regular',
+          optionalOpen: false,
+          page: 1,
+          filtered: []
+        },
+        savedIds: [],
+        charts: { region: null, form: null, dist: null },
+        currentDetailId: null
+      };
+
+      const CYR_MAP = {
+        'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'yo','ж':'j','з':'z','и':'i','й':'y',
+        'к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f',
+        'х':'x','ц':'ts','ч':'ch','ш':'sh','щ':'sh','ъ':'','ы':'i','ь':'','э':'e','ю':'yu','я':'ya',
+        'ў':'o','қ':'q','ғ':'g','ҳ':'h'
+      };
+
+      function normalizeSearch(str) {
+        if (!str) return '';
+        const s = String(str).toLowerCase();
+        let out = '';
+        for (let i = 0; i < s.length; i++) {
+          const ch = s[i];
+          if (CYR_MAP[ch] !== undefined) out += CYR_MAP[ch];
+          else if (ch === 'ş') out += 'sh';
+          else if (ch === 'ç') out += 'ch';
+          else if (ch === 'ö') out += 'o';
+          else if (ch === 'ğ') out += 'g';
+          else if (ch === "'" || ch === 'ʻ' || ch === '’' || ch === '`' || ch === 'ʼ') continue;
+          else out += ch;
+        }
+        return out.replace(/\s+/g, ' ').trim();
+      }
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function parseScore(val) {
+        if (val === null || val === undefined) return null;
+        if (typeof val === 'number') return Number.isFinite(val) && val > 0 ? val : null;
+        const cleaned = String(val).trim().replace(',', '.');
+        if (!cleaned || cleaned === '-' || cleaned === '—') return null;
+        const num = parseFloat(cleaned);
+        return Number.isFinite(num) && num > 0 ? num : null;
+      }
+
+      function pickField(obj, keys) {
+        for (let i = 0; i < keys.length; i++) {
+          if (obj[keys[i]] !== undefined && obj[keys[i]] !== null && String(obj[keys[i]]).trim() !== '') {
+            return String(obj[keys[i]]).trim();
+          }
+        }
+        return '';
+      }
+
+      function formatScore(num) {
+        return num === null || num === undefined ? '—' : num.toFixed(1);
+      }
+
+      function showToast(message) {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'pointer-events-auto bg-elevated border border-line text-gray-100 text-xs px-3.5 py-2.5 rounded-xl shadow-xl transition-opacity duration-200';
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 220);
+        }, 2500);
+      }
+
+      function loadSavedFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) state.savedIds = parsed.slice(0, 5);
+          }
+        } catch (e) {
+          state.savedIds = [];
+        }
+      }
+
+      function persistSavedToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedIds));
+        } catch (e) {}
+      }
+
+      function extractRecordsArray(json) {
+        if (Array.isArray(json)) return json;
+        if (json && Array.isArray(json.Oliygohlar_Bazasi)) return json.Oliygohlar_Bazasi;
+        if (json && typeof json === 'object') {
+          const firstArr = Object.values(json).find(v => Array.isArray(v));
+          if (firstArr) return firstArr;
+        }
+        return [];
+      }
+
+      function ingestData(rawJson, isFallback) {
+        const rawList = extractRecordsArray(rawJson);
+        const records = [];
+        const historyMap = new Map();
+
+        const yearSet = new Set();
+        const otmTypeSet = new Set();
+        const regionSet = new Set();
+        const otmSet = new Set();
+        const blockCounts = new Map();
+        const singleSubSet = new Set();
+        const formSet = new Set();
+        const langSet = new Set();
+
+        for (let i = 0; i < rawList.length; i++) {
+          const r = rawList[i];
+          if (!r || typeof r !== 'object') continue;
+
+          const otmType = pickField(r, ['OTM turi', 'otm_turi']) || 'Boşqa';
+          const otmName = pickField(r, ['OTM nomi', 'otm_nomi']);
+          const region = pickField(r, ['Hudud', 'hudud']) || 'Noma\'lum';
+          const year = pickField(r, ['Qabul yili', 'qabul_yili']) || '';
+          const form = pickField(r, ["Ta'lim şakli", "Ta'lim shakli", 'talim_shakli']) || '';
+          const lang = pickField(r, ["Ta'lim tili", 'talim_tili']) || '';
+          const dirName = pickField(r, ['Yönaliş nomi', "Yo'nalish nomi", 'yonalish_nomi']);
+          const dirCode = pickField(r, ['Yönaliş şifri', "Yo'nalish shifri", 'yonalish_shifri']);
+          const subjectsStr = pickField(r, ['Fanlar majmuasi', 'fanlar_majmuasi']);
+          const grantNum = parseScore(r['Grant bali'] !== undefined ? r['Grant bali'] : r['grant_bali']);
+          const kontraktNum = parseScore(r['Kontrakt bali'] !== undefined ? r['Kontrakt bali'] : r['kontrakt_bali']);
+          const contact = pickField(r, ['Manzil va aloqa', 'manzil_va_aloqa']);
+          const sourceUrl = pickField(r, ['Manba havolasi', 'manba_havolasi']);
+
+          if (!otmName && !dirName) continue;
+
+          const subjectsArr = subjectsStr
+            ? subjectsStr.split(/[,;/]+/).map(s => s.trim()).filter(Boolean)
+            : [];
+
+          const id = [year, otmName, dirCode || dirName, form, lang, i].join('|');
+          const historyKey = [
+            normalizeSearch(otmName),
+            normalizeSearch(dirName),
+            normalizeSearch(form),
+            normalizeSearch(lang)
+          ].join('|');
+
+          const rec = {
+            id,
+            historyKey,
+            otmType,
+            otmName,
+            region,
+            year,
+            form,
+            lang,
+            dirName,
+            dirCode,
+            subjectsStr,
+            subjectsArr,
+            subjectsNorm: subjectsArr.map(normalizeSearch),
+            grantNum,
+            kontraktNum,
+            contact,
+            sourceUrl,
+            isMaqsadli: normalizeSearch(dirName).includes('maqsadli'),
+            searchBlob: normalizeSearch([otmName, dirName, dirCode, region, subjectsStr, otmType, form, lang].join(' '))
+          };
+
+          records.push(rec);
+          if (!historyMap.has(historyKey)) historyMap.set(historyKey, []);
+          historyMap.get(historyKey).push(rec);
+
+          if (year) yearSet.add(year);
+          if (otmType) otmTypeSet.add(otmType);
+          if (region) regionSet.add(region);
+          if (otmName) otmSet.add(otmName);
+          if (subjectsStr) blockCounts.set(subjectsStr, (blockCounts.get(subjectsStr) || 0) + 1);
+          subjectsArr.forEach(s => singleSubSet.add(s));
+          if (form) formSet.add(form);
+          if (lang) langSet.add(lang);
+        }
+
+        state.allRecords = records;
+        state.historyIndex = historyMap;
+
+        const sortedYears = Array.from(yearSet).sort((a, b) => b.localeCompare(a));
+        const sortedBlocks = Array.from(blockCounts.entries()).sort((a, b) => b[1] - a[1]);
+
+        state.meta = {
+          years: sortedYears,
+          otmTypes: Array.from(otmTypeSet).sort(),
+          regions: Array.from(regionSet).sort((a, b) => a.localeCompare(b)),
+          otms: Array.from(otmSet).sort((a, b) => a.localeCompare(b)),
+          subjectBlocks: sortedBlocks.map(e => e[0]),
+          popularBlocks: sortedBlocks.slice(0, 6).map(e => e[0]),
+          singleSubjects: Array.from(singleSubSet).sort((a, b) => a.localeCompare(b)),
+          studyForms: Array.from(formSet).sort(),
+          languages: Array.from(langSet).sort()
+        };
+
+        const latestYear = sortedYears[0] || '';
+        if (!state.home.year) state.home.year = latestYear;
+        if (!state.adv.year) state.adv.year = latestYear;
+        if (!state.match.year) state.match.year = latestYear;
+
+        document.getElementById('datasetMeta').textContent =
+          `${records.length.toLocaleString('uz-UZ')} yozuv · ${state.meta.otms.length} OTM`;
+
+        const banner = document.getElementById('statusBanner');
+        if (isFallback) {
+          banner.classList.remove('hidden');
+          document.getElementById('statusBannerText').textContent =
+            'GitHub bazasiga ulaniş imkoni bölmadi. Namuna yozuvlar körsatilmoqda — qayta urinib köring yoki mahalliy data.json faylini yuklang.';
+        } else {
+          banner.classList.add('hidden');
+        }
+
+        document.getElementById('loadingState').classList.add('hidden');
+        populateAllControls();
+        switchMainNav(state.activeNav);
+      }
+
+      async function fetchLiveData() {
+        document.getElementById('loadingState').classList.remove('hidden');
+        document.getElementById('viewHome').classList.add('hidden');
+        document.getElementById('viewAdvanced').classList.add('hidden');
+        document.getElementById('viewMatch').classList.add('hidden');
+        try {
+          const resp = await fetch(DATA_URL, { cache: 'default' });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const json = await resp.json();
+          ingestData(json, false);
+        } catch (err) {
+          ingestData(FALLBACK_DATA, true);
+        }
+      }
+
+      function switchMainNav(nav) {
+        state.activeNav = nav;
+        document.getElementById('viewHome').classList.toggle('hidden', nav !== 'home');
+        document.getElementById('viewAdvanced').classList.toggle('hidden', nav !== 'advanced');
+        document.getElementById('viewMatch').classList.toggle('hidden', nav !== 'match');
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.getAttribute('data-nav') === nav;
+          btn.className = active
+            ? 'nav-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-3 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-medium transition-colors bg-accent-600 text-white shadow-sm'
+            : 'nav-btn flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-3 py-2 sm:py-2.5 rounded-xl text-[11px] sm:text-xs font-medium transition-colors text-gray-400 hover:text-gray-200 hover:bg-elevated';
+        });
+
+        if (nav === 'home') renderHome();
+        else if (nav === 'advanced') renderAdvanced();
+        else if (nav === 'match') renderMatch();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function populateAllControls() {
+        // --- HOME CONTROLS ---
+        const homeYear = document.getElementById('homeYear');
+        homeYear.innerHTML = state.meta.years.map(y => `<option value="${escapeHtml(y)}">${escapeHtml(y)}</option>`).join('') +
+          '<option value="ALL">Barcha yillar</option>';
+        homeYear.value = state.home.year;
+
+        const homeRegion = document.getElementById('homeRegion');
+        homeRegion.innerHTML = '<option value="">Barcha hududlar</option>' +
+          state.meta.regions.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+        homeRegion.value = state.home.region;
+
+        populateHomeOtmSelect();
+
+        const homeForm = document.getElementById('homeForm');
+        homeForm.innerHTML = '<option value="">Barcha şakllar</option>' +
+          state.meta.studyForms.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
+        homeForm.value = state.home.form;
+
+        // --- ADVANCED CONTROLS ---
+        populateAdvControls();
+
+        // --- MATCH CONTROLS ---
+        const matchBlock = document.getElementById('matchBlockSelect');
+        matchBlock.innerHTML = '<option value="">Barcha fan bloklari</option>' +
+          state.meta.subjectBlocks.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+        matchBlock.value = state.match.subjectBlock;
+
+        renderMatchPopularBlocks();
+
+        const matchYear = document.getElementById('matchYear');
+        matchYear.innerHTML = state.meta.years.map(y => `<option value="${escapeHtml(y)}">${escapeHtml(y)}</option>`).join('') +
+          '<option value="ALL">Barcha yillar</option>';
+        matchYear.value = state.match.year;
+
+        const matchRegion = document.getElementById('matchRegion');
+        matchRegion.innerHTML = '<option value="">Barcha hududlar</option>' +
+          state.meta.regions.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+        matchRegion.value = state.match.region;
+
+        const matchOtmType = document.getElementById('matchOtmType');
+        matchOtmType.innerHTML = '<option value="">Barcha turlar</option>' +
+          state.meta.otmTypes.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+        matchOtmType.value = state.match.otmType;
+
+        const matchForm = document.getElementById('matchForm');
+        matchForm.innerHTML = '<option value="">Barcha şakllar</option>' +
+          state.meta.studyForms.map(f => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join('');
+        matchForm.value = state.match.form;
+
+        const matchLang = document.getElementById('matchLang');
+        matchLang.innerHTML = '<option value="">Barcha tillar</option>' +
+          state.meta.languages.map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
+        matchLang.value = state.match.lang;
+      }
+
+      function populateHomeOtmSelect() {
+        const set = new Set();
+        for (let i = 0; i < state.allRecords.length; i++) {
+          const r = state.allRecords[i];
+          if (state.home.year && state.home.year !== 'ALL' && r.year !== state.home.year) continue;
+          if (state.home.region && r.region !== state.home.region) continue;
+          set.add(r.otmName);
+        }
+        const list = Array.from(set).sort((a, b) => a.localeCompare(b));
+        if (state.home.otm && !set.has(state.home.otm)) state.home.otm = '';
+        const el = document.getElementById('homeOtm');
+        el.innerHTML = `<option value="">Barcha OTMlar (${list.length})</option>` +
+          list.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+        el.value = state.home.otm;
+      }
+
+      // =====================================================================
+      // VIEW 1: HOME RENDER
+      // =====================================================================
+      function renderHome() {
+        const h = state.home;
+        const qTokens = normalizeSearch(h.query).split(' ').filter(Boolean);
+        const res = [];
+
+        for (let i = 0; i < state.allRecords.length; i++) {
+          const r = state.allRecords[i];
+          if (h.year && h.year !== 'ALL' && r.year !== h.year) continue;
+          if (h.region && r.region !== h.region) continue;
+          if (h.otm && r.otmName !== h.otm) continue;
+          if (h.form && r.form !== h.form) continue;
+          if (qTokens.length > 0 && !qTokens.every(t => r.searchBlob.includes(t))) continue;
+          res.push(r);
+        }
+
+        res.sort((a, b) => {
+          if (h.sort === 'grant_desc') return (b.grantNum ?? -1) - (a.grantNum ?? -1);
+          if (h.sort === 'grant_asc') return (a.grantNum ?? 999) - (b.grantNum ?? 999);
+          if (h.sort === 'kontrakt_desc') return (b.kontraktNum ?? -1) - (a.kontraktNum ?? -1);
+          if (h.sort === 'kontrakt_asc') return (a.kontraktNum ?? 999) - (b.kontraktNum ?? 999);
+          return a.dirName.localeCompare(b.dirName);
+        });
+
+        state.home.filtered = res;
+        const uniqueOtms = new Set(res.map(r => r.otmName)).size;
+        document.getElementById('homeCountLabel').textContent =
+          `${res.length.toLocaleString('uz-UZ')} ta yönaliş · ${uniqueOtms} ta OTM`;
+
+        const tbody = document.getElementById('homeTableBody');
+        const emptyEl = document.getElementById('homeEmptyState');
+        const pagEl = document.getElementById('homePagination');
+
+        if (res.length === 0) {
+          tbody.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          pagEl.classList.add('hidden');
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        const totalPages = Math.max(1, Math.ceil(res.length / PAGE_SIZE));
+        if (h.page > totalPages) h.page = totalPages;
+        const start = (h.page - 1) * PAGE_SIZE;
+        const slice = res.slice(start, start + PAGE_SIZE);
+
+        tbody.innerHTML = slice.map(rec => {
+          const isSaved = state.savedIds.includes(rec.id);
+          return `
+            <tr class="hover:bg-elevated/60 transition-colors">
+              <td class="py-3.5 px-4 max-w-[290px]">
+                <button type="button" data-detail-id="${escapeHtml(rec.id)}" class="open-detail-btn text-left font-medium text-gray-100 hover:text-accent-400 transition-colors leading-snug">
+                  ${escapeHtml(rec.dirName)}
+                </button>
+                <div class="flex items-center gap-2 mt-1 text-[11px] text-gray-500 tabular-nums">
+                  ${rec.dirCode ? `<span>${escapeHtml(rec.dirCode)}</span>` : ''}
+                  ${rec.isMaqsadli ? `<span class="px-1.5 py-0.2 rounded bg-purple-500/15 text-purple-300">Maqsadli</span>` : ''}
+                </div>
+              </td>
+              <td class="py-3.5 px-3 max-w-[240px]">
+                <div class="text-xs text-gray-200 leading-snug">${escapeHtml(rec.otmName)}</div>
+                <div class="text-[11px] text-gray-500 mt-0.5">${escapeHtml(rec.region)} · ${escapeHtml(rec.otmType)}</div>
+              </td>
+              <td class="py-3.5 px-3 text-xs text-gray-300">${escapeHtml(rec.subjectsStr || '—')}</td>
+              <td class="py-3.5 px-3 text-xs whitespace-nowrap">
+                <div class="text-gray-200">${escapeHtml(rec.form || '—')}</div>
+                <div class="text-[11px] text-gray-500">${escapeHtml(rec.lang || '')}</div>
+              </td>
+              <td class="py-3.5 px-3 text-right font-semibold tabular-nums whitespace-nowrap ${rec.grantNum !== null ? 'text-emerald-400' : 'text-gray-600'}">
+                ${formatScore(rec.grantNum)}
+              </td>
+              <td class="py-3.5 px-3 text-right font-semibold tabular-nums whitespace-nowrap ${rec.kontraktNum !== null ? 'text-accent-400' : 'text-gray-600'}">
+                ${formatScore(rec.kontraktNum)}
+              </td>
+              <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                <button type="button" data-save-id="${escapeHtml(rec.id)}" class="save-toggle-btn p-1.5 rounded-lg border transition-colors ${isSaved ? 'bg-accent-500/20 border-accent-500/40 text-accent-400' : 'bg-base border-line text-gray-500 hover:text-gray-200'}" title="Tanlovga qöşiş">
+                  <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        pagEl.classList.remove('hidden');
+        document.getElementById('homePagInfo').textContent =
+          `${start + 1}–${Math.min(start + PAGE_SIZE, res.length)} / ${res.length.toLocaleString('uz-UZ')} ta natija`;
+        document.getElementById('homePageBadge').textContent = `${h.page} / ${totalPages}`;
+        document.getElementById('homePrevBtn').disabled = h.page <= 1;
+        document.getElementById('homeNextBtn').disabled = h.page >= totalPages;
+        lucide.createIcons();
+      }
+
+      // =====================================================================
+      // VIEW 2: ADVANCED SEARCH
+      // =====================================================================
+      function populateAdvControls() {
+        const a = state.adv;
+
+        document.getElementById('advYearPills').innerHTML = [...state.meta.years, 'ALL'].map(y => {
+          const active = a.year === y;
+          return `<button type="button" data-adv-year="${escapeHtml(y)}" class="adv-year-pill px-2.5 py-1 rounded-lg border text-[11px] font-medium tabular-nums transition-colors ${active ? 'bg-accent-600 text-white border-accent-600' : 'bg-base text-gray-300 border-line hover:bg-elevated'}">${y === 'ALL' ? 'Barcha yillar' : escapeHtml(y)}</button>`;
+        }).join('');
+
+        renderAdvMultiPills('advOtmTypePills', state.meta.otmTypes, a.otmTypes, 'advOtmType');
+        renderAdvMultiPills('advFormPills', state.meta.studyForms, a.studyForms, 'advForm');
+        renderAdvMultiPills('advLangPills', state.meta.languages, a.languages, 'advLang');
+        renderAdvRegionList();
+        populateAdvOtmSelect();
+
+        const blockEl = document.getElementById('advBlockSelect');
+        blockEl.innerHTML = '<option value="">Barcha fan bloklari</option>' +
+          state.meta.subjectBlocks.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+        blockEl.value = a.subjectBlock;
+
+        const subEl = document.getElementById('advSingleSubSelect');
+        subEl.innerHTML = '<option value="">Istalgan fan</option>' +
+          state.meta.singleSubjects.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+        subEl.value = a.singleSubject;
+      }
+
+      function renderAdvMultiPills(containerId, items, activeSet, attr) {
+        document.getElementById(containerId).innerHTML = items.map(item => {
+          const active = activeSet.has(item);
+          return `<button type="button" data-${attr}="${escapeHtml(item)}" class="adv-multi-pill px-2.5 py-1 rounded-lg border text-[11px] font-medium transition-colors ${active ? 'bg-accent-500/20 text-accent-400 border-accent-500/50' : 'bg-base text-gray-300 border-line hover:bg-elevated'}">${escapeHtml(item)}</button>`;
+        }).join('');
+      }
+
+      function renderAdvRegionList() {
+        const q = normalizeSearch(document.getElementById('advRegionSearch').value);
+        const filtered = state.meta.regions.filter(r => !q || normalizeSearch(r).includes(q));
+        document.getElementById('advRegionList').innerHTML = filtered.map(name => `
+          <label class="flex items-center gap-2 px-1.5 py-1 rounded hover:bg-elevated cursor-pointer text-gray-300">
+            <input type="checkbox" value="${escapeHtml(name)}" ${state.adv.regions.has(name) ? 'checked' : ''} class="adv-region-cb w-3.5 h-3.5 rounded border-line bg-base text-accent-500 focus:ring-accent-500">
+            <span class="truncate">${escapeHtml(name)}</span>
+          </label>
+        `).join('') || '<p class="text-gray-500 px-1.5 py-1">Hudud topilmadi</p>';
+
+        const cnt = document.getElementById('advRegionCount');
+        if (state.adv.regions.size > 0) {
+          cnt.textContent = `${state.adv.regions.size} tanlandi`;
+          cnt.classList.remove('hidden');
+        } else {
+          cnt.classList.add('hidden');
+        }
+      }
+
+      function populateAdvOtmSelect() {
+        const allowed = new Set();
+        for (let i = 0; i < state.allRecords.length; i++) {
+          const r = state.allRecords[i];
+          if (state.adv.regions.size > 0 && !state.adv.regions.has(r.region)) continue;
+          if (state.adv.otmTypes.size > 0 && !state.adv.otmTypes.has(r.otmType)) continue;
+          allowed.add(r.otmName);
+        }
+        const list = Array.from(allowed).sort((a, b) => a.localeCompare(b));
+        if (state.adv.otmName && !allowed.has(state.adv.otmName)) state.adv.otmName = '';
+        const el = document.getElementById('advOtmSelect');
+        el.innerHTML = `<option value="">Barcha oliygohlar (${list.length})</option>` +
+          list.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+        el.value = state.adv.otmName;
+      }
+
+      function renderAdvanced() {
+        const a = state.adv;
+        const qTokens = normalizeSearch(a.query).split(' ').filter(Boolean);
+        const subNorm = normalizeSearch(a.singleSubject);
+        const res = [];
+
+        for (let i = 0; i < state.allRecords.length; i++) {
+          const r = state.allRecords[i];
+          if (a.year && a.year !== 'ALL' && r.year !== a.year) continue;
+          if (a.otmTypes.size > 0 && !a.otmTypes.has(r.otmType)) continue;
+          if (a.regions.size > 0 && !a.regions.has(r.region)) continue;
+          if (a.otmName && r.otmName !== a.otmName) continue;
+          if (a.subjectBlock && r.subjectsStr !== a.subjectBlock) continue;
+          if (subNorm && !r.subjectsNorm.some(s => s.includes(subNorm))) continue;
+          if (a.studyForms.size > 0 && !a.studyForms.has(r.form)) continue;
+          if (a.languages.size > 0 && !a.languages.has(r.lang)) continue;
+          if (a.maqsadli === 'regular' && r.isMaqsadli) continue;
+          if (a.maqsadli === 'only' && !r.isMaqsadli) continue;
+          if (a.grantOnly && r.grantNum === null) continue;
+          if (a.minGrant !== null && (r.grantNum === null || r.grantNum < a.minGrant)) continue;
+          if (a.maxGrant !== null && (r.grantNum === null || r.grantNum > a.maxGrant)) continue;
+          if (a.minKontrakt !== null && (r.kontraktNum === null || r.kontraktNum < a.minKontrakt)) continue;
+          if (a.maxKontrakt !== null && (r.kontraktNum === null || r.kontraktNum > a.maxKontrakt)) continue;
+          if (qTokens.length > 0 && !qTokens.every(t => r.searchBlob.includes(t))) continue;
+          res.push(r);
+        }
+
+        res.sort((x, y) => {
+          if (a.sortBy === 'grant_desc') return (y.grantNum ?? -1) - (x.grantNum ?? -1);
+          if (a.sortBy === 'grant_asc') return (x.grantNum ?? 999) - (y.grantNum ?? 999);
+          if (a.sortBy === 'kontrakt_desc') return (y.kontraktNum ?? -1) - (x.kontraktNum ?? -1);
+          if (a.sortBy === 'kontrakt_asc') return (x.kontraktNum ?? 999) - (y.kontraktNum ?? 999);
+          if (a.sortBy === 'otm_asc') return x.otmName.localeCompare(y.otmName);
+          return x.dirName.localeCompare(y.dirName);
+        });
+
+        state.adv.filtered = res;
+        const uniqueOtms = new Set(res.map(r => r.otmName)).size;
+        document.getElementById('advCountLabel').textContent =
+          `${res.length.toLocaleString('uz-UZ')} ta yönaliş · ${uniqueOtms} ta OTM`;
+
+        renderAdvActiveChips();
+
+        document.getElementById('advListWrap').classList.toggle('hidden', a.subtab !== 'list');
+        document.getElementById('advGroupedWrap').classList.toggle('hidden', a.subtab !== 'grouped');
+        document.getElementById('advStatsWrap').classList.toggle('hidden', a.subtab !== 'stats');
+        document.getElementById('advLayoutToggle').classList.toggle('hidden', a.subtab !== 'list');
+
+        if (a.subtab === 'list') renderAdvList();
+        else if (a.subtab === 'grouped') renderAdvGrouped();
+        else renderAdvStats();
+      }
+
+      function renderAdvActiveChips() {
+        const a = state.adv;
+        const chips = [];
+        if (a.query) chips.push({ label: `"${a.query}"`, key: 'query' });
+        if (a.year && a.year !== 'ALL') chips.push({ label: `Yil: ${a.year}`, key: 'year' });
+        a.otmTypes.forEach(v => chips.push({ label: v, key: 'otmType', val: v }));
+        a.regions.forEach(v => chips.push({ label: v, key: 'region', val: v }));
+        if (a.otmName) chips.push({ label: a.otmName, key: 'otmName' });
+        if (a.subjectBlock) chips.push({ label: a.subjectBlock, key: 'subjectBlock' });
+        if (a.singleSubject) chips.push({ label: `Fan: ${a.singleSubject}`, key: 'singleSubject' });
+        a.studyForms.forEach(v => chips.push({ label: v, key: 'studyForm', val: v }));
+        a.languages.forEach(v => chips.push({ label: v, key: 'language', val: v }));
+        if (a.maqsadli === 'regular') chips.push({ label: 'Oddiy qabul', key: 'maqsadli' });
+        if (a.maqsadli === 'only') chips.push({ label: 'Maqsadli', key: 'maqsadli' });
+        if (a.grantOnly) chips.push({ label: 'Granti borlar', key: 'grantOnly' });
+        if (a.minGrant !== null || a.maxGrant !== null) chips.push({ label: `Grant: ${a.minGrant ?? 0}–${a.maxGrant ?? 189}`, key: 'grantRange' });
+        if (a.minKontrakt !== null || a.maxKontrakt !== null) chips.push({ label: `Kontrakt: ${a.minKontrakt ?? 0}–${a.maxKontrakt ?? 189}`, key: 'kontraktRange' });
+
+        const mobBadge = document.getElementById('advFilterCountBadge');
+        if (chips.length > 0) {
+          mobBadge.textContent = chips.length;
+          mobBadge.classList.remove('hidden');
+        } else {
+          mobBadge.classList.add('hidden');
+        }
+
+        const box = document.getElementById('advActiveChips');
+        if (chips.length === 0) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+        box.classList.remove('hidden');
+        box.innerHTML = chips.map(c => `
+          <button type="button" data-adv-chip="${escapeHtml(c.key)}" data-adv-val="${escapeHtml(c.val || '')}" class="adv-chip-remove inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] bg-elevated border border-line text-gray-300 hover:border-gray-600">
+            <span class="max-w-[180px] truncate">${escapeHtml(c.label)}</span>
+            <i data-lucide="x" class="w-3 h-3 text-gray-500"></i>
+          </button>
+        `).join('');
+        lucide.createIcons();
+      }
+
+      function renderDirectionCard(rec, matchInfo) {
+        const isSaved = state.savedIds.includes(rec.id);
+        const statusBadge = getStatusBadgeHtml(matchInfo);
+        return `
+          <article class="bg-surface border border-line rounded-2xl p-4 flex flex-col justify-between gap-3 hover:border-gray-700 transition-colors">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 text-[11px] font-medium rounded-md bg-elevated text-gray-300">${escapeHtml(rec.otmType)}</span>
+                  <span class="px-2 py-0.5 text-[11px] rounded-md bg-base border border-line text-gray-400">${escapeHtml(rec.region)}</span>
+                  ${rec.year ? `<span class="px-2 py-0.5 text-[11px] rounded-md bg-base border border-line text-gray-400 tabular-nums">${escapeHtml(rec.year)}</span>` : ''}
+                  ${rec.isMaqsadli ? `<span class="px-2 py-0.5 text-[11px] rounded-md bg-purple-500/15 text-purple-300">Maqsadli</span>` : ''}
+                </div>
+                <button type="button" data-save-id="${escapeHtml(rec.id)}" class="save-toggle-btn p-1.5 rounded-lg border transition-colors shrink-0 ${isSaved ? 'bg-accent-500/20 border-accent-500/40 text-accent-400' : 'bg-base border-line text-gray-500 hover:text-gray-200'}" title="Tanlovga qöşiş">
+                  <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}"></i>
+                </button>
+              </div>
+              <div>
+                <button type="button" data-detail-id="${escapeHtml(rec.id)}" class="open-detail-btn text-left group">
+                  <h3 class="text-[15px] font-semibold text-gray-100 group-hover:text-accent-400 transition-colors leading-snug">${escapeHtml(rec.dirName)}</h3>
+                </button>
+                <p class="text-xs text-gray-400 mt-1">${escapeHtml(rec.otmName)}</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
+                ${rec.subjectsStr ? `<span class="text-gray-300">${escapeHtml(rec.subjectsStr)}</span>` : ''}
+                ${rec.form ? `<span>${escapeHtml(rec.form)}</span>` : ''}
+                ${rec.lang ? `<span>${escapeHtml(rec.lang)}</span>` : ''}
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-line flex items-end justify-between gap-2">
+              <div class="flex items-center gap-4">
+                <div>
+                  <span class="block text-[11px] text-gray-500">Grant</span>
+                  <span class="text-base font-semibold tabular-nums ${rec.grantNum !== null ? 'text-emerald-400' : 'text-gray-600'}">${formatScore(rec.grantNum)}</span>
+                </div>
+                <div class="w-px h-7 bg-line"></div>
+                <div>
+                  <span class="block text-[11px] text-gray-500">Kontrakt</span>
+                  <span class="text-base font-semibold tabular-nums ${rec.kontraktNum !== null ? 'text-accent-400' : 'text-gray-600'}">${formatScore(rec.kontraktNum)}</span>
+                </div>
+              </div>
+              <div class="flex flex-col items-end gap-1.5">
+                ${statusBadge}
+                <button type="button" data-detail-id="${escapeHtml(rec.id)}" class="open-detail-btn text-xs font-medium text-accent-400 hover:text-accent-300">
+                  Batafsil &rarr;
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderAdvList() {
+        const res = state.adv.filtered;
+        const emptyEl = document.getElementById('advEmptyState');
+        const cardsEl = document.getElementById('advCardsGrid');
+        const tableBox = document.getElementById('advTableBox');
+        const pagEl = document.getElementById('advPagination');
+
+        if (res.length === 0) {
+          emptyEl.classList.remove('hidden');
+          cardsEl.classList.add('hidden');
+          tableBox.classList.add('hidden');
+          pagEl.classList.add('hidden');
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        const totalPages = Math.max(1, Math.ceil(res.length / PAGE_SIZE));
+        if (state.adv.page > totalPages) state.adv.page = totalPages;
+        const start = (state.adv.page - 1) * PAGE_SIZE;
+        const slice = res.slice(start, start + PAGE_SIZE);
+
+        if (state.adv.viewMode === 'cards') {
+          cardsEl.classList.remove('hidden');
+          tableBox.classList.add('hidden');
+          cardsEl.innerHTML = slice.map(r => renderDirectionCard(r, null)).join('');
+        } else {
+          cardsEl.classList.add('hidden');
+          tableBox.classList.remove('hidden');
+          document.getElementById('advTableBody').innerHTML = slice.map(rec => {
+            const isSaved = state.savedIds.includes(rec.id);
+            return `
+              <tr class="hover:bg-elevated/60 transition-colors">
+                <td class="py-3 px-3.5 max-w-[300px]">
+                  <button type="button" data-detail-id="${escapeHtml(rec.id)}" class="open-detail-btn text-left font-medium text-gray-100 hover:text-accent-400 leading-snug">${escapeHtml(rec.dirName)}</button>
+                  <div class="text-xs text-gray-500 mt-0.5 truncate">${escapeHtml(rec.otmName)} · ${escapeHtml(rec.region)}</div>
+                </td>
+                <td class="py-3 px-3 text-xs text-gray-300">${escapeHtml(rec.subjectsStr || '—')}</td>
+                <td class="py-3 px-3 text-xs text-gray-400 whitespace-nowrap">${escapeHtml(rec.form || '—')} / ${escapeHtml(rec.lang || '')}</td>
+                <td class="py-3 px-3 text-right font-semibold tabular-nums ${rec.grantNum !== null ? 'text-emerald-400' : 'text-gray-600'}">${formatScore(rec.grantNum)}</td>
+                <td class="py-3 px-3 text-right font-semibold tabular-nums ${rec.kontraktNum !== null ? 'text-accent-400' : 'text-gray-600'}">${formatScore(rec.kontraktNum)}</td>
+                <td class="py-3 px-3 text-right">
+                  <button type="button" data-save-id="${escapeHtml(rec.id)}" class="save-toggle-btn p-1.5 rounded-lg border ${isSaved ? 'bg-accent-500/20 border-accent-500/40 text-accent-400' : 'bg-base border-line text-gray-500 hover:text-gray-200'}">
+                    <i data-lucide="bookmark" class="w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}"></i>
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        pagEl.classList.remove('hidden');
+        document.getElementById('advPagInfo').textContent = `${start + 1}–${Math.min(start + PAGE_SIZE, res.length)} / ${res.length.toLocaleString('uz-UZ')}`;
+        document.getElementById('advPageBadge').textContent = `${state.adv.page} / ${totalPages}`;
+        document.getElementById('advPrevBtn').disabled = state.adv.page <= 1;
+        document.getElementById('advNextBtn').disabled = state.adv.page >= totalPages;
+        lucide.createIcons();
+      }
+
+      function renderAdvGrouped() {
+        const container = document.getElementById('advGroupedWrap');
+        const items = state.adv.filtered;
+        if (items.length === 0) {
+          container.innerHTML = '<div class="bg-surface border border-line rounded-2xl p-10 text-center text-sm text-gray-400">Mos OTM topilmadi.</div>';
+          return;
+        }
+        const groups = new Map();
+        for (let i = 0; i < items.length; i++) {
+          const r = items[i];
+          if (!groups.has(r.otmName)) {
+            groups.set(r.otmName, { otmName: r.otmName, otmType: r.otmType, region: r.region, items: [], minG: Infinity, minK: Infinity });
+          }
+          const g = groups.get(r.otmName);
+          g.items.push(r);
+          if (r.grantNum !== null && r.grantNum < g.minG) g.minG = r.grantNum;
+          if (r.kontraktNum !== null && r.kontraktNum < g.minK) g.minK = r.kontraktNum;
+        }
+        const sorted = Array.from(groups.values()).sort((a, b) => b.items.length - a.items.length).slice(0, 60);
+        container.innerHTML = sorted.map((g, idx) => `
+          <div class="bg-surface border border-line rounded-2xl overflow-hidden">
+            <button type="button" data-group-idx="${idx}" class="group-toggle-btn w-full px-4 py-3.5 flex flex-wrap items-center justify-between gap-3 text-left hover:bg-elevated/60 transition-colors">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="px-2 py-0.5 text-[11px] rounded bg-elevated text-gray-300">${escapeHtml(g.otmType)}</span>
+                  <span class="px-2 py-0.5 text-[11px] rounded bg-base border border-line text-gray-400">${escapeHtml(g.region)}</span>
+                  <span class="px-2 py-0.5 text-[11px] font-semibold rounded bg-accent-500/15 text-accent-400 tabular-nums">${g.items.length} ta yönaliş</span>
+                </div>
+                <h3 class="text-sm font-semibold text-gray-100">${escapeHtml(g.otmName)}</h3>
+              </div>
+              <div class="flex items-center gap-4 text-xs tabular-nums shrink-0">
+                <div><span class="text-gray-500 block">Eng past grant</span><strong class="text-emerald-400 text-sm">${g.minG === Infinity ? '—' : g.minG.toFixed(1)}</strong></div>
+                <div><span class="text-gray-500 block">Eng past kontrakt</span><strong class="text-accent-400 text-sm">${g.minK === Infinity ? '—' : g.minK.toFixed(1)}</strong></div>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500 transition-transform ${idx < 2 ? 'rotate-180' : ''}"></i>
+              </div>
+            </button>
+            <div id="groupBody-${idx}" class="${idx < 2 ? '' : 'hidden'} border-t border-line divide-y divide-line/70">
+              ${g.items.slice(0, 30).map(rec => `
+                <div class="px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs hover:bg-elevated/40">
+                  <div class="min-w-0 flex-1">
+                    <button type="button" data-detail-id="${escapeHtml(rec.id)}" class="open-detail-btn text-left font-medium text-gray-200 hover:text-accent-400">${escapeHtml(rec.dirName)}</button>
+                    <div class="text-[11px] text-gray-500">${escapeHtml(rec.subjectsStr)} · ${escapeHtml(rec.form)} · ${escapeHtml(rec.lang)}</div>
+                  </div>
+                  <div class="flex items-center gap-3 tabular-nums shrink-0">
+                    <span class="text-emerald-400 font-semibold">G: ${formatScore(rec.grantNum)}</span>
+                    <span class="text-accent-400 font-semibold">K: ${formatScore(rec.kontraktNum)}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+        lucide.createIcons();
+      }
+
+      function renderAdvStats() {
+        const items = state.adv.filtered;
+        const otmSet = new Set();
+        let gSum = 0, gCnt = 0, kSum = 0, kCnt = 0;
+        const regMap = new Map(), formMap = new Map();
+        const buckets = [
+          { label: '< 70', g: 0, k: 0 }, { label: '70–100', g: 0, k: 0 },
+          { label: '100–130', g: 0, k: 0 }, { label: '130–160', g: 0, k: 0 }, { label: '160–189', g: 0, k: 0 }
+        ];
+        const bIdx = v => v < 70 ? 0 : v < 100 ? 1 : v < 130 ? 2 : v < 160 ? 3 : 4;
+
+        for (let i = 0; i < items.length; i++) {
+          const r = items[i];
+          otmSet.add(r.otmName);
+          regMap.set(r.region, (regMap.get(r.region) || 0) + 1);
+          formMap.set(r.form || 'Boşqa', (formMap.get(r.form || 'Boşqa') || 0) + 1);
+          if (r.grantNum !== null) { gSum += r.grantNum; gCnt++; buckets[bIdx(r.grantNum)].g++; }
+          if (r.kontraktNum !== null) { kSum += r.kontraktNum; kCnt++; buckets[bIdx(r.kontraktNum)].k++; }
+        }
+
+        document.getElementById('statTotalDirs').textContent = items.length.toLocaleString('uz-UZ');
+        document.getElementById('statTotalOtms').textContent = otmSet.size.toLocaleString('uz-UZ');
+        document.getElementById('statAvgGrant').textContent = gCnt ? (gSum / gCnt).toFixed(1) : '—';
+        document.getElementById('statAvgKontrakt').textContent = kCnt ? (kSum / kCnt).toFixed(1) : '—';
+
+        if (typeof Chart === 'undefined') return;
+        Object.keys(state.charts).forEach(k => { if (state.charts[k]) { state.charts[k].destroy(); state.charts[k] = null; } });
+
+        const tickColor = '#9CA3AF';
+        const gridColor = '#1F2633';
+
+        const topReg = Array.from(regMap.entries()).sort((a, b) => b[1] - a[1]).slice(0, 10);
+        state.charts.region = new Chart(document.getElementById('regionChart'), {
+          type: 'bar',
+          data: { labels: topReg.map(r => r[0]), datasets: [{ label: 'Yönalişlar', data: topReg.map(r => r[1]), backgroundColor: '#3B82F6', borderRadius: 6 }] },
+          options: {
+            indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { grid: { color: gridColor }, ticks: { color: tickColor } }, y: { grid: { display: false }, ticks: { color: tickColor } } }
+          }
+        });
+
+        const formsArr = Array.from(formMap.entries()).sort((a, b) => b[1] - a[1]);
+        state.charts.form = new Chart(document.getElementById('formChart'), {
+          type: 'doughnut',
+          data: { labels: formsArr.map(f => f[0]), datasets: [{ data: formsArr.map(f => f[1]), backgroundColor: ['#3B82F6', '#10B981', '#F59E0B', '#8B5CF6', '#64748B', '#06B6D4'], borderWidth: 0 }] },
+          options: {
+            responsive: true, maintainAspectRatio: false, cutout: '64%',
+            plugins: { legend: { position: 'bottom', labels: { color: tickColor, boxWidth: 10, font: { size: 11 } } } }
+          }
+        });
+
+        state.charts.dist = new Chart(document.getElementById('scoreDistChart'), {
+          type: 'bar',
+          data: {
+            labels: buckets.map(b => b.label),
+            datasets: [
+              { label: 'Grant bali', data: buckets.map(b => b.g), backgroundColor: '#10B981', borderRadius: 5 },
+              { label: 'Kontrakt bali', data: buckets.map(b => b.k), backgroundColor: '#3B82F6', borderRadius: 5 }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: tickColor, boxWidth: 10, font: { size: 11 } } } },
+            scales: { x: { grid: { display: false }, ticks: { color: tickColor } }, y: { grid: { color: gridColor }, ticks: { color: tickColor } } }
+          }
+        });
+      }
+
+      // =====================================================================
+      // VIEW 3: MENGA MOS OTM TOPIŞ (Score Matcher)
+      // =====================================================================
+      function renderMatchPopularBlocks() {
+        const row = document.getElementById('matchPopularBlocks');
+        row.innerHTML = '<span class="text-xs text-gray-500 mr-1">Ommabop bloklar:</span>' +
+          state.meta.popularBlocks.map(b => {
+            const active = state.match.subjectBlock === b;
+            return `<button type="button" data-match-pop="${escapeHtml(b)}" class="match-pop-btn px-2.5 py-1 text-xs rounded-lg border transition-colors ${active ? 'bg-accent-600 text-white border-accent-600' : 'bg-base text-gray-300 border-line hover:bg-elevated'}">${escapeHtml(b)}</button>`;
+          }).join('');
+      }
+
+      function evaluateScoreMatch(rec, userScore) {
+        if (userScore === null || userScore === undefined) return { status: 'none', diff: null };
+        const g = rec.grantNum;
+        const k = rec.kontraktNum;
+        if (g !== null && userScore >= g) return { status: 'grant', diff: +(userScore - g).toFixed(1) };
+        if (k !== null && userScore >= k) return { status: 'kontrakt', diff: +(userScore - k).toFixed(1) };
+        const minT = (g !== null && k !== null) ? Math.min(g, k) : (k !== null ? k : g);
+        if (minT !== null && (minT - userScore) <= 5.0 && (minT - userScore) > 0) {
+          return { status: 'near', diff: +(userScore - minT).toFixed(1) };
+        }
+        return { status: 'below', diff: minT !== null ? +(userScore - minT).toFixed(1) : null };
+      }
+
+      function getStatusBadgeHtml(match) {
+        if (!match || match.status === 'none') return '';
+        if (match.status === 'grant') {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 tabular-nums">Grantga kiradi (+${match.diff.toFixed(1)})</span>`;
+        }
+        if (match.status === 'kontrakt') {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-blue-500/15 text-blue-300 border border-blue-500/30 tabular-nums">Kontraktga kiradi (+${match.diff.toFixed(1)})</span>`;
+        }
+        if (match.status === 'near') {
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30 tabular-nums">Yaqin (${match.diff.toFixed(1)} ball)</span>`;
+        }
+        return '';
+      }
+
+      function renderMatch() {
+        const m = state.match;
+        const hasScore = m.score !== null && !Number.isNaN(m.score);
+
+        // Update optional active badge count
+        let optCnt = 0;
+        if (m.region) optCnt++;
+        if (m.otmType) optCnt++;
+        if (m.form) optCnt++;
+        if (m.lang) optCnt++;
+        if (m.maqsadli !== 'regular') optCnt++;
+        const optBadge = document.getElementById('optActiveCount');
+        if (optCnt > 0) { optBadge.textContent = optCnt; optBadge.classList.remove('hidden'); }
+        else optBadge.classList.add('hidden');
+
+        document.getElementById('matchClearScoreBtn').classList.toggle('hidden', !hasScore);
+        document.getElementById('matchSummaryRow').classList.toggle('hidden', !hasScore);
+        document.getElementById('matchPromptState').classList.toggle('hidden', hasScore);
+        document.getElementById('matchResultsWrap').classList.toggle('hidden', !hasScore);
+
+        if (!hasScore) return;
+
+        let gCnt = 0, kCnt = 0, nCnt = 0;
+        const res = [];
+
+        for (let i = 0; i < state.allRecords.length; i++) {
+          const r = state.allRecords[i];
+          if (m.year && m.year !== 'ALL' && r.year !== m.year) continue;
+          if (m.subjectBlock && r.subjectsStr !== m.subjectBlock) continue;
+          if (m.region && r.region !== m.region) continue;
+          if (m.otmType && r.otmType !== m.otmType) continue;
+          if (m.form && r.form !== m.form) continue;
+          if (m.lang && r.lang !== m.lang) continue;
+          if (m.maqsadli === 'regular' && r.isMaqsadli) continue;
+          if (m.maqsadli === 'only' && !r.isMaqsadli) continue;
+
+          const info = evaluateScoreMatch(r, m.score);
+          if (info.status === 'grant') gCnt++;
+          else if (info.status === 'kontrakt') kCnt++;
+          else if (info.status === 'near') nCnt++;
+
+          if (m.mode === 'all' && info.status !== 'grant' && info.status !== 'kontrakt') continue;
+          if (m.mode === 'grant' && info.status !== 'grant') continue;
+          if (m.mode === 'kontrakt' && info.status !== 'kontrakt') continue;
+          if (m.mode === 'near' && info.status !== 'grant' && info.status !== 'kontrakt' && info.status !== 'near') continue;
+
+          res.push({ rec: r, match: info });
+        }
+
+        document.getElementById('matchGrantCnt').textContent = gCnt.toLocaleString('uz-UZ');
+        document.getElementById('matchKontraktCnt').textContent = kCnt.toLocaleString('uz-UZ');
+        document.getElementById('matchNearCnt').textContent = nCnt.toLocaleString('uz-UZ');
+
+        const rank = { grant: 1, kontrakt: 2, near: 3 };
+        res.sort((a, b) => {
+          const dr = (rank[a.match.status] || 9) - (rank[b.match.status] || 9);
+          if (dr !== 0) return dr;
+          const sa = (a.match.status === 'grant' ? a.rec.grantNum : (a.rec.kontraktNum || a.rec.grantNum)) || 0;
+          const sb = (b.match.status === 'grant' ? b.rec.grantNum : (b.rec.kontraktNum || b.rec.grantNum)) || 0;
+          return sb - sa;
+        });
+
+        state.match.filtered = res;
+        const uniqueOtms = new Set(res.map(x => x.rec.otmName)).size;
+        document.getElementById('matchResultCount').textContent =
+          `${res.length.toLocaleString('uz-UZ')} ta mos yönaliş · ${uniqueOtms} ta OTM`;
+
+        const grid = document.getElementById('matchCardsGrid');
+        const empty = document.getElementById('matchEmptyState');
+        const pag = document.getElementById('matchPagination');
+
+        if (res.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          pag.classList.add('hidden');
+          return;
+        }
+
+        empty.classList.add('hidden');
+        const totalPages = Math.max(1, Math.ceil(res.length / PAGE_SIZE));
+        if (m.page > totalPages) m.page = totalPages;
+        const start = (m.page - 1) * PAGE_SIZE;
+        const slice = res.slice(start, start + PAGE_SIZE);
+
+        grid.innerHTML = slice.map(x => renderDirectionCard(x.rec, x.match)).join('');
+        pag.classList.remove('hidden');
+        document.getElementById('matchPagInfo').textContent = `${start + 1}–${Math.min(start + PAGE_SIZE, res.length)} / ${res.length.toLocaleString('uz-UZ')}`;
+        document.getElementById('matchPageBadge').textContent = `${m.page} / ${totalPages}`;
+        document.getElementById('matchPrevBtn').disabled = m.page <= 1;
+        document.getElementById('matchNextBtn').disabled = m.page >= totalPages;
+        lucide.createIcons();
+      }
+
+      // =====================================================================
+      // MODALS: DETAIL, CALCULATOR, SAVED 5 CHOICES
+      // =====================================================================
+      function formatContactHtml(text) {
+        if (!text) return '<span class="text-gray-500">Ma\'lumot kiritilmagan</span>';
+        return escapeHtml(text).replace(/(https?:\/\/[^\s,]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-accent-400 hover:underline break-all">$1</a>');
+      }
+
+      function openDetailModal(id) {
+        const rec = state.allRecords.find(r => r.id === id);
+        if (!rec) return;
+        state.currentDetailId = id;
+
+        const match = state.match.score !== null ? evaluateScoreMatch(rec, state.match.score) : { status: 'none', diff: null };
+
+        document.getElementById('detailBadges').innerHTML = `
+          <span class="px-2 py-0.5 text-xs rounded-md bg-elevated text-gray-300">${escapeHtml(rec.otmType)}</span>
+          <span class="px-2 py-0.5 text-xs rounded-md bg-base border border-line text-gray-400">${escapeHtml(rec.region)}</span>
+          ${rec.year ? `<span class="px-2 py-0.5 text-xs rounded-md bg-accent-500/15 text-accent-400 tabular-nums">${escapeHtml(rec.year)} yil</span>` : ''}
+          ${getStatusBadgeHtml(match)}
+        `;
+        document.getElementById('detailTitle').textContent = rec.dirName;
+        document.getElementById('detailOtm').textContent = rec.otmName;
+
+        const historyRecs = (state.historyIndex.get(rec.historyKey) || []).slice().sort((a, b) => (b.year || '').localeCompare(a.year || ''));
+        const historyHtml = historyRecs.length > 1 ? `
+          <div>
+            <h4 class="text-xs font-semibold text-gray-300 mb-2">Yillar böyiça ball dinamikasi</h4>
+            <div class="border border-line rounded-xl overflow-hidden">
+              <table class="w-full text-xs">
+                <thead class="bg-elevated text-gray-400">
+                  <tr>
+                    <th class="py-2 px-3 text-left">Qabul yili</th>
+                    <th class="py-2 px-3 text-right">Grant bali</th>
+                    <th class="py-2 px-3 text-right">Kontrakt bali</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-line tabular-nums">
+                  ${historyRecs.map(h => `
+                    <tr class="${h.id === rec.id ? 'bg-accent-500/10 font-medium' : ''}">
+                      <td class="py-2 px-3 text-gray-200">${escapeHtml(h.year || '—')}</td>
+                      <td class="py-2 px-3 text-right text-emerald-400">${formatScore(h.grantNum)}</td>
+                      <td class="py-2 px-3 text-right text-accent-400">${formatScore(h.kontraktNum)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ` : '';
+
+        document.getElementById('detailBody').innerHTML = `
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+              <span class="text-xs text-emerald-300 block">Grant ötiş bali</span>
+              <span class="text-2xl font-bold text-emerald-400 tabular-nums">${formatScore(rec.grantNum)}</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-blue-500/10 border border-blue-500/25">
+              <span class="text-xs text-blue-300 block">Kontrakt ötiş bali</span>
+              <span class="text-2xl font-bold text-accent-400 tabular-nums">${formatScore(rec.kontraktNum)}</span>
+            </div>
+          </div>
+
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm bg-base border border-line rounded-xl p-4">
+            <div><dt class="text-gray-500 text-xs">Fanlar majmuasi</dt><dd class="font-medium text-gray-200 mt-0.5">${escapeHtml(rec.subjectsStr || '—')}</dd></div>
+            <div><dt class="text-gray-500 text-xs">Yönaliş şifri</dt><dd class="font-medium text-gray-200 mt-0.5 tabular-nums">${escapeHtml(rec.dirCode || '—')}</dd></div>
+            <div><dt class="text-gray-500 text-xs">Ta'lim şakli</dt><dd class="font-medium text-gray-200 mt-0.5">${escapeHtml(rec.form || '—')}</dd></div>
+            <div><dt class="text-gray-500 text-xs">Ta'lim tili</dt><dd class="font-medium text-gray-200 mt-0.5">${escapeHtml(rec.lang || '—')}</dd></div>
+          </dl>
+
+          ${historyHtml}
+
+          <div>
+            <h4 class="text-xs font-semibold text-gray-300 mb-1.5">Manzil va aloqa</h4>
+            <p class="text-xs sm:text-sm text-gray-400 leading-relaxed">${formatContactHtml(rec.contact)}</p>
+          </div>
+        `;
+
+        updateDetailSaveButton();
+        document.getElementById('detailLinks').innerHTML = rec.sourceUrl
+          ? `<a href="${escapeHtml(rec.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-accent-600 rounded-xl hover:bg-accent-700">Manbani oçiş <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`
+          : '';
+
+        const m = document.getElementById('detailModal');
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+        lucide.createIcons();
+      }
+
+      function updateDetailSaveButton() {
+        const btn = document.getElementById('detailSaveBtn');
+        const isSaved = state.savedIds.includes(state.currentDetailId);
+        if (isSaved) {
+          btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-xl border bg-accent-500/20 border-accent-500/40 text-accent-400';
+          btn.innerHTML = '<i data-lucide="bookmark-check" class="w-4 h-4"></i> Tanlovda saqlangan';
+        } else {
+          btn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-xl border bg-base border-line text-gray-300 hover:bg-elevated';
+          btn.innerHTML = '<i data-lucide="bookmark-plus" class="w-4 h-4"></i> Tanlovimga qöşiş';
+        }
+        lucide.createIcons();
+      }
+
+      function toggleSaved(id) {
+        const idx = state.savedIds.indexOf(id);
+        if (idx >= 0) {
+          state.savedIds.splice(idx, 1);
+          showToast('Yönaliş tanlovdan olib taşlandi');
+        } else {
+          if (state.savedIds.length >= 5) {
+            showToast('Eng köpi bilan 5 ta yönaliş tanlaş mumkin');
+            return;
+          }
+          state.savedIds.push(id);
+          showToast(`Tanlovga qöşildi (${state.savedIds.length}/5)`);
+        }
+        persistSavedToStorage();
+        document.getElementById('savedCountBadge').textContent = state.savedIds.length;
+        if (state.currentDetailId === id) updateDetailSaveButton();
+        if (state.activeNav === 'home') renderHome();
+        else if (state.activeNav === 'advanced') renderAdvanced();
+        else renderMatch();
+      }
+
+      function renderSavedModal() {
+        const body = document.getElementById('savedModalBody');
+        const recs = state.savedIds.map(id => state.allRecords.find(r => r.id === id)).filter(Boolean);
+        if (recs.length === 0) {
+          body.innerHTML = `
+            <div class="py-10 text-center space-y-2">
+              <p class="text-sm font-medium text-gray-200">Hali yönaliş tanlanmagan</p>
+              <p class="text-xs text-gray-500">Istalgan yönalişdagi saqlaş belgisini bosib, 5 tagaça ustuvor tanlov yiğing.</p>
+            </div>`;
+          return;
+        }
+        body.innerHTML = recs.map((rec, i) => `
+          <div class="border border-line bg-base/60 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-accent-600 text-white text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5 tabular-nums">${i + 1}</span>
+              <div class="min-w-0">
+                <h4 class="text-sm font-semibold text-gray-100">${escapeHtml(rec.dirName)}</h4>
+                <p class="text-xs text-gray-400 mt-0.5">${escapeHtml(rec.otmName)} · ${escapeHtml(rec.region)}</p>
+                <p class="text-xs text-gray-500 mt-0.5">${escapeHtml(rec.subjectsStr)} · ${escapeHtml(rec.form)} · ${escapeHtml(rec.lang)}</p>
+              </div>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+              <div class="flex items-center gap-3 text-xs tabular-nums">
+                <div><span class="text-gray-500">Grant:</span> <strong class="text-emerald-400">${formatScore(rec.grantNum)}</strong></div>
+                <div><span class="text-gray-500">Kontrakt:</span> <strong class="text-accent-400">${formatScore(rec.kontraktNum)}</strong></div>
+              </div>
+              <div class="no-print flex items-center gap-1">
+                <button type="button" data-move-up="${i}" ${i === 0 ? 'disabled' : ''} class="p-1 rounded border border-line text-gray-400 hover:bg-elevated disabled:opacity-30"><i data-lucide="arrow-up" class="w-3.5 h-3.5"></i></button>
+                <button type="button" data-move-down="${i}" ${i === recs.length - 1 ? 'disabled' : ''} class="p-1 rounded border border-line text-gray-400 hover:bg-elevated disabled:opacity-30"><i data-lucide="arrow-down" class="w-3.5 h-3.5"></i></button>
+                <button type="button" data-remove-saved="${escapeHtml(rec.id)}" class="saved-remove-btn p-1 rounded border border-line text-rose-400 hover:bg-rose-500/10"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+        lucide.createIcons();
+      }
+
+      function updateCalcTotal() {
+        const s1 = Math.min(30, Math.max(0, parseInt(document.getElementById('calcSub1').value, 10) || 0));
+        const s2 = Math.min(30, Math.max(0, parseInt(document.getElementById('calcSub2').value, 10) || 0));
+        const m1 = Math.min(10, Math.max(0, parseInt(document.getElementById('calcM1').value, 10) || 0));
+        const m2 = Math.min(10, Math.max(0, parseInt(document.getElementById('calcM2').value, 10) || 0));
+        const m3 = Math.min(10, Math.max(0, parseInt(document.getElementById('calcM3').value, 10) || 0));
+        const p1 = +(s1 * 3.1).toFixed(1), p2 = +(s2 * 2.1).toFixed(1);
+        const pm1 = +(m1 * 1.1).toFixed(1), pm2 = +(m2 * 1.1).toFixed(1), pm3 = +(m3 * 1.1).toFixed(1);
+        const total = +(p1 + p2 + pm1 + pm2 + pm3).toFixed(1);
+
+        document.getElementById('calcSub1Pts').textContent = p1.toFixed(1);
+        document.getElementById('calcSub2Pts').textContent = p2.toFixed(1);
+        document.getElementById('calcM1Pts').textContent = pm1.toFixed(1);
+        document.getElementById('calcM2Pts').textContent = pm2.toFixed(1);
+        document.getElementById('calcM3Pts').textContent = pm3.toFixed(1);
+        document.getElementById('calcTotalDisplay').textContent = total.toFixed(1);
+        return total;
+      }
+
+      function resetAdvancedFilters() {
+        const a = state.adv;
+        a.query = ''; a.year = state.meta.years[0] || ''; a.otmTypes.clear(); a.regions.clear();
+        a.otmName = ''; a.subjectBlock = ''; a.singleSubject = ''; a.studyForms.clear(); a.languages.clear();
+        a.maqsadli = 'all'; a.grantOnly = false;
+        a.minGrant = null; a.maxGrant = null; a.minKontrakt = null; a.maxKontrakt = null;
+        a.sortBy = 'grant_desc'; a.page = 1;
+
+        document.getElementById('advSearch').value = '';
+        document.getElementById('advRegionSearch').value = '';
+        document.getElementById('advMaqsadli').value = 'all';
+        document.getElementById('advGrantOnly').checked = false;
+        document.getElementById('advMinGrant').value = '';
+        document.getElementById('advMaxGrant').value = '';
+        document.getElementById('advMinKontrakt').value = '';
+        document.getElementById('advMaxKontrakt').value = '';
+        document.getElementById('advSort').value = 'grant_desc';
+
+        populateAdvControls();
+        renderAdvanced();
+      }
+
+      function toggleAdvDrawer(open) {
+        const sb = document.getElementById('advSidebar');
+        const bd = document.getElementById('advBackdrop');
+        if (open) { sb.classList.remove('-translate-x-full'); bd.classList.remove('hidden'); }
+        else { sb.classList.add('-translate-x-full'); bd.classList.add('hidden'); }
+      }
+
+      function bindEvents() {
+        // Bottom Nav
+        document.getElementById('bottomNav').addEventListener('click', (e) => {
+          const btn = e.target.closest('.nav-btn');
+          if (btn) switchMainNav(btn.getAttribute('data-nav'));
+        });
+
+        // Retry & Local JSON
+        document.getElementById('retryFetchBtn').addEventListener('click', fetchLiveData);
+        document.getElementById('localJsonInput').addEventListener('change', (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              ingestData(JSON.parse(reader.result), false);
+              showToast('Mahalliy JSON fayl yuklandi');
+            } catch (err) {
+              showToast('JSON fayl formatida xatolik bor');
+            }
+          };
+          reader.readAsText(file);
+        });
+
+        // --- VIEW 1: HOME ---
+        document.getElementById('homeYear').addEventListener('change', (e) => {
+          state.home.year = e.target.value; state.home.page = 1; populateHomeOtmSelect(); renderHome();
+        });
+        document.getElementById('homeRegion').addEventListener('change', (e) => {
+          state.home.region = e.target.value; state.home.page = 1; populateHomeOtmSelect(); renderHome();
+        });
+        document.getElementById('homeOtm').addEventListener('change', (e) => {
+          state.home.otm = e.target.value; state.home.page = 1; renderHome();
+        });
+        document.getElementById('homeForm').addEventListener('change', (e) => {
+          state.home.form = e.target.value; state.home.page = 1; renderHome();
+        });
+        document.getElementById('homeSort').addEventListener('change', (e) => {
+          state.home.sort = e.target.value; state.home.page = 1; renderHome();
+        });
+        let homeTimer = null;
+        document.getElementById('homeQuickSearch').addEventListener('input', (e) => {
+          clearTimeout(homeTimer);
+          homeTimer = setTimeout(() => { state.home.query = e.target.value.trim(); state.home.page = 1; renderHome(); }, 150);
+        });
+        document.getElementById('homeResetBtn').addEventListener('click', () => {
+          state.home.year = state.meta.years[0] || '';
+          state.home.region = ''; state.home.otm = ''; state.home.form = ''; state.home.query = ''; state.home.page = 1;
+          document.getElementById('homeYear').value = state.home.year;
+          document.getElementById('homeRegion').value = '';
+          document.getElementById('homeForm').value = '';
+          document.getElementById('homeQuickSearch').value = '';
+          populateHomeOtmSelect();
+          renderHome();
+        });
+        document.getElementById('homePrevBtn').addEventListener('click', () => { if (state.home.page > 1) { state.home.page--; renderHome(); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+        document.getElementById('homeNextBtn').addEventListener('click', () => {
+          if (state.home.page < Math.ceil(state.home.filtered.length / PAGE_SIZE)) { state.home.page++; renderHome(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        });
+
+        // --- VIEW 2: ADVANCED ---
+        document.getElementById('advMobileFilterBtn').addEventListener('click', () => toggleAdvDrawer(true));
+        document.getElementById('advCloseDrawerBtn').addEventListener('click', () => toggleAdvDrawer(false));
+        document.getElementById('advBackdrop').addEventListener('click', () => toggleAdvDrawer(false));
+        document.getElementById('advResetBtn').addEventListener('click', resetAdvancedFilters);
+        document.getElementById('advEmptyResetBtn').addEventListener('click', resetAdvancedFilters);
+
+        let advTimer = null;
+        document.getElementById('advSearch').addEventListener('input', (e) => {
+          clearTimeout(advTimer);
+          advTimer = setTimeout(() => { state.adv.query = e.target.value.trim(); state.adv.page = 1; renderAdvanced(); }, 160);
+        });
+        document.getElementById('advYearPills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.adv-year-pill');
+          if (!btn) return;
+          state.adv.year = btn.getAttribute('data-adv-year'); state.adv.page = 1; populateAdvControls(); renderAdvanced();
+        });
+        document.getElementById('advOtmTypePills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.adv-multi-pill'); if (!btn) return;
+          const v = btn.getAttribute('data-advOtmType');
+          state.adv.otmTypes.has(v) ? state.adv.otmTypes.delete(v) : state.adv.otmTypes.add(v);
+          state.adv.page = 1; renderAdvMultiPills('advOtmTypePills', state.meta.otmTypes, state.adv.otmTypes, 'advOtmType'); populateAdvOtmSelect(); renderAdvanced();
+        });
+        document.getElementById('advFormPills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.adv-multi-pill'); if (!btn) return;
+          const v = btn.getAttribute('data-advForm');
+          state.adv.studyForms.has(v) ? state.adv.studyForms.delete(v) : state.adv.studyForms.add(v);
+          state.adv.page = 1; renderAdvMultiPills('advFormPills', state.meta.studyForms, state.adv.studyForms, 'advForm'); renderAdvanced();
+        });
+        document.getElementById('advLangPills').addEventListener('click', (e) => {
+          const btn = e.target.closest('.adv-multi-pill'); if (!btn) return;
+          const v = btn.getAttribute('data-advLang');
+          state.adv.languages.has(v) ? state.adv.languages.delete(v) : state.adv.languages.add(v);
+          state.adv.page = 1; renderAdvMultiPills('advLangPills', state.meta.languages, state.adv.languages, 'advLang'); renderAdvanced();
+        });
+        document.getElementById('advRegionSearch').addEventListener('input', renderAdvRegionList);
+        document.getElementById('advRegionList').addEventListener('change', (e) => {
+          if (!e.target.classList.contains('adv-region-cb')) return;
+          if (e.target.checked) state.adv.regions.add(e.target.value); else state.adv.regions.delete(e.target.value);
+          state.adv.page = 1; renderAdvRegionList(); populateAdvOtmSelect(); renderAdvanced();
+        });
+        document.getElementById('advOtmSelect').addEventListener('change', (e) => { state.adv.otmName = e.target.value; state.adv.page = 1; renderAdvanced(); });
+        document.getElementById('advBlockSelect').addEventListener('change', (e) => { state.adv.subjectBlock = e.target.value; state.adv.page = 1; renderAdvanced(); });
+        document.getElementById('advSingleSubSelect').addEventListener('change', (e) => { state.adv.singleSubject = e.target.value; state.adv.page = 1; renderAdvanced(); });
+        document.getElementById('advMaqsadli').addEventListener('change', (e) => { state.adv.maqsadli = e.target.value; state.adv.page = 1; renderAdvanced(); });
+        document.getElementById('advGrantOnly').addEventListener('change', (e) => { state.adv.grantOnly = e.target.checked; state.adv.page = 1; renderAdvanced(); });
+        ['advMinGrant', 'advMaxGrant', 'advMinKontrakt', 'advMaxKontrakt'].forEach(id => {
+          document.getElementById(id).addEventListener('input', () => {
+            const p = elId => { const v = document.getElementById(elId).value; return v === '' ? null : parseFloat(v); };
+            state.adv.minGrant = p('advMinGrant'); state.adv.maxGrant = p('advMaxGrant');
+            state.adv.minKontrakt = p('advMinKontrakt'); state.adv.maxKontrakt = p('advMaxKontrakt');
+            state.adv.page = 1; renderAdvanced();
+          });
+        });
+        document.getElementById('advSort').addEventListener('change', (e) => { state.adv.sortBy = e.target.value; state.adv.page = 1; renderAdvanced(); });
+        document.querySelectorAll('.adv-subtab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.adv.subtab = btn.getAttribute('data-adv-subtab');
+            document.querySelectorAll('.adv-subtab-btn').forEach(b => {
+              const active = b.getAttribute('data-adv-subtab') === state.adv.subtab;
+              b.className = active
+                ? 'adv-subtab-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-elevated text-gray-100 transition-colors'
+                : 'adv-subtab-btn px-3 py-1.5 text-xs font-medium rounded-lg text-gray-400 hover:text-gray-200 transition-colors';
+            });
+            renderAdvanced();
+          });
+        });
+        document.getElementById('advCardsBtn').addEventListener('click', () => {
+          state.adv.viewMode = 'cards';
+          document.getElementById('advCardsBtn').className = 'px-2 py-1.5 text-gray-100 bg-elevated';
+          document.getElementById('advTableBtn').className = 'px-2 py-1.5 text-gray-500 hover:text-gray-300';
+          renderAdvList();
+        });
+        document.getElementById('advTableBtn').addEventListener('click', () => {
+          state.adv.viewMode = 'table';
+          document.getElementById('advTableBtn').className = 'px-2 py-1.5 text-gray-100 bg-elevated';
+          document.getElementById('advCardsBtn').className = 'px-2 py-1.5 text-gray-500 hover:text-gray-300';
+          renderAdvList();
+        });
+        document.getElementById('advActiveChips').addEventListener('click', (e) => {
+          const btn = e.target.closest('.adv-chip-remove'); if (!btn) return;
+          const k = btn.getAttribute('data-adv-chip'), v = btn.getAttribute('data-adv-val');
+          if (k === 'query') { state.adv.query = ''; document.getElementById('advSearch').value = ''; }
+          else if (k === 'year') state.adv.year = 'ALL';
+          else if (k === 'otmType') state.adv.otmTypes.delete(v);
+          else if (k === 'region') state.adv.regions.delete(v);
+          else if (k === 'otmName') state.adv.otmName = '';
+          else if (k === 'subjectBlock') state.adv.subjectBlock = '';
+          else if (k === 'singleSubject') state.adv.singleSubject = '';
+          else if (k === 'studyForm') state.adv.studyForms.delete(v);
+          else if (k === 'language') state.adv.languages.delete(v);
+          else if (k === 'maqsadli') { state.adv.maqsadli = 'all'; document.getElementById('advMaqsadli').value = 'all'; }
+          else if (k === 'grantOnly') { state.adv.grantOnly = false; document.getElementById('advGrantOnly').checked = false; }
+          else if (k === 'grantRange') { state.adv.minGrant = null; state.adv.maxGrant = null; document.getElementById('advMinGrant').value = ''; document.getElementById('advMaxGrant').value = ''; }
+          else if (k === 'kontraktRange') { state.adv.minKontrakt = null; state.adv.maxKontrakt = null; document.getElementById('advMinKontrakt').value = ''; document.getElementById('advMaxKontrakt').value = ''; }
+          state.adv.page = 1; populateAdvControls(); renderAdvanced();
+        });
+        document.getElementById('advPrevBtn').addEventListener('click', () => { if (state.adv.page > 1) { state.adv.page--; renderAdvList(); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+        document.getElementById('advNextBtn').addEventListener('click', () => {
+          if (state.adv.page < Math.ceil(state.adv.filtered.length / PAGE_SIZE)) { state.adv.page++; renderAdvList(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        });
+
+        // --- VIEW 3: MATCH ---
+        document.getElementById('matchBlockSelect').addEventListener('change', (e) => {
+          state.match.subjectBlock = e.target.value; state.match.page = 1; renderMatchPopularBlocks(); renderMatch();
+        });
+        document.getElementById('matchPopularBlocks').addEventListener('click', (e) => {
+          const btn = e.target.closest('.match-pop-btn'); if (!btn) return;
+          const v = btn.getAttribute('data-match-pop');
+          state.match.subjectBlock = state.match.subjectBlock === v ? '' : v;
+          document.getElementById('matchBlockSelect').value = state.match.subjectBlock;
+          state.match.page = 1; renderMatchPopularBlocks(); renderMatch();
+        });
+        let mScoreTimer = null;
+        document.getElementById('matchScoreInput').addEventListener('input', (e) => {
+          clearTimeout(mScoreTimer);
+          mScoreTimer = setTimeout(() => {
+            const raw = e.target.value;
+            if (raw === '') { state.match.score = null; document.getElementById('matchScoreRange').value = '0'; }
+            else {
+              const v = Math.min(189, Math.max(0, parseFloat(raw)));
+              state.match.score = Number.isNaN(v) ? null : v;
+              document.getElementById('matchScoreRange').value = state.match.score ?? 0;
+            }
+            state.match.page = 1; renderMatch();
+          }, 110);
+        });
+        document.getElementById('matchScoreRange').addEventListener('input', (e) => {
+          const v = parseFloat(e.target.value);
+          state.match.score = v > 0 ? v : null;
+          document.getElementById('matchScoreInput').value = v > 0 ? v : '';
+          state.match.page = 1; renderMatch();
+        });
+        document.getElementById('matchClearScoreBtn').addEventListener('click', () => {
+          state.match.score = null;
+          document.getElementById('matchScoreInput').value = '';
+          document.getElementById('matchScoreRange').value = '0';
+          renderMatch();
+        });
+        document.getElementById('matchModeSelect').addEventListener('change', (e) => { state.match.mode = e.target.value; state.match.page = 1; renderMatch(); });
+        document.getElementById('matchSummaryRow').addEventListener('click', (e) => {
+          const btn = e.target.closest('.match-bucket-btn'); if (!btn) return;
+          state.match.mode = btn.getAttribute('data-match-bucket');
+          document.getElementById('matchModeSelect').value = state.match.mode;
+          state.match.page = 1; renderMatch();
+        });
+        document.getElementById('toggleOptionalBtn').addEventListener('click', () => {
+          state.match.optionalOpen = !state.match.optionalOpen;
+          document.getElementById('optionalParamsPanel').classList.toggle('hidden', !state.match.optionalOpen);
+          document.getElementById('optChevron').classList.toggle('rotate-180', state.match.optionalOpen);
+        });
+        ['matchYear', 'matchRegion', 'matchOtmType', 'matchForm', 'matchLang', 'matchMaqsadli'].forEach(id => {
+          document.getElementById(id).addEventListener('change', () => {
+            state.match.year = document.getElementById('matchYear').value;
+            state.match.region = document.getElementById('matchRegion').value;
+            state.match.otmType = document.getElementById('matchOtmType').value;
+            state.match.form = document.getElementById('matchForm').value;
+            state.match.lang = document.getElementById('matchLang').value;
+            state.match.maqsadli = document.getElementById('matchMaqsadli').value;
+            state.match.page = 1; renderMatch();
+          });
+        });
+        document.getElementById('matchResetAllBtn').addEventListener('click', () => {
+          state.match.subjectBlock = ''; state.match.score = null; state.match.mode = 'all';
+          state.match.region = ''; state.match.otmType = ''; state.match.form = ''; state.match.lang = ''; state.match.maqsadli = 'regular';
+          document.getElementById('matchBlockSelect').value = '';
+          document.getElementById('matchScoreInput').value = '';
+          document.getElementById('matchScoreRange').value = '0';
+          document.getElementById('matchModeSelect').value = 'all';
+          document.getElementById('matchRegion').value = '';
+          document.getElementById('matchOtmType').value = '';
+          document.getElementById('matchForm').value = '';
+          document.getElementById('matchLang').value = '';
+          document.getElementById('matchMaqsadli').value = 'regular';
+          renderMatchPopularBlocks(); renderMatch();
+        });
+        document.getElementById('matchPrevBtn').addEventListener('click', () => { if (state.match.page > 1) { state.match.page--; renderMatch(); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+        document.getElementById('matchNextBtn').addEventListener('click', () => {
+          if (state.match.page < Math.ceil(state.match.filtered.length / PAGE_SIZE)) { state.match.page++; renderMatch(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        });
+
+        // Delegated body actions
+        document.body.addEventListener('click', (e) => {
+          const detailBtn = e.target.closest('.open-detail-btn');
+          if (detailBtn) { openDetailModal(detailBtn.getAttribute('data-detail-id')); return; }
+          const saveBtn = e.target.closest('.save-toggle-btn');
+          if (saveBtn) { toggleSaved(saveBtn.getAttribute('data-save-id')); return; }
+          const grpBtn = e.target.closest('.group-toggle-btn');
+          if (grpBtn) {
+            const idx = grpBtn.getAttribute('data-group-idx');
+            const body = document.getElementById('groupBody-' + idx);
+            if (body) body.classList.toggle('hidden');
+            const ic = grpBtn.querySelector('[data-lucide="chevron-down"]');
+            if (ic) ic.classList.toggle('rotate-180');
+          }
+        });
+
+        // Modals
+        const closeDetail = () => { const m = document.getElementById('detailModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+        document.getElementById('closeDetailBtn').addEventListener('click', closeDetail);
+        document.getElementById('detailModal').addEventListener('click', (e) => { if (e.target.id === 'detailModal') closeDetail(); });
+        document.getElementById('detailSaveBtn').addEventListener('click', () => { if (state.currentDetailId) toggleSaved(state.currentDetailId); });
+
+        const openCalc = () => { updateCalcTotal(); const m = document.getElementById('calcModal'); m.classList.remove('hidden'); m.classList.add('flex'); };
+        const closeCalc = () => { const m = document.getElementById('calcModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+        document.getElementById('openCalcBtn').addEventListener('click', openCalc);
+        document.getElementById('matchCalcShortcut').addEventListener('click', openCalc);
+        document.getElementById('closeCalcBtn').addEventListener('click', closeCalc);
+        document.getElementById('cancelCalcBtn').addEventListener('click', closeCalc);
+        document.getElementById('calcModal').addEventListener('click', (e) => { if (e.target.id === 'calcModal') closeCalc(); });
+        ['calcSub1', 'calcSub2', 'calcM1', 'calcM2', 'calcM3'].forEach(id => document.getElementById(id).addEventListener('input', updateCalcTotal));
+        document.getElementById('applyCalcBtn').addEventListener('click', () => {
+          const total = updateCalcTotal();
+          state.match.score = total;
+          document.getElementById('matchScoreInput').value = total;
+          document.getElementById('matchScoreRange').value = total;
+          closeCalc();
+          switchMainNav('match');
+          showToast(`Hisoblangan ball (${total.toFixed(1)}) qöllanildi`);
+        });
+
+        const openSaved = () => { renderSavedModal(); const m = document.getElementById('savedModal'); m.classList.remove('hidden'); m.classList.add('flex'); };
+        const closeSaved = () => { const m = document.getElementById('savedModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+        document.getElementById('openSavedBtn').addEventListener('click', openSaved);
+        document.getElementById('closeSavedBtn').addEventListener('click', closeSaved);
+        document.getElementById('savedModal').addEventListener('click', (e) => { if (e.target.id === 'savedModal') closeSaved(); });
+        document.getElementById('savedModalBody').addEventListener('click', (e) => {
+          const up = e.target.closest('[data-move-up]');
+          if (up) {
+            const idx = parseInt(up.getAttribute('data-move-up'), 10);
+            if (idx > 0) { [state.savedIds[idx - 1], state.savedIds[idx]] = [state.savedIds[idx], state.savedIds[idx - 1]]; persistSavedToStorage(); renderSavedModal(); }
+            return;
+          }
+          const dn = e.target.closest('[data-move-down]');
+          if (dn) {
+            const idx = parseInt(dn.getAttribute('data-move-down'), 10);
+            if (idx < state.savedIds.length - 1) { [state.savedIds[idx + 1], state.savedIds[idx]] = [state.savedIds[idx], state.savedIds[idx + 1]]; persistSavedToStorage(); renderSavedModal(); }
+            return;
+          }
+          const rem = e.target.closest('.saved-remove-btn');
+          if (rem) { toggleSaved(rem.getAttribute('data-remove-saved')); renderSavedModal(); }
+        });
+        document.getElementById('clearSavedBtn').addEventListener('click', () => {
+          state.savedIds = []; persistSavedToStorage();
+          document.getElementById('savedCountBadge').textContent = '0';
+          renderSavedModal(); switchMainNav(state.activeNav); showToast('Tanlov röyxati tozalandi');
+        });
+        document.getElementById('copySavedBtn').addEventListener('click', () => {
+          const recs = state.savedIds.map(id => state.allRecords.find(r => r.id === id)).filter(Boolean);
+          if (!recs.length) { showToast('Nusxa oliş uçun yönaliş tanlang'); return; }
+          const text = ['Mening 5 ta OTM tanlovim:', ...recs.map((r, i) => `${i + 1}. ${r.dirName} — ${r.otmName} (${r.form}, ${r.lang}) | Grant: ${formatScore(r.grantNum)}, Kontrakt: ${formatScore(r.kontraktNum)}`)].join('\n');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => showToast('Röyxat nusxalandi')).catch(() => fallbackCopy(text));
+          } else fallbackCopy(text);
+        });
+        document.getElementById('printSavedBtn').addEventListener('click', () => window.print());
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') { closeDetail(); closeCalc(); closeSaved(); toggleAdvDrawer(false); }
+        });
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast('Röyxat nusxalandi'); } catch (e) { showToast('Nusxa olib bölmadi'); }
+        ta.remove();
+      }
+
+      loadSavedFromStorage();
+      document.getElementById('savedCountBadge').textContent = state.savedIds.length;
+      bindEvents();
+      lucide.createIcons();
+      fetchLiveData();
+    })();
+  </script>
+</body>
+</html>
