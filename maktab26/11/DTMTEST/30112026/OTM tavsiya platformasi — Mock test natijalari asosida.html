@@ -1,0 +1,2607 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTM tavsiya platformasi — Mock test natijalari asosida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-elevated: #0d1424;
+      --bg-card: rgba(15, 23, 42, 0.76);
+      --bg-card-hover: rgba(21, 32, 56, 0.92);
+      --bg-input: rgba(11, 18, 33, 0.88);
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(148, 163, 184, 0.26);
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+
+      --accent-blue: #4f7cff;
+      --accent-indigo: #6366f1;
+      --accent-soft: rgba(79, 124, 255, 0.14);
+      --accent-border: rgba(99, 102, 241, 0.36);
+
+      --grant-color: #10b981;
+      --grant-text: #34d399;
+      --grant-soft: rgba(16, 185, 129, 0.14);
+      --grant-border: rgba(16, 185, 129, 0.34);
+
+      --kontrakt-color: #f59e0b;
+      --kontrakt-text: #fbbf24;
+      --kontrakt-soft: rgba(245, 158, 11, 0.14);
+      --kontrakt-border: rgba(245, 158, 11, 0.34);
+
+      --danger-text: #fb7185;
+      --danger-soft: rgba(244, 63, 94, 0.12);
+      --danger-border: rgba(244, 63, 94, 0.3);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-card: 0 12px 32px -12px rgba(2, 6, 23, 0.72), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+      --shadow-hero: 0 24px 60px -18px rgba(2, 6, 23, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-med: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      color-scheme: dark;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Ambient background lighting */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 45% at 12% -8%, rgba(79, 124, 255, 0.16), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 88% 4%, rgba(99, 102, 241, 0.13), transparent 62%),
+        radial-gradient(ellipse 45% 35% at 50% 100%, rgba(16, 185, 129, 0.06), transparent 65%);
+    }
+
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, #000 20%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, #000 20%, transparent 80%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding: 10px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+      box-shadow: 0 8px 20px -6px rgba(79, 124, 255, 0.65);
+      color: #ffffff;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-subtitle {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Year selector in top-right */
+    .year-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .year-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .year-select-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .year-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: rgba(15, 23, 42, 0.92);
+      color: var(--text-primary);
+      border: 1px solid var(--accent-border);
+      border-radius: 11px;
+      padding: 8px 34px 8px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+      box-shadow: 0 4px 16px -6px rgba(79, 124, 255, 0.35);
+    }
+
+    .year-select:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+      background: rgba(22, 34, 59, 0.96);
+    }
+
+    .year-select:focus-visible {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.25);
+    }
+
+    .year-select:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 11px;
+      pointer-events: none;
+      color: var(--text-secondary);
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Main content */
+    main {
+      flex: 1;
+      padding: 28px 0 48px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Entrance animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroReveal {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* Loading skeleton */
+    .skeleton-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .skeleton-box {
+      border-radius: var(--radius-lg);
+      background: linear-gradient(
+        100deg,
+        rgba(15, 23, 42, 0.72) 25%,
+        rgba(30, 41, 69, 0.85) 50%,
+        rgba(15, 23, 42, 0.72) 75%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 1.6s infinite linear;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .skeleton-hero {
+      height: 196px;
+    }
+
+    .skeleton-banner {
+      height: 92px;
+      border-radius: var(--radius-md);
+    }
+
+    .skeleton-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .skeleton-card {
+      height: 220px;
+      border-radius: var(--radius-md);
+    }
+
+    .loading-caption {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      padding: 6px 0 4px;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(99, 102, 241, 0.25);
+      border-top-color: var(--accent-blue);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Student Hero Card (3D Glassmorphism) */
+    .student-hero-wrap {
+      perspective: 1100px;
+      margin-bottom: 22px;
+      animation: heroReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .student-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      background:
+        linear-gradient(135deg, rgba(22, 33, 62, 0.84) 0%, rgba(12, 19, 36, 0.9) 55%, rgba(16, 26, 48, 0.86) 100%);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: var(--shadow-hero);
+      transform-style: preserve-3d;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow var(--transition-med);
+      overflow: hidden;
+    }
+
+    /* Gradient border mask */
+    .student-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(
+        135deg,
+        rgba(99, 102, 241, 0.65),
+        rgba(79, 124, 255, 0.22) 42%,
+        rgba(16, 185, 129, 0.42)
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Subtle spotlight */
+    .student-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        520px circle at var(--mx, 20%) var(--my, 20%),
+        rgba(99, 102, 241, 0.14),
+        transparent 58%
+      );
+      pointer-events: none;
+      transition: opacity var(--transition-med);
+    }
+
+    .student-card-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .student-meta-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .student-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #c7d2fe;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(99, 102, 241, 0.34);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .year-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .student-name {
+      font-size: clamp(1.38rem, 2.5vw, 1.95rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.24;
+      color: #ffffff;
+      margin-bottom: 16px;
+      word-break: break-word;
+    }
+
+    .subjects-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .subjects-label {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .subjects-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .subject-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      background: rgba(7, 11, 20, 0.56);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      box-shadow: 0 4px 12px -6px rgba(2, 6, 23, 0.8);
+    }
+
+    .subject-order {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(79, 124, 255, 0.2);
+      color: #93c5fd;
+      flex-shrink: 0;
+    }
+
+    /* Prominent Score Box */
+    .score-panel {
+      min-width: 200px;
+      padding: 20px 26px;
+      border-radius: 18px;
+      background: linear-gradient(150deg, rgba(79, 124, 255, 0.16), rgba(15, 23, 42, 0.82));
+      border: 1px solid rgba(99, 102, 241, 0.34);
+      text-align: center;
+      box-shadow: 0 14px 32px -14px rgba(79, 124, 255, 0.45), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+    }
+
+    .score-caption {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #bfdbfe;
+      margin-bottom: 6px;
+    }
+
+    .score-value {
+      font-size: clamp(2.25rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, #ffffff 15%, #bfdbfe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .score-unit {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 6px;
+    }
+
+    /* Recommendation Notice Banner */
+    .recommendation-banner {
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+    }
+
+    .recommendation-lead {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .summary-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid var(--border-subtle);
+      background: rgba(7, 11, 20, 0.55);
+      color: var(--text-primary);
+    }
+
+    .metric-pill.total {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: #dbeafe;
+    }
+
+    .metric-pill.grant {
+      border-color: var(--grant-border);
+      background: var(--grant-soft);
+      color: var(--grant-text);
+    }
+
+    .metric-pill.kontrakt {
+      border-color: var(--kontrakt-border);
+      background: var(--kontrakt-soft);
+      color: var(--kontrakt-text);
+    }
+
+    .metric-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .metric-pill.total .metric-dot { background: var(--accent-blue); }
+    .metric-pill.grant .metric-dot { background: var(--grant-color); }
+    .metric-pill.kontrakt .metric-dot { background: var(--kontrakt-color); }
+
+    .disclaimer-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Filter Panel */
+    .filters-panel {
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+    }
+
+    .filters-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active {
+      background: var(--accent-blue);
+      color: #ffffff;
+      box-shadow: 0 4px 14px -4px rgba(79, 124, 255, 0.65);
+    }
+
+    .seg-btn.active[data-status="GRANT"] {
+      background: var(--grant-color);
+      box-shadow: 0 4px 14px -4px rgba(16, 185, 129, 0.6);
+    }
+
+    .seg-btn.active[data-status="KONTRAKT"] {
+      background: var(--kontrakt-color);
+      color: #0b1120;
+      box-shadow: 0 4px 14px -4px rgba(245, 158, 11, 0.55);
+    }
+
+    .filters-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sort-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .btn-reset {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .btn-reset:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+      background: rgba(51, 65, 85, 0.72);
+    }
+
+    .btn-reset:focus-visible,
+    .seg-btn:focus-visible,
+    .btn-primary:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.32);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 11px;
+      width: 15px;
+      height: 15px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .control-input,
+    .control-select {
+      width: 100%;
+      background: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      padding: 9px 12px;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    .control-input.with-icon {
+      padding-left: 33px;
+    }
+
+    .control-select {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-right: 32px;
+      cursor: pointer;
+    }
+
+    .control-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .control-input:hover,
+    .control-select:hover {
+      border-color: var(--border-strong);
+    }
+
+    .control-input:focus,
+    .control-select:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(79, 124, 255, 0.2);
+    }
+
+    /* Results Header */
+    .results-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding: 0 2px;
+    }
+
+    .results-count-text {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .results-count-text strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    /* Program Cards Grid */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .program-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 18px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: transform var(--transition-fast), border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
+      animation: fadeSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+      overflow: hidden;
+    }
+
+    .program-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      opacity: 0.85;
+    }
+
+    .program-card.is-grant::before {
+      background: linear-gradient(90deg, var(--grant-color), rgba(16, 185, 129, 0.15));
+    }
+
+    .program-card.is-kontrakt::before {
+      background: linear-gradient(90deg, var(--kontrakt-color), rgba(245, 158, 11, 0.15));
+    }
+
+    .program-card:hover {
+      transform: translateY(-3px);
+      background: var(--bg-card-hover);
+      box-shadow: 0 18px 36px -14px rgba(2, 6, 23, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+    }
+
+    .program-card.is-grant:hover {
+      border-color: var(--grant-border);
+    }
+
+    .program-card.is-kontrakt:hover {
+      border-color: var(--kontrakt-border);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .status-badge.grant {
+      background: var(--grant-soft);
+      color: var(--grant-text);
+      border: 1px solid var(--grant-border);
+    }
+
+    .status-badge.kontrakt {
+      background: var(--kontrakt-soft);
+      color: var(--kontrakt-text);
+      border: 1px solid var(--kontrakt-border);
+    }
+
+    .code-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-muted);
+      background: rgba(7, 11, 20, 0.55);
+      border: 1px solid var(--border-subtle);
+      padding: 3px 8px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .direction-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    .otm-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.42;
+      color: var(--text-secondary);
+      word-break: break-word;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: rgba(7, 11, 20, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      padding: 3px 9px;
+      border-radius: 8px;
+      max-width: 100%;
+    }
+
+    .meta-chip.type-chip {
+      color: #cbd5e1;
+      background: rgba(99, 102, 241, 0.1);
+      border-color: rgba(99, 102, 241, 0.22);
+    }
+
+    /* Scores comparison footer inside card */
+    .scores-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .score-cell {
+      padding: 8px 8px;
+      border-radius: 10px;
+      background: rgba(7, 11, 20, 0.52);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .score-cell-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .score-cell-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .score-cell.grant-cell .score-cell-val {
+      color: var(--grant-text);
+    }
+
+    .score-cell.kontrakt-cell .score-cell-val {
+      color: var(--kontrakt-text);
+    }
+
+    .score-cell.student-cell {
+      background: rgba(79, 124, 255, 0.12);
+      border-color: rgba(79, 124, 255, 0.26);
+    }
+
+    .score-cell.student-cell .score-cell-label {
+      color: #93c5fd;
+    }
+
+    .score-cell.student-cell .score-cell-val {
+      color: #ffffff;
+    }
+
+    .score-cell-val.empty-val {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Load more button */
+    .load-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 26px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 24px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px -8px rgba(79, 124, 255, 0.55);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -8px rgba(79, 124, 255, 0.7);
+      filter: brightness(1.06);
+    }
+
+    /* State / Error cards */
+    .state-card {
+      max-width: 640px;
+      margin: 28px auto;
+      padding: 36px 28px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .state-card.inline-state {
+      max-width: 100%;
+      margin: 8px 0 0;
+      padding: 40px 24px;
+    }
+
+    .state-icon {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: #93c5fd;
+    }
+
+    .state-icon.danger {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .state-icon.warning {
+      background: var(--kontrakt-soft);
+      border-color: var(--kontrakt-border);
+      color: var(--kontrakt-text);
+    }
+
+    .state-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .state-desc {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 500px;
+      margin: 0 auto 18px;
+    }
+
+    .state-code {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      color: #bfdbfe;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 9px;
+      margin-bottom: 18px;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border-subtle);
+      background: rgba(7, 11, 20, 0.65);
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .footer-text {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      letter-spacing: 0.01em;
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 1119px) {
+      .programs-grid,
+      .skeleton-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .filters-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 767px) {
+      .container {
+        padding: 0 14px;
+      }
+
+      .topbar-inner {
+        min-height: 62px;
+        gap: 10px;
+      }
+
+      .brand-subtitle,
+      .year-label {
+        display: none;
+      }
+
+      .brand-title {
+        font-size: 0.92rem;
+      }
+
+      .student-card {
+        padding: 22px 18px;
+      }
+
+      .student-card-inner {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .score-panel {
+        width: 100%;
+        min-width: 0;
+        padding: 16px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        text-align: left;
+      }
+
+      .score-caption {
+        margin-bottom: 2px;
+      }
+
+      .score-unit {
+        margin-top: 0;
+      }
+
+      .recommendation-banner {
+        padding: 16px 16px;
+      }
+
+      .filters-panel {
+        padding: 15px 14px;
+      }
+
+      .filters-top {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .segmented-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .seg-btn {
+        padding: 8px 6px;
+        font-size: 0.8rem;
+        text-align: center;
+      }
+
+      .filters-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .sort-wrap {
+        flex: 1;
+      }
+
+      .filters-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .programs-grid,
+      .skeleton-grid {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        padding: 18px 0 36px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">OTM tavsiya platformasi</div>
+          <div class="brand-subtitle">Mock test natijalari böyiça individual tahlil</div>
+        </div>
+      </div>
+
+      <div class="year-control">
+        <label class="year-label" for="yearSelect">Qabul yili</label>
+        <div class="year-select-wrap">
+          <select id="yearSelect" class="year-select" aria-label="Qabul yilini tanlaş" disabled>
+            <option value="">Yuklanmoqda...</option>
+          </select>
+          <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- Loading State -->
+      <section id="loadingState" class="skeleton-stack" aria-live="polite">
+        <div class="loading-caption">
+          <span class="spinner" aria-hidden="true"></span>
+          <span>Ma'lumotlar bazasi yuklanmoqda va tahlil qilinmoqda...</span>
+        </div>
+        <div class="skeleton-box skeleton-hero"></div>
+        <div class="skeleton-box skeleton-banner"></div>
+        <div class="skeleton-grid">
+          <div class="skeleton-box skeleton-card"></div>
+          <div class="skeleton-box skeleton-card"></div>
+          <div class="skeleton-box skeleton-card"></div>
+        </div>
+      </section>
+
+      <!-- Global Error / Invalid ID State -->
+      <section id="globalState" class="hidden" aria-live="assertive"></section>
+
+      <!-- Main Student App View -->
+      <div id="appContent" class="hidden">
+        <!-- Student Personal Card -->
+        <section class="student-hero-wrap" aria-label="Öquvçi şaxsiy kartoçkasi">
+          <div id="studentCard" class="student-card">
+            <div class="student-card-inner">
+              <div>
+                <div class="student-meta-top">
+                  <span class="student-tag">Individual natija</span>
+                  <span id="heroYearPill" class="year-pill"></span>
+                </div>
+                <h1 id="studentName" class="student-name"></h1>
+                <div class="subjects-block">
+                  <span class="subjects-label">Fanlar majmuasi</span>
+                  <div id="studentSubjects" class="subjects-chips"></div>
+                </div>
+              </div>
+
+              <div class="score-panel">
+                <div>
+                  <div class="score-caption">Mock test natijasi</div>
+                  <div class="score-unit">töplangan ball</div>
+                </div>
+                <div id="studentScore" class="score-value">0.0</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Main Recommendation Banner -->
+        <section class="recommendation-banner" aria-label="Tavsiya xulosasi">
+          <p class="recommendation-lead">
+            Agar siz uşbu ball bilan haqiqiy kiriş imtihonida qatnaşganingizda, quyidagi oliy ta'lim yönalişlariga ötgan yilgi ötiş ballari asosida tavsiya etiliş imkoniyatingiz mavjud bölardi.
+          </p>
+          <div class="summary-metrics">
+            <div class="metric-pill total">
+              <span class="metric-dot" aria-hidden="true"></span>
+              <span>Mos yönalişlar: <strong id="totalMatchCount">0</strong> ta</span>
+            </div>
+            <div class="metric-pill grant">
+              <span class="metric-dot" aria-hidden="true"></span>
+              <span>Grant: <strong id="grantMatchCount">0</strong> ta</span>
+            </div>
+            <div class="metric-pill kontrakt">
+              <span class="metric-dot" aria-hidden="true"></span>
+              <span>Kontrakt: <strong id="kontraktMatchCount">0</strong> ta</span>
+            </div>
+          </div>
+          <p class="disclaimer-note">
+            Izoh: uşbu natijalar tarixiy ötiş ballari asosidagi taqqoslaş bölib, haqiqiy qabul yoki grant kafolati hisoblanmaydi.
+          </p>
+        </section>
+
+        <!-- Filters & Search Panel -->
+        <section id="filtersSection" class="filters-panel" aria-label="Filtrlar va qidiruv">
+          <div class="filters-top">
+            <div class="segmented-group" role="group" aria-label="Grant va kontrakt filtri">
+              <button type="button" class="seg-btn active" data-status="ALL">Barça tavsiyalar</button>
+              <button type="button" class="seg-btn" data-status="GRANT">Faqat grant</button>
+              <button type="button" class="seg-btn" data-status="KONTRAKT">Faqat kontrakt</button>
+            </div>
+
+            <div class="filters-actions">
+              <div class="sort-wrap">
+                <select id="sortSelect" class="control-select" aria-label="Natijalarni saralaş">
+                  <option value="closest">Öquvçi baliga eng yaqin ötiş ballari</option>
+                  <option value="grant-desc">Eng yuqori grant bali</option>
+                  <option value="grant-asc">Eng past grant bali</option>
+                  <option value="kontrakt-desc">Eng yuqori kontrakt bali</option>
+                  <option value="kontrakt-asc">Eng past kontrakt bali</option>
+                  <option value="otm-asc">OTM nomi böyiça alifbo tartibida</option>
+                </select>
+                <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </div>
+
+              <button type="button" id="resetFiltersBtn" class="btn-reset">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                  <path d="M3 3v5h5"/>
+                </svg>
+                <span>Tozalaş</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="filters-grid">
+            <div class="field-group">
+              <label class="field-label" for="otmSearchInput">OTM böyiça qidiruv</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input id="otmSearchInput" class="control-input with-icon" type="search" placeholder="Oliygoh nomini yozing..." autocomplete="off">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="dirSearchInput">Yönaliş yoki şifr</label>
+              <div class="input-wrap">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input id="dirSearchInput" class="control-input with-icon" type="search" placeholder="Yönaliş nomi yoki şifri..." autocomplete="off">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="regionSelect">Hudud</label>
+              <div class="input-wrap">
+                <select id="regionSelect" class="control-select">
+                  <option value="">Barça hududlar</option>
+                </select>
+                <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="formSelect">Ta'lim şakli</label>
+              <div class="input-wrap">
+                <select id="formSelect" class="control-select">
+                  <option value="">Barça şakllar</option>
+                </select>
+                <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="langSelect">Ta'lim tili</label>
+              <div class="input-wrap">
+                <select id="langSelect" class="control-select">
+                  <option value="">Barça tillar</option>
+                </select>
+                <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Results Status Bar -->
+        <div id="resultsBar" class="results-bar">
+          <div id="resultsCountText" class="results-count-text"></div>
+        </div>
+
+        <!-- Inline Empty State (no subject match / score too low / empty filter) -->
+        <section id="inlineEmptyState" class="hidden" aria-live="polite"></section>
+
+        <!-- Programs Cards Grid -->
+        <section id="programsGrid" class="programs-grid" aria-label="Tavsiya etilgan yönalişlar röyxati"></section>
+
+        <!-- Load More Pagination -->
+        <div id="loadMoreWrap" class="load-more-wrap hidden">
+          <button type="button" id="loadMoreBtn" class="btn-primary"></button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-text">Maktab maslahatçisi Rahmatjon Bekimmatov</p>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const OTM_DATA_URL = 'https://raw.githubusercontent.com/Bekimmatov/html/refs/heads/main/maktab26/otm/data.json';
+      const STUDENTS_DATA_URL = 'https://raw.githubusercontent.com/Bekimmatov/html/refs/heads/main/maktab26/11/DTMTEST/30112026/student01122026.json';
+      const PAGE_SIZE = 30;
+
+      // DOM elements
+      const els = {
+        loadingState: document.getElementById('loadingState'),
+        globalState: document.getElementById('globalState'),
+        appContent: document.getElementById('appContent'),
+        yearSelect: document.getElementById('yearSelect'),
+        studentCard: document.getElementById('studentCard'),
+        heroYearPill: document.getElementById('heroYearPill'),
+        studentName: document.getElementById('studentName'),
+        studentSubjects: document.getElementById('studentSubjects'),
+        studentScore: document.getElementById('studentScore'),
+        totalMatchCount: document.getElementById('totalMatchCount'),
+        grantMatchCount: document.getElementById('grantMatchCount'),
+        kontraktMatchCount: document.getElementById('kontraktMatchCount'),
+        filtersSection: document.getElementById('filtersSection'),
+        resultsBar: document.getElementById('resultsBar'),
+        resultsCountText: document.getElementById('resultsCountText'),
+        inlineEmptyState: document.getElementById('inlineEmptyState'),
+        programsGrid: document.getElementById('programsGrid'),
+        loadMoreWrap: document.getElementById('loadMoreWrap'),
+        loadMoreBtn: document.getElementById('loadMoreBtn'),
+        otmSearchInput: document.getElementById('otmSearchInput'),
+        dirSearchInput: document.getElementById('dirSearchInput'),
+        regionSelect: document.getElementById('regionSelect'),
+        formSelect: document.getElementById('formSelect'),
+        langSelect: document.getElementById('langSelect'),
+        sortSelect: document.getElementById('sortSelect'),
+        resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+        statusButtons: Array.from(document.querySelectorAll('.seg-btn[data-status]'))
+      };
+
+      // Application state (single fetch, cached in memory)
+      const state = {
+        requestedId: null,
+        student: null,
+        studentScore: null,
+        studentNormBlock: '',
+        years: [],
+        selectedYear: '',
+        // Index: normalizedSubjectBlock -> Map(year -> Array<NormalizedOtmRecord>)
+        indexByBlockAndYear: new Map(),
+        // Qualified recommendations for current student + selected year
+        yearQualified: [],
+        // Filtered + sorted recommendations currently active
+        filteredResults: [],
+        renderedCount: 0,
+        filters: {
+          status: 'ALL',
+          otmQuery: '',
+          dirQuery: '',
+          region: '',
+          form: '',
+          lang: '',
+          sort: 'closest'
+        }
+      };
+
+      /**
+       * Strictly parses score strings/numbers into finite positive floats.
+       * Missing, empty, dash, null, NaN or <= 0 values NEVER become 0.
+       */
+      function parseScore(raw) {
+        if (raw === null || raw === undefined) return null;
+        if (typeof raw === 'number') {
+          return Number.isFinite(raw) && raw > 0 ? raw : null;
+        }
+        const cleaned = String(raw).trim().replace(',', '.');
+        if (!cleaned || cleaned === '-' || cleaned === '—') return null;
+        if (!/^\d+(\.\d+)?$/.test(cleaned)) return null;
+        const num = Number(cleaned);
+        return Number.isFinite(num) && num > 0 ? num : null;
+      }
+
+      /**
+       * Parses student's own mock test score (allows 0 if a student genuinely scored 0).
+       */
+      function parseStudentScore(raw) {
+        if (raw === null || raw === undefined) return null;
+        if (typeof raw === 'number') {
+          return Number.isFinite(raw) && raw >= 0 ? raw : null;
+        }
+        const cleaned = String(raw).trim().replace(',', '.');
+        if (!cleaned || !/^\d+(\.\d+)?$/.test(cleaned)) return null;
+        const num = Number(cleaned);
+        return Number.isFinite(num) && num >= 0 ? num : null;
+      }
+
+      /**
+       * Normalizes an Uzbek string for exact-orthography-tolerant comparison:
+       * lowercases, trims, collapses spaces, unifies apostrophes and reformed/classic Uzbek Latin letters.
+       */
+      function normalizeUzbekText(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .toLowerCase()
+          .replace(/[\u2018\u2019\u02BB\u02BC\u0060\u00B4']/g, "'")
+          .replace(/ö/g, "o'")
+          .replace(/ğ/g, "g'")
+          .replace(/ş/g, 'sh')
+          .replace(/ç/g, 'ch')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      /**
+       * Universal, reusable subject block normalizer.
+       * - Preserves subject order (1st and 2nd subject positions are never swapped).
+       * - Normalizes case, whitespace, commas, Uzbek apostrophes & letter variants.
+       * - Applies the equivalence "ingliz tili" === "chet tili" in any subject position while preserving order.
+       * - Never equates any other subjects arbitrarily.
+       */
+      function normalizeSubjectBlock(rawBlock) {
+        if (rawBlock === null || rawBlock === undefined) return '';
+        const parts = String(rawBlock)
+          .split(',')
+          .map(function (part) {
+            return normalizeUzbekText(part);
+          })
+          .filter(Boolean);
+
+        if (parts.length === 0) return '';
+
+        for (let i = 0; i < parts.length; i++) {
+          if (parts[i] === 'ingliz tili' || parts[i] === 'ingiliz tili') {
+            parts[i] = 'chet tili';
+          }
+        }
+
+        return parts.join(', ');
+      }
+
+      /**
+       * Evaluates whether a student qualifies for GRANT, KONTRAKT, or neither.
+       */
+      function evaluateAdmission(studentScore, grantScore, kontraktScore) {
+        if (studentScore === null) return null;
+        if (grantScore !== null && studentScore >= grantScore) {
+          return 'GRANT';
+        }
+        if (kontraktScore !== null && studentScore >= kontraktScore) {
+          return 'KONTRAKT';
+        }
+        return null;
+      }
+
+      function formatScore(score) {
+        if (score === null || score === undefined || !Number.isFinite(score)) return '—';
+        return Number(score).toFixed(1);
+      }
+
+      function formatStudentScoreDisplay(rawValue, parsedScore) {
+        if (rawValue !== null && rawValue !== undefined && String(rawValue).trim() !== '') {
+          return String(rawValue).trim();
+        }
+        return formatScore(parsedScore);
+      }
+
+      function getRequestedStudentId() {
+        const params = new URLSearchParams(window.location.search);
+        const rawId = params.get('id');
+        if (rawId === null) return null;
+        const trimmed = rawId.trim();
+        return trimmed.length > 0 ? trimmed : null;
+      }
+
+      /**
+       * Extracts student array strictly prioritizing "Öquvçilar" as verified in live JSON.
+       */
+      function extractStudentsArray(json) {
+        if (json && Array.isArray(json['Öquvçilar'])) return json['Öquvçilar'];
+        if (json && Array.isArray(json["O'quvchilar"])) return json["O'quvchilar"];
+        if (json && Array.isArray(json['O‘quvchilar'])) return json['O‘quvchilar'];
+        if (Array.isArray(json)) return json;
+        return null;
+      }
+
+      /**
+       * Extracts OTM array strictly from "Oliygohlar_Bazasi" as verified in live JSON.
+       */
+      function extractOtmArray(json) {
+        if (json && Array.isArray(json['Oliygohlar_Bazasi'])) return json['Oliygohlar_Bazasi'];
+        if (Array.isArray(json)) return json;
+        return null;
+      }
+
+      /**
+       * Parses and indexes 16,000+ OTM records in a single O(N) pass.
+       */
+      function indexOtmRecords(records) {
+        const yearsSet = new Set();
+        const indexMap = new Map();
+
+        for (let i = 0; i < records.length; i++) {
+          const item = records[i];
+          if (!item || typeof item !== 'object') continue;
+
+          const yearRaw = item['Qabul yili'];
+          const year = yearRaw !== null && yearRaw !== undefined ? String(yearRaw).trim() : '';
+          if (year) yearsSet.add(year);
+
+          const rawSubjects = item['Fanlar majmuasi'];
+          const normBlock = normalizeSubjectBlock(rawSubjects);
+          if (!normBlock || !year) continue;
+
+          const otmName = item['OTM nomi'] ? String(item['OTM nomi']).trim() : '';
+          const otmType = item['OTM turi'] ? String(item['OTM turi']).trim() : '';
+          const region = item['Hudud'] ? String(item['Hudud']).trim() : '';
+          const studyForm = item["Ta'lim şakli"] ? String(item["Ta'lim şakli"]).trim() : '';
+          const studyLang = item["Ta'lim tili"] ? String(item["Ta'lim tili"]).trim() : '';
+          const dirName = item['Yönaliş nomi'] ? String(item['Yönaliş nomi']).trim() : '';
+          const dirCode = item['Yönaliş şifri'] ? String(item['Yönaliş şifri']).trim() : '';
+
+          const grantScore = parseScore(item['Grant bali']);
+          const kontraktScore = parseScore(item['Kontrakt bali']);
+
+          const parsed = {
+            otmType: otmType,
+            otmName: otmName,
+            region: region,
+            year: year,
+            studyForm: studyForm,
+            studyLang: studyLang,
+            dirName: dirName,
+            dirCode: dirCode,
+            rawSubjects: rawSubjects ? String(rawSubjects).trim() : '',
+            grantScore: grantScore,
+            kontraktScore: kontraktScore,
+            // Precomputed lowercase/normalized strings for instant search
+            otmSearch: normalizeUzbekText(otmName),
+            dirSearch: normalizeUzbekText(dirName),
+            codeSearch: dirCode.toLowerCase()
+          };
+
+          let yearMap = indexMap.get(normBlock);
+          if (!yearMap) {
+            yearMap = new Map();
+            indexMap.set(normBlock, yearMap);
+          }
+          let list = yearMap.get(year);
+          if (!list) {
+            list = [];
+            yearMap.set(year, list);
+          }
+          list.push(parsed);
+        }
+
+        const sortedYears = Array.from(yearsSet).sort(function (a, b) {
+          const numA = Number(a);
+          const numB = Number(b);
+          if (Number.isFinite(numA) && Number.isFinite(numB)) return numB - numA;
+          return b.localeCompare(a);
+        });
+
+        return {
+          years: sortedYears,
+          indexByBlockAndYear: indexMap
+        };
+      }
+
+      /**
+       * Safe DOM helper: creates SVG icons without untrusted data.
+       */
+      function createSvgIcon(type) {
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
+
+        const addPath = function (d) {
+          const p = document.createElementNS(ns, 'path');
+          p.setAttribute('d', d);
+          svg.appendChild(p);
+        };
+        const addCircle = function (cx, cy, r) {
+          const c = document.createElementNS(ns, 'circle');
+          c.setAttribute('cx', cx);
+          c.setAttribute('cy', cy);
+          c.setAttribute('r', r);
+          svg.appendChild(c);
+        };
+
+        if (type === 'alert') {
+          svg.setAttribute('width', '26');
+          svg.setAttribute('height', '26');
+          addCircle('12', '12', '10');
+          addPath('M12 8v4');
+          addPath('M12 16h.01');
+        } else if (type === 'wifi-off') {
+          svg.setAttribute('width', '26');
+          svg.setAttribute('height', '26');
+          addPath('M2 2l20 20');
+          addPath('M8.5 16.5a5 5 0 0 1 7 0');
+          addPath('M5 12.859a10 10 0 0 1 5.17-2.69');
+          addPath('M19 12.859a10 10 0 0 0-2.007-1.523');
+          addPath('M2 8.82a15 15 0 0 1 4.177-2.643');
+          addPath('M22 8.82a15 15 0 0 0-11.288-3.764');
+          addPath('M12 20h.01');
+        } else if (type === 'user-x') {
+          svg.setAttribute('width', '26');
+          svg.setAttribute('height', '26');
+          addPath('M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2');
+          addCircle('9', '7', '4');
+          addPath('m17 8 5 5');
+          addPath('m22 8-5 5');
+        } else if (type === 'search-x') {
+          svg.setAttribute('width', '26');
+          svg.setAttribute('height', '26');
+          addCircle('11', '11', '8');
+          addPath('m21 21-4.3-4.3');
+          addPath('m13.5 8.5-5 5');
+          addPath('m8.5 8.5 5 5');
+        } else if (type === 'pin') {
+          svg.setAttribute('width', '12');
+          svg.setAttribute('height', '12');
+          addPath('M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z');
+          addCircle('12', '10', '3');
+        } else if (type === 'book') {
+          svg.setAttribute('width', '12');
+          svg.setAttribute('height', '12');
+          addPath('M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20');
+        } else if (type === 'globe') {
+          svg.setAttribute('width', '12');
+          svg.setAttribute('height', '12');
+          addCircle('12', '12', '10');
+          addPath('M2 12h20');
+          addPath('M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z');
+        }
+        return svg;
+      }
+
+      /**
+       * Renders a clean state card safely using textContent.
+       */
+      function renderStateCard(container, options) {
+        container.textContent = '';
+
+        const card = document.createElement('div');
+        card.className = 'state-card' + (options.inline ? ' inline-state' : '');
+
+        const iconWrap = document.createElement('div');
+        iconWrap.className = 'state-icon' + (options.tone ? ' ' + options.tone : '');
+        iconWrap.appendChild(createSvgIcon(options.icon || 'alert'));
+        card.appendChild(iconWrap);
+
+        const title = document.createElement('h2');
+        title.className = 'state-title';
+        title.textContent = options.title;
+        card.appendChild(title);
+
+        const desc = document.createElement('p');
+        desc.className = 'state-desc';
+        desc.textContent = options.description;
+        card.appendChild(desc);
+
+        if (options.codeText) {
+          const code = document.createElement('div');
+          code.className = 'state-code';
+          code.textContent = options.codeText;
+          card.appendChild(code);
+        }
+
+        if (options.actionLabel && typeof options.onAction === 'function') {
+          const btnWrap = document.createElement('div');
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-primary';
+          btn.textContent = options.actionLabel;
+          btn.addEventListener('click', options.onAction);
+          btnWrap.appendChild(btn);
+          card.appendChild(btnWrap);
+        }
+
+        container.appendChild(card);
+        container.classList.remove('hidden');
+      }
+
+      function showGlobalError(options) {
+        els.loadingState.classList.add('hidden');
+        els.appContent.classList.add('hidden');
+        renderStateCard(els.globalState, options);
+      }
+
+      /**
+       * Smooth number count-up animation for summary counters.
+       */
+      function animateCounter(el, targetValue) {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const startValue = Number(el.textContent) || 0;
+        if (reduced || startValue === targetValue) {
+          el.textContent = String(targetValue);
+          return;
+        }
+        const duration = 360;
+        const startTime = performance.now();
+
+        function step(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = Math.round(startValue + (targetValue - startValue) * eased);
+          el.textContent = String(current);
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            el.textContent = String(targetValue);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      /**
+       * Populates the top-right Qabul yili dropdown automatically from JSON.
+       */
+      function populateYearSelect() {
+        els.yearSelect.textContent = '';
+        if (state.years.length === 0) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = 'Yil topilmadi';
+          els.yearSelect.appendChild(opt);
+          els.yearSelect.disabled = true;
+          return;
+        }
+
+        state.years.forEach(function (year) {
+          const opt = document.createElement('option');
+          opt.value = year;
+          opt.textContent = year + '-yil';
+          els.yearSelect.appendChild(opt);
+        });
+
+        state.selectedYear = state.years[0]; // Default: latest available year
+        els.yearSelect.value = state.selectedYear;
+        els.yearSelect.disabled = false;
+      }
+
+      /**
+       * Renders the Student Personal Card (preserving exact JSON spelling for NAME).
+       */
+      function renderStudentCard() {
+        const student = state.student;
+        els.studentName.textContent = String(student.NAME || '').trim();
+        els.heroYearPill.textContent = state.selectedYear ? (state.selectedYear + '-yil qabul mezonlari') : '';
+        els.studentScore.textContent = formatStudentScoreDisplay(student.BALL, state.studentScore);
+
+        els.studentSubjects.textContent = '';
+        const rawFan = String(student.FAN || '').trim();
+        const subjectParts = rawFan
+          ? rawFan.split(',').map(function (s) { return s.trim(); }).filter(Boolean)
+          : [];
+
+        if (subjectParts.length === 0) {
+          const chip = document.createElement('span');
+          chip.className = 'subject-chip';
+          chip.textContent = 'Fan bloki körsatilmagan';
+          els.studentSubjects.appendChild(chip);
+        } else {
+          subjectParts.forEach(function (subj, idx) {
+            const chip = document.createElement('span');
+            chip.className = 'subject-chip';
+
+            const num = document.createElement('span');
+            num.className = 'subject-order';
+            num.textContent = String(idx + 1);
+            chip.appendChild(num);
+
+            const label = document.createElement('span');
+            label.textContent = subj;
+            chip.appendChild(label);
+
+            els.studentSubjects.appendChild(chip);
+          });
+        }
+      }
+
+      /**
+       * Populates dynamic select filters (Hudud, Ta'lim şakli, Ta'lim tili)
+       * from the current year's qualified records (preserving selection if still valid).
+       */
+      function populateDynamicFilters(records) {
+        const regions = new Set();
+        const forms = new Set();
+        const langs = new Set();
+
+        for (let i = 0; i < records.length; i++) {
+          const r = records[i];
+          if (r.region) regions.add(r.region);
+          if (r.studyForm) forms.add(r.studyForm);
+          if (r.studyLang) langs.add(r.studyLang);
+        }
+
+        const fillSelect = function (selectEl, valuesSet, defaultLabel, currentValue) {
+          const sorted = Array.from(valuesSet).sort(function (a, b) {
+            return a.localeCompare(b, 'uz', { sensitivity: 'base' });
+          });
+          selectEl.textContent = '';
+          const defOpt = document.createElement('option');
+          defOpt.value = '';
+          defOpt.textContent = defaultLabel;
+          selectEl.appendChild(defOpt);
+
+          sorted.forEach(function (val) {
+            const opt = document.createElement('option');
+            opt.value = val;
+            opt.textContent = val;
+            selectEl.appendChild(opt);
+          });
+
+          if (currentValue && valuesSet.has(currentValue)) {
+            selectEl.value = currentValue;
+            return currentValue;
+          }
+          selectEl.value = '';
+          return '';
+        };
+
+        state.filters.region = fillSelect(els.regionSelect, regions, 'Barça hududlar', state.filters.region);
+        state.filters.form = fillSelect(els.formSelect, forms, 'Barça şakllar', state.filters.form);
+        state.filters.lang = fillSelect(els.langSelect, langs, 'Barça tillar', state.filters.lang);
+      }
+
+      /**
+       * Recalculates qualified recommendations when the selected admission year changes.
+       */
+      function computeForSelectedYear() {
+        els.heroYearPill.textContent = state.selectedYear ? (state.selectedYear + '-yil qabul mezonlari') : '';
+
+        const yearMap = state.indexByBlockAndYear.get(state.studentNormBlock);
+        const yearRecords = yearMap ? (yearMap.get(state.selectedYear) || []) : [];
+
+        const qualified = [];
+        let grantCount = 0;
+        let kontraktCount = 0;
+
+        for (let i = 0; i < yearRecords.length; i++) {
+          const rec = yearRecords[i];
+          const admissionStatus = evaluateAdmission(state.studentScore, rec.grantScore, rec.kontraktScore);
+          if (admissionStatus !== null) {
+            if (admissionStatus === 'GRANT') grantCount++;
+            else kontraktCount++;
+
+            const qualifyingThreshold = admissionStatus === 'GRANT' ? rec.grantScore : rec.kontraktScore;
+            qualified.push({
+              otmType: rec.otmType,
+              otmName: rec.otmName,
+              region: rec.region,
+              year: rec.year,
+              studyForm: rec.studyForm,
+              studyLang: rec.studyLang,
+              dirName: rec.dirName,
+              dirCode: rec.dirCode,
+              grantScore: rec.grantScore,
+              kontraktScore: rec.kontraktScore,
+              otmSearch: rec.otmSearch,
+              dirSearch: rec.dirSearch,
+              codeSearch: rec.codeSearch,
+              status: admissionStatus,
+              margin: state.studentScore - qualifyingThreshold
+            });
+          }
+        }
+
+        state.yearQualified = qualified;
+        animateCounter(els.totalMatchCount, qualified.length);
+        animateCounter(els.grantMatchCount, grantCount);
+        animateCounter(els.kontraktMatchCount, kontraktCount);
+
+        populateDynamicFilters(qualified);
+
+        // Handle empty year/subject/score cases cleanly
+        if (!yearMap) {
+          els.filtersSection.classList.add('hidden');
+          els.resultsBar.classList.add('hidden');
+          els.programsGrid.textContent = '';
+          els.loadMoreWrap.classList.add('hidden');
+          renderStateCard(els.inlineEmptyState, {
+            inline: true,
+            tone: 'warning',
+            icon: 'alert',
+            title: 'Mos fanlar bloki bazada topilmadi',
+            description: 'OTM ma\'lumotlar bazasida "' + String(state.student.FAN || '') + '" fanlar majmuasiga mos keluvçi yönalişlar mavjud emas.'
+          });
+          return;
+        }
+
+        if (yearRecords.length === 0) {
+          els.filtersSection.classList.add('hidden');
+          els.resultsBar.classList.add('hidden');
+          els.programsGrid.textContent = '';
+          els.loadMoreWrap.classList.add('hidden');
+          renderStateCard(els.inlineEmptyState, {
+            inline: true,
+            tone: 'warning',
+            icon: 'alert',
+            title: state.selectedYear + '-yilda mos yönaliş topilmadi',
+            description: 'Tanlangan qabul yilida uşbu fanlar majmuasi böyiça OTM yönalişlari kiritilmagan. Yuqori öng burçakdan boşqa qabul yilini tanlab köring.'
+          });
+          return;
+        }
+
+        if (qualified.length === 0) {
+          els.filtersSection.classList.add('hidden');
+          els.resultsBar.classList.add('hidden');
+          els.programsGrid.textContent = '';
+          els.loadMoreWrap.classList.add('hidden');
+          renderStateCard(els.inlineEmptyState, {
+            inline: true,
+            tone: 'warning',
+            icon: 'alert',
+            title: 'Ball kontrakt çegarasiga yetmadi',
+            description: state.selectedYear + '-yilgi ötiş ballari böyiça sizning balingiz (' + formatStudentScoreDisplay(state.student.BALL, state.studentScore) + ') uşbu fanlar majmuasidagi birorta yönalişning kontrakt çegarasiga yetmadi. Boşqa qabul yilini ham tekşirib körişingiz mumkin.'
+          });
+          return;
+        }
+
+        els.inlineEmptyState.classList.add('hidden');
+        els.filtersSection.classList.remove('hidden');
+        els.resultsBar.classList.remove('hidden');
+        applyFiltersAndSort();
+      }
+
+      /**
+       * Applies all active filters and sorting in-memory without re-fetching JSON.
+       */
+      function applyFiltersAndSort() {
+        const f = state.filters;
+        const otmQ = normalizeUzbekText(f.otmQuery);
+        const dirQ = normalizeUzbekText(f.dirQuery);
+        const dirCodeQ = f.dirQuery.trim().toLowerCase();
+
+        const filtered = [];
+        const source = state.yearQualified;
+
+        for (let i = 0; i < source.length; i++) {
+          const item = source[i];
+          if (f.status !== 'ALL' && item.status !== f.status) continue;
+          if (f.region && item.region !== f.region) continue;
+          if (f.form && item.studyForm !== f.form) continue;
+          if (f.lang && item.studyLang !== f.lang) continue;
+          if (otmQ && item.otmSearch.indexOf(otmQ) === -1) continue;
+          if (dirQ && item.dirSearch.indexOf(dirQ) === -1 && item.codeSearch.indexOf(dirCodeQ) === -1) continue;
+          filtered.push(item);
+        }
+
+        // Sorting
+        const sortMode = f.sort;
+        filtered.sort(function (a, b) {
+          if (sortMode === 'grant-desc') {
+            if (a.grantScore === null && b.grantScore === null) return a.otmName.localeCompare(b.otmName, 'uz');
+            if (a.grantScore === null) return 1;
+            if (b.grantScore === null) return -1;
+            return b.grantScore - a.grantScore;
+          }
+          if (sortMode === 'grant-asc') {
+            if (a.grantScore === null && b.grantScore === null) return a.otmName.localeCompare(b.otmName, 'uz');
+            if (a.grantScore === null) return 1;
+            if (b.grantScore === null) return -1;
+            return a.grantScore - b.grantScore;
+          }
+          if (sortMode === 'kontrakt-desc') {
+            if (a.kontraktScore === null && b.kontraktScore === null) return a.otmName.localeCompare(b.otmName, 'uz');
+            if (a.kontraktScore === null) return 1;
+            if (b.kontraktScore === null) return -1;
+            return b.kontraktScore - a.kontraktScore;
+          }
+          if (sortMode === 'kontrakt-asc') {
+            if (a.kontraktScore === null && b.kontraktScore === null) return a.otmName.localeCompare(b.otmName, 'uz');
+            if (a.kontraktScore === null) return 1;
+            if (b.kontraktScore === null) return -1;
+            return a.kontraktScore - b.kontraktScore;
+          }
+          if (sortMode === 'otm-asc') {
+            const cmp = a.otmName.localeCompare(b.otmName, 'uz', { sensitivity: 'base' });
+            return cmp !== 0 ? cmp : a.dirName.localeCompare(b.dirName, 'uz', { sensitivity: 'base' });
+          }
+          // Default: 'closest' (smallest positive margin above qualifying passing score)
+          if (a.margin !== b.margin) return a.margin - b.margin;
+          if (a.status !== b.status) return a.status === 'GRANT' ? -1 : 1;
+          return a.otmName.localeCompare(b.otmName, 'uz', { sensitivity: 'base' });
+        });
+
+        state.filteredResults = filtered;
+        state.renderedCount = 0;
+        els.programsGrid.textContent = '';
+
+        updateResultsBar();
+
+        if (filtered.length === 0) {
+          els.loadMoreWrap.classList.add('hidden');
+          renderStateCard(els.inlineEmptyState, {
+            inline: true,
+            tone: '',
+            icon: 'search-x',
+            title: 'Filtr böyiça yönaliş topilmadi',
+            description: 'Tanlangan filtr şartlariga mos keladigan oliy ta\'lim yönalişlari mavjud emas. Qidiruv sözini özgartiring yoki filtrlarni tozalang.',
+            actionLabel: 'Filtrlarni tozalaş',
+            onAction: resetFilters
+          });
+          return;
+        }
+
+        els.inlineEmptyState.classList.add('hidden');
+        renderNextBatch();
+      }
+
+      function updateResultsBar() {
+        const total = state.yearQualified.length;
+        const shown = state.filteredResults.length;
+        els.resultsCountText.textContent = '';
+
+        const prefix = document.createTextNode('Topilgan yönalişlar: ');
+        const strongShown = document.createElement('strong');
+        strongShown.textContent = String(shown);
+        els.resultsCountText.appendChild(prefix);
+        els.resultsCountText.appendChild(strongShown);
+
+        if (shown !== total) {
+          const ofText = document.createTextNode(' ta (jami ' + total + ' tadan)');
+          els.resultsCountText.appendChild(ofText);
+        } else {
+          const suffix = document.createTextNode(' ta');
+          els.resultsCountText.appendChild(suffix);
+        }
+      }
+
+      /**
+       * Creates a single program card using safe DOM APIs (textContent only).
+       */
+      function createProgramCard(item, batchIndex) {
+        const isGrant = item.status === 'GRANT';
+
+        const card = document.createElement('article');
+        card.className = 'program-card ' + (isGrant ? 'is-grant' : 'is-kontrakt');
+        card.style.animationDelay = Math.min(batchIndex * 24, 240) + 'ms';
+
+        // Top row: status badge + direction code
+        const top = document.createElement('div');
+        top.className = 'card-top';
+
+        const badge = document.createElement('span');
+        badge.className = 'status-badge ' + (isGrant ? 'grant' : 'kontrakt');
+        badge.textContent = isGrant ? 'GRANT' : 'KONTRAKT';
+        top.appendChild(badge);
+
+        if (item.dirCode) {
+          const code = document.createElement('span');
+          code.className = 'code-badge';
+          code.textContent = item.dirCode;
+          top.appendChild(code);
+        }
+        card.appendChild(top);
+
+        // Main body: direction title, OTM name, metadata pills
+        const body = document.createElement('div');
+        body.className = 'card-body';
+
+        const title = document.createElement('h3');
+        title.className = 'direction-title';
+        title.textContent = item.dirName || 'Nomsiz yönaliş';
+        body.appendChild(title);
+
+        const otm = document.createElement('div');
+        otm.className = 'otm-name';
+        otm.textContent = item.otmName || 'Noma\'lum OTM';
+        body.appendChild(otm);
+
+        const meta = document.createElement('div');
+        meta.className = 'card-meta';
+
+        if (item.otmType) {
+          const typeChip = document.createElement('span');
+          typeChip.className = 'meta-chip type-chip';
+          typeChip.textContent = item.otmType;
+          meta.appendChild(typeChip);
+        }
+
+        if (item.region) {
+          const regChip = document.createElement('span');
+          regChip.className = 'meta-chip';
+          regChip.appendChild(createSvgIcon('pin'));
+          const regText = document.createElement('span');
+          regText.textContent = item.region;
+          regChip.appendChild(regText);
+          meta.appendChild(regChip);
+        }
+
+        if (item.studyForm) {
+          const formChip = document.createElement('span');
+          formChip.className = 'meta-chip';
+          formChip.appendChild(createSvgIcon('book'));
+          const formText = document.createElement('span');
+          formText.textContent = item.studyForm;
+          formChip.appendChild(formText);
+          meta.appendChild(formChip);
+        }
+
+        if (item.studyLang) {
+          const langChip = document.createElement('span');
+          langChip.className = 'meta-chip';
+          langChip.appendChild(createSvgIcon('globe'));
+          const langText = document.createElement('span');
+          langText.textContent = item.studyLang;
+          langChip.appendChild(langText);
+          meta.appendChild(langChip);
+        }
+
+        body.appendChild(meta);
+        card.appendChild(body);
+
+        // Scores strip: Grant, Kontrakt, Student score
+        const scores = document.createElement('div');
+        scores.className = 'scores-strip';
+
+        const makeScoreCell = function (labelText, valueText, extraClass, isEmpty) {
+          const cell = document.createElement('div');
+          cell.className = 'score-cell' + (extraClass ? ' ' + extraClass : '');
+          const lbl = document.createElement('span');
+          lbl.className = 'score-cell-label';
+          lbl.textContent = labelText;
+          const val = document.createElement('span');
+          val.className = 'score-cell-val' + (isEmpty ? ' empty-val' : '');
+          val.textContent = valueText;
+          cell.appendChild(lbl);
+          cell.appendChild(val);
+          return cell;
+        };
+
+        scores.appendChild(
+          makeScoreCell('Grant bali', formatScore(item.grantScore), 'grant-cell', item.grantScore === null)
+        );
+        scores.appendChild(
+          makeScoreCell('Kontrakt bali', formatScore(item.kontraktScore), 'kontrakt-cell', item.kontraktScore === null)
+        );
+        scores.appendChild(
+          makeScoreCell('Sizning balingiz', formatStudentScoreDisplay(state.student.BALL, state.studentScore), 'student-cell', false)
+        );
+
+        card.appendChild(scores);
+        return card;
+      }
+
+      /**
+       * Renders next batch of cards via DocumentFragment for smooth performance.
+       */
+      function renderNextBatch() {
+        const total = state.filteredResults.length;
+        const start = state.renderedCount;
+        const end = Math.min(start + PAGE_SIZE, total);
+        const frag = document.createDocumentFragment();
+
+        for (let i = start; i < end; i++) {
+          frag.appendChild(createProgramCard(state.filteredResults[i], i - start));
+        }
+
+        els.programsGrid.appendChild(frag);
+        state.renderedCount = end;
+
+        const remaining = total - end;
+        if (remaining > 0) {
+          els.loadMoreBtn.textContent = 'Yana körsatiş (yana ' + remaining + ' ta)';
+          els.loadMoreWrap.classList.remove('hidden');
+        } else {
+          els.loadMoreWrap.classList.add('hidden');
+        }
+      }
+
+      function resetFilters() {
+        state.filters.status = 'ALL';
+        state.filters.otmQuery = '';
+        state.filters.dirQuery = '';
+        state.filters.region = '';
+        state.filters.form = '';
+        state.filters.lang = '';
+        state.filters.sort = 'closest';
+
+        els.otmSearchInput.value = '';
+        els.dirSearchInput.value = '';
+        els.regionSelect.value = '';
+        els.formSelect.value = '';
+        els.langSelect.value = '';
+        els.sortSelect.value = 'closest';
+
+        els.statusButtons.forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.status === 'ALL');
+        });
+
+        applyFiltersAndSort();
+      }
+
+      /**
+       * Subtle 3D tilt & spotlight interaction on the student hero card.
+       */
+      function setupHero3DEffect() {
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        if (reduced || coarse) return;
+
+        const card = els.studentCard;
+        card.addEventListener('pointermove', function (e) {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const px = (x / rect.width) * 100;
+          const py = (y / rect.height) * 100;
+
+          const rotateY = ((x / rect.width) - 0.5) * 5;
+          const rotateX = (0.5 - (y / rect.height)) * 4;
+
+          card.style.setProperty('--mx', px.toFixed(1) + '%');
+          card.style.setProperty('--my', py.toFixed(1) + '%');
+          card.style.transform = 'rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg)';
+        });
+
+        card.addEventListener('pointerleave', function () {
+          card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      /**
+       * Binds all UI controls once.
+       */
+      function bindEvents() {
+        els.yearSelect.addEventListener('change', function () {
+          state.selectedYear = els.yearSelect.value;
+          computeForSelectedYear();
+        });
+
+        els.statusButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const nextStatus = btn.dataset.status || 'ALL';
+            if (state.filters.status === nextStatus) return;
+            state.filters.status = nextStatus;
+            els.statusButtons.forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+            applyFiltersAndSort();
+          });
+        });
+
+        let searchTimer = null;
+        const onSearchInput = function () {
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(function () {
+            state.filters.otmQuery = els.otmSearchInput.value;
+            state.filters.dirQuery = els.dirSearchInput.value;
+            applyFiltersAndSort();
+          }, 120);
+        };
+
+        els.otmSearchInput.addEventListener('input', onSearchInput);
+        els.dirSearchInput.addEventListener('input', onSearchInput);
+
+        els.regionSelect.addEventListener('change', function () {
+          state.filters.region = els.regionSelect.value;
+          applyFiltersAndSort();
+        });
+
+        els.formSelect.addEventListener('change', function () {
+          state.filters.form = els.formSelect.value;
+          applyFiltersAndSort();
+        });
+
+        els.langSelect.addEventListener('change', function () {
+          state.filters.lang = els.langSelect.value;
+          applyFiltersAndSort();
+        });
+
+        els.sortSelect.addEventListener('change', function () {
+          state.filters.sort = els.sortSelect.value;
+          applyFiltersAndSort();
+        });
+
+        els.resetFiltersBtn.addEventListener('click', resetFilters);
+        els.loadMoreBtn.addEventListener('click', renderNextBatch);
+      }
+
+      /**
+       * Fetches a JSON endpoint with explicit network and format error typing.
+       */
+      async function fetchJsonStrict(url, label) {
+        let response;
+        try {
+          response = await fetch(url, { cache: 'default' });
+        } catch (err) {
+          const netError = new Error('Tarmoq xatoligi (' + label + ')');
+          netError.code = 'NETWORK_ERROR';
+          throw netError;
+        }
+
+        if (!response.ok) {
+          const httpError = new Error('Server javobi xatosi: ' + response.status);
+          httpError.code = 'HTTP_ERROR';
+          throw httpError;
+        }
+
+        try {
+          return await response.json();
+        } catch (err) {
+          const parseError = new Error('JSON formati notöğri (' + label + ')');
+          parseError.code = 'INVALID_JSON';
+          throw parseError;
+        }
+      }
+
+      /**
+       * Main bootstrap: validates URL ID, loads both JSONs in parallel once, indexes & renders.
+       */
+      async function initApp() {
+        els.globalState.classList.add('hidden');
+        els.appContent.classList.add('hidden');
+        els.loadingState.classList.remove('hidden');
+
+        state.requestedId = getRequestedStudentId();
+
+        if (!state.requestedId) {
+          els.yearSelect.disabled = true;
+          els.yearSelect.textContent = '';
+          const opt = document.createElement('option');
+          opt.textContent = '—';
+          els.yearSelect.appendChild(opt);
+          showGlobalError({
+            tone: 'warning',
+            icon: 'user-x',
+            title: 'Öquvçi identifikatori körsatilmagan',
+            description: 'Şaxsiy mock test natijangiz va OTM tavsiyalarini köriş uçun sizga taqdim etilgan individual havola orqali kiring.',
+            codeText: 'Namuna: ?id=01'
+          });
+          return;
+        }
+
+        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+          showGlobalError({
+            tone: 'danger',
+            icon: 'wifi-off',
+            title: 'Internet aloqasi mavjud emas',
+            description: 'Ma\'lumotlar bazasini yuklaş uçun internetga ulaniş talab qilinadi. Aloqani tekşirib qayta urinib köring.',
+            actionLabel: 'Qayta uriniş',
+            onAction: initApp
+          });
+          return;
+        }
+
+        try {
+          const results = await Promise.all([
+            fetchJsonStrict(STUDENTS_DATA_URL, 'öquvçilar bazasi'),
+            fetchJsonStrict(OTM_DATA_URL, 'OTM bazasi')
+          ]);
+
+          const studentsJson = results[0];
+          const otmJson = results[1];
+
+          const studentsList = extractStudentsArray(studentsJson);
+          const otmList = extractOtmArray(otmJson);
+
+          if (!studentsList || !otmList) {
+            const schemaErr = new Error('JSON tuzilmasi kutilgan formatga mos emas');
+            schemaErr.code = 'INVALID_JSON';
+            throw schemaErr;
+          }
+
+          // Exact string match preserving leading zeros (e.g. "01" !== "1")
+          const matchedStudent = studentsList.find(function (s) {
+            return s && s.ID !== undefined && s.ID !== null && String(s.ID).trim() === state.requestedId;
+          });
+
+          if (!matchedStudent) {
+            els.yearSelect.disabled = true;
+            showGlobalError({
+              tone: 'danger',
+              icon: 'user-x',
+              title: 'Öquvçi topilmadi',
+              description: 'Körsatilgan identifikator böyiça öquvçi ma\'lumoti topilmadi. Havolani tekşirib qaytadan oçing.',
+              codeText: 'Söralgan ID: ' + state.requestedId
+            });
+            return;
+          }
+
+          const parsedStudentScore = parseStudentScore(matchedStudent.BALL);
+          if (parsedStudentScore === null) {
+            const scoreErr = new Error('Öquvçining ball qiymati notöğri formatda');
+            scoreErr.code = 'INVALID_JSON';
+            throw scoreErr;
+          }
+
+          state.student = matchedStudent;
+          state.studentScore = parsedStudentScore;
+          state.studentNormBlock = normalizeSubjectBlock(matchedStudent.FAN);
+
+          const indexed = indexOtmRecords(otmList);
+          state.years = indexed.years;
+          state.indexByBlockAndYear = indexed.indexByBlockAndYear;
+
+          populateYearSelect();
+          renderStudentCard();
+
+          els.loadingState.classList.add('hidden');
+          els.appContent.classList.remove('hidden');
+
+          computeForSelectedYear();
+        } catch (err) {
+          if (err && err.code === 'INVALID_JSON') {
+            showGlobalError({
+              tone: 'danger',
+              icon: 'alert',
+              title: 'Ma\'lumotlar bazasi formati notöğri',
+              description: 'Yuklangan JSON fayllari kutilgan tuzilmada emas yoki şikastlangan. Iltimos, keyinroq qayta urinib köring.',
+              actionLabel: 'Qayta uriniş',
+              onAction: initApp
+            });
+          } else {
+            showGlobalError({
+              tone: 'danger',
+              icon: 'wifi-off',
+              title: 'Ma\'lumotlarni yuklab bölmadi',
+              description: 'Server bilan boğlanişda xatolik yuz berdi yoki internet aloqasi uzilgan. Iltimos, aloqani tekşirib qayta urinib köring.',
+              actionLabel: 'Qayta uriniş',
+              onAction: initApp
+            });
+          }
+        }
+      }
+
+      bindEvents();
+      setupHero3DEffect();
+      initApp();
+    })();
+  </script>
+</body>
+</html>
