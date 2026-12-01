@@ -1,0 +1,226 @@
+﻿{
+    "Öquvçilar": [
+        {
+            "ID": "01",
+            "NAME": "Abdikarimova Mahliyo Fayzulla qizi",
+            "FAN": "Biologiya, Kimyo",
+            "BALL": "86.4"
+        },
+        {
+            "ID": "02",
+            "NAME": "Abdukarimov Mahkam Rustam öğli",
+            "FAN": "Matematika, Chet tili",
+            "BALL": "140.9"
+        },
+        {
+            "ID": "03",
+            "NAME": "Baxtiyorov Feruzbek Dilmurod öğli",
+            "FAN": "Matematika, Fizika",
+            "BALL": "64.4"
+        },
+        {
+            "ID": "04",
+            "NAME": "Baxtiyorova Gulirano Timur qizi",
+            "FAN": "Ingliz tili, Ona tili va adabiyoti",
+            "BALL": "108.8"
+        },
+        {
+            "ID": "05",
+            "NAME": "Boltaboyev Asadbek Batir öğli",
+            "FAN": "Matematika, Fizika",
+            "BALL": "49.1"
+        },
+        {
+            "ID": "06",
+            "NAME": "Bozorboyev Zafarbek Farhodbek öğli",
+            "FAN": "Ingliz tili, Ona tili va adabiyoti",
+            "BALL": "57.6"
+        },
+        {
+            "ID": "07",
+            "NAME": "Gulimov Sardorbek Yöldoş öğli",
+            "FAN": "Matematika, Fizika",
+            "BALL": "46.5"
+        },
+        {
+            "ID": "08",
+            "NAME": "Ismailov Jalolbek Ğulom öğli",
+            "FAN": "Matematika, Fizika",
+            "BALL": "61.3"
+        },
+        {
+            "ID": "10",
+            "NAME": "Jumaboyev Saidkamol Davronbekoviç",
+            "FAN": "Matematika, Fizika",
+            "BALL": "100.93"
+        },
+        {
+            "ID": "11",
+            "NAME": "Karimboyev Ğiyosbek Muxtor öğli",
+            "FAN": "Matematika, Fizika",
+            "BALL": "41"
+        },
+        {
+            "ID": "12",
+            "NAME": "Karimboyeva Mahliyo Madiyor qizi",
+            "FAN": "Ingliz tili, Ona tili va adabiyoti",
+            "BALL": "84.7"
+        },
+        {
+            "ID": "13",
+            "NAME": "Karimova Sapargul Xursand qizi",
+            "FAN": "Matematika, Fizika",
+            "BALL": "72.9"
+        },
+        {
+            "ID": "14",
+            "NAME": "Karimova Umida Omon qizi",
+            "FAN": "Tarix, Chet tili",
+            "BALL": "86.4"
+        },
+        {
+            "ID": "15",
+            "NAME": "Otaboyev Aslbek Oybek öğli",
+            "FAN": "Matematika, Fizika",
+            "BALL": "64.3"
+        },
+        {
+            "ID": "16",
+            "NAME": "Otajonova Dilşoda Şerzod qizi",
+            "FAN": "Ingliz tili, Ona tili va adabiyoti",
+            "BALL": "162.12"
+        },
+        {
+            "ID": "17",
+            "NAME": "Öktamov Sanjar Şerzod öğli",
+            "FAN": "Matematika, Fizika",
+            "BALL": "120.6"
+        },
+        {
+            "ID": "18",
+            "NAME": "Raimberganov Xudayor Qodirbergan öğli",
+            "FAN": "Matematika, Fizika",
+            "BALL": "54"
+        },
+        {
+            "ID": "19",
+            "NAME": "Raimboyeva Ma'suma Hamro qizi",
+            "FAN": "Matematika, Fizika",
+            "BALL": "148.05"
+        },
+        {
+            "ID": "20",
+            "NAME": "Rajabova Gulyor Ikrom qizi",
+            "FAN": "Ingliz tili, Ona tili va adabiyoti",
+            "BALL": "168.58"
+        },
+        {
+            "ID": "21",
+            "NAME": "Rajabova Maftuna Saliy qizi",
+            "FAN": "Matematika, Fizika",
+            "BALL": "142.43"
+        },
+        {
+            "ID": "22",
+            "NAME": "Rözmatova Avazjon Örimboy qizi",
+            "FAN": "Ingliz tili, Ona tili va adabiyoti",
+            "BALL": "169.93"
+        },
+        {
+            "ID": "23",
+            "NAME": "Rustamova Farangiz Alişer qizi",
+            "FAN": "Ingliz tili, Ona tili va adabiyoti",
+            "BALL": "150.64"
+        },
+        {
+            "ID": "24",
+            "NAME": "Saparboyeva Gulrux Mansurbek qizi",
+            "FAN": "Ingliz tili, Ona tili va adabiyoti",
+            "BALL": "183.93"
+        },
+        {
+            "ID": "25",
+            "NAME": "Sobirboyeva Muştariybonu Baxtiyor qizi",
+            "FAN": "Ingliz tili, Ona tili va adabiyoti",
+            "BALL": "109.35"
+        },
+        {
+            "ID": "26",
+            "NAME": "Soliboyeva Muşkulşod Umrbek qizi",
+            "FAN": "Biologiya, Ona tili va adabiyoti",
+            "BALL": "65.2"
+        },
+        {
+            "ID": "27",
+            "NAME": "Soliboyeva Muxlisa Ğulomjon qizi",
+            "FAN": "Ona tili va adabiyoti, Chet tili",
+            "BALL": "113.75"
+        },
+        {
+            "ID": "28",
+            "NAME": "Töliboyeva Hilola Ravşanbek qizi",
+            "FAN": "Ona tili va adabiyoti, Chet tili",
+            "BALL": "160.05"
+        },
+        {
+            "ID": "29",
+            "NAME": "Yaqupboyeva Gulzoda Umidjon qizi",
+            "FAN": "Biologiya, Kimyo",
+            "BALL": "73.6"
+        },
+        {
+            "ID": "30",
+            "NAME": "Yöldoşeva Şirinoy Öktamboy qizi",
+            "FAN": "Tarix, Geografiya",
+            "BALL": "125.01"
+        },
+        {
+            "ID": "32",
+            "NAME": "Jayrona",
+            "FAN": "Ingliz tili, Ona tili va adabiyoti",
+            "BALL": "111.8"
+        }
+    ],
+    "Statistika": [
+        {
+            "Fan bloki": "Matematika, Fizika",
+            "Öquvçilar soni": "12"
+        },
+        {
+            "Fan bloki": "Ingliz tili, Ona tili va adabiyoti",
+            "Öquvçilar soni": "10"
+        },
+        {
+            "Fan bloki": "Biologiya, Kimyo",
+            "Öquvçilar soni": "2"
+        },
+        {
+            "Fan bloki": "Ona tili va adabiyoti, Chet tili",
+            "Öquvçilar soni": "2"
+        },
+        {
+            "Fan bloki": "Matematika, Chet tili",
+            "Öquvçilar soni": "1"
+        },
+        {
+            "Fan bloki": "Tarix, Chet tili",
+            "Öquvçilar soni": "1"
+        },
+        {
+            "Fan bloki": "Biologiya, Ona tili va adabiyoti",
+            "Öquvçilar soni": "1"
+        },
+        {
+            "Fan bloki": "Tarix, Geografiya",
+            "Öquvçilar soni": "1"
+        },
+        {
+            "Fan bloki": "Rus tili, O‘zbek tili va adabiyoti",
+            "Öquvçilar soni": "0"
+        },
+        {
+            "Fan bloki": "Jami",
+            "Öquvçilar soni": "30"
+        }
+    ]
+}
