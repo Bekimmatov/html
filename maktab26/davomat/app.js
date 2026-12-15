@@ -3,7 +3,7 @@
    ========================================================= */
 
 // Google Apps Script Web App URL manzilini shu yerga qo'ying:
-const API_URL = 'GOOGLE_APPS_SCRIPT_URL_BU_YERGA';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzk7sLivk9nIqV4ybg5QBCRS5YrGGEUKUlanWC4w8hRqSwFRTCb40ReumR0Ssvj7EnQ0Q/exec';
 
 const CORRECT_PIN = '26260';
 const AUTH_STORAGE_KEY = 'davomat_admin_auth';
