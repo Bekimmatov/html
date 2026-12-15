@@ -3,7 +3,7 @@
    ========================================================= */
 
 // Google Apps Script Web App URL manzilini shu yerga qo'ying:
-const API_URL = 'GOOGLE_APPS_SCRIPT_URL_BU_YERGA';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzk7sLivk9nIqV4ybg5QBCRS5YrGGEUKUlanWC4w8hRqSwFRTCb40ReumR0Ssvj7EnQ0Q/exec';
 const DEMO_STORAGE_KEY = 'davomat_demo_records_v1';
 
 // PDF fayldan olingan 36 nafar xodim (namoyish zaxira ro'yxati)
