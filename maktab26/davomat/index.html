@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Davomat nazorati — Kunlik qayd etiş</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- PIN-kod himoya ekrani -->
+  <section id="pinScreen" class="pin-screen">
+    <div id="pinCard" class="pin-card">
+      <div class="pin-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <h1 class="pin-title">Nazoratçi kirişi</h1>
+      <p class="pin-subtitle">Davomat sahifasini oçiş uçun 5 raqamli PIN-kodni kiriting</p>
+
+      <div id="pinDots" class="pin-dots" aria-label="Kiritilgan raqamlar soni">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <div id="pinError" class="pin-error" role="alert"></div>
+
+      <div class="pin-keypad">
+        <button type="button" class="pin-key" data-key="1">1</button>
+        <button type="button" class="pin-key" data-key="2">2</button>
+        <button type="button" class="pin-key" data-key="3">3</button>
+        <button type="button" class="pin-key" data-key="4">4</button>
+        <button type="button" class="pin-key" data-key="5">5</button>
+        <button type="button" class="pin-key" data-key="6">6</button>
+        <button type="button" class="pin-key" data-key="7">7</button>
+        <button type="button" class="pin-key" data-key="8">8</button>
+        <button type="button" class="pin-key" data-key="9">9</button>
+        <button type="button" class="pin-key pin-key--muted" data-action="clear">Tozalaş</button>
+        <button type="button" class="pin-key" data-key="0">0</button>
+        <button type="button" class="pin-key pin-key--muted" data-action="back" aria-label="Öçiriş">⌫</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Asosiy nazoratchi interfeysi -->
+  <div id="appMain" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </div>
+          <div>
+            <h1>Davomat nazorati</h1>
+            <div id="headerDateText" class="brand-sub">Bugungi sana yuklanmoqda...</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="dashboard.html" class="btn-icon">Rahbar oynasi</a>
+          <button type="button" id="refreshBtn" class="btn-icon" title="Ma'lumotlarni yangilaş">Yangilaş</button>
+          <button type="button" id="lockBtn" class="btn-icon" title="Sahifani qulflaş">Qulflaş</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="demoBanner" class="demo-banner hidden">
+      <span>⚠</span>
+      <span>Namoyiş rejimi: Google Apps Script manzili hali ulanmagan. Ma'lumotlar vaqtinça brauzer xotirasida saqlanmoqda.</span>
+    </div>
+
+    <section class="controls-card">
+      <div class="controls-grid">
+        <div class="date-group">
+          <input type="date" id="datePicker" class="date-input" aria-label="Sanani tanlaş" />
+          <button type="button" id="todayBtn" class="quick-date-btn">Bugun</button>
+        </div>
+
+        <div class="search-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Xodim ism-familiyasi böyiça qidiriş..." />
+          <button type="button" id="clearSearchBtn" class="search-clear hidden" aria-label="Qidiruvni tozalaş">×</button>
+        </div>
+      </div>
+
+      <div id="summaryStrip" class="summary-strip">
+        <button type="button" class="summary-pill active" data-filter="all">Barçasi: <strong id="cntAll">0</strong></button>
+        <button type="button" class="summary-pill summary-pill--green" data-filter="keldi">Keldi: <strong id="cntKeldi">0</strong></button>
+        <button type="button" class="summary-pill summary-pill--blue" data-filter="ketdi">Ketdi: <strong id="cntKetdi">0</strong></button>
+        <button type="button" class="summary-pill summary-pill--red" data-filter="kelmadi">Kelmadi: <strong id="cntKelmadi">0</strong></button>
+      </div>
+    </section>
+
+    <main id="employeeList" class="employee-list" aria-live="polite"></main>
+  </div>
+
+  <!-- Keldi / Ketdi / Kelmadi Modali -->
+  <div id="actionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2 id="actionModalTitle" class="modal-title">Davomatni belgilaş</h2>
+          <p id="actionModalSub" class="modal-sub"></p>
+        </div>
+        <button type="button" class="modal-close" id="closeActionModal" aria-label="Yopiş">×</button>
+      </div>
+
+      <form id="actionForm">
+        <!-- Vaqt bloki (Keldi va Ketdi uchun) -->
+        <div id="timeSection" class="form-group">
+          <label for="actionTimeInput" class="form-label">Aniq vaqt</label>
+          <input type="time" id="actionTimeInput" class="time-input-lg" required />
+          <div class="time-quick-row">
+            <button type="button" class="time-chip" data-delta="-15">-15 daq</button>
+            <button type="button" class="time-chip" data-delta="-5">-5 daq</button>
+            <button type="button" class="time-chip time-chip--now" data-delta="now">Hozir</button>
+            <button type="button" class="time-chip" data-delta="5">+5 daq</button>
+            <button type="button" class="time-chip" data-delta="15">+15 daq</button>
+          </div>
+        </div>
+
+        <!-- Tezkor sabab/izoh chiplari -->
+        <div class="form-group">
+          <label class="form-label" id="chipsLabel">Tezkor tanlaş</label>
+          <div id="quickChips" class="chip-list"></div>
+        </div>
+
+        <!-- Erkin izoh -->
+        <div class="form-group">
+          <label for="actionNoteInput" class="form-label">Izoh</label>
+          <textarea id="actionNoteInput" class="textarea-input" placeholder="Qöşimça izoh yozing (ixtiyoriy)..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn--secondary" id="cancelActionBtn">Bekor qiliş</button>
+          <button type="submit" class="btn btn--primary" id="saveActionBtn">Saqlaş</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Xodim Davomat Tarixi Modali -->
+  <div id="historyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box modal-box--wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="historyModalTitle" class="modal-title">Davomat tarixi</h2>
+          <p id="historyModalSub" class="modal-sub">Ötgan kunlardagi barça qaydlar</p>
+        </div>
+        <button type="button" class="modal-close" id="closeHistoryModal" aria-label="Yopiş">×</button>
+      </div>
+
+      <div id="historyStats" class="history-stats"></div>
+      <div id="historyBody" class="history-list"></div>
+    </div>
+  </div>
+
+  <!-- Yuklanish animatsiyasi -->
+  <div id="loadingOverlay" class="loading-overlay hidden" aria-live="assertive">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <span id="loadingText">Yuklanmoqda...</span>
+    </div>
+  </div>
+
+  <!-- Toast bildirishnomalar -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

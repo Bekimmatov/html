@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahbar kuzatuv paneli — Kunlik davomat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </div>
+          <div>
+            <h1>Rahbar kuzatuv paneli</h1>
+            <div id="dashSubtitle" class="brand-sub">Bugungi kunlik davomat holati</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="dashRefreshBtn" class="btn-icon">Yangilaş</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="dashDemoBanner" class="demo-banner hidden">
+      <span>⚠</span>
+      <span>Namoyiş rejimi: Google Apps Script manzili hali ulanmagan. Brauzer xotirasidagi namuna ma'lumotlar körsatilmoqda.</span>
+    </div>
+
+    <!-- Sana tanlash paneli -->
+    <section class="controls-card">
+      <div class="controls-grid">
+        <div class="date-group">
+          <button type="button" id="btnYesterday" class="quick-date-btn">Keça</button>
+          <button type="button" id="btnToday" class="quick-date-btn active">Bugun</button>
+          <input type="date" id="dashDatePicker" class="date-input" aria-label="Sanani tanlaş" />
+        </div>
+
+        <div class="search-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="dashSearchInput" class="search-input" placeholder="Xodim böyiça qidiriş..." />
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Statistika Kartochkalari -->
+    <section class="kpi-grid" aria-label="Kunlik statistika">
+      <div class="kpi-card kpi-card--total">
+        <div class="kpi-label">Jami xodimlar</div>
+        <div id="kpiTotal" class="kpi-value">0</div>
+        <div id="kpiPending" class="kpi-sub">Belgilanmagan: 0</div>
+      </div>
+
+      <div class="kpi-card kpi-card--green">
+        <div class="kpi-label">Kelganlar</div>
+        <div id="kpiPresent" class="kpi-value" style="color:var(--green)">0</div>
+        <div id="kpiPresentPct" class="kpi-sub">0% qatnaşiş</div>
+        <div class="kpi-bar"><div id="kpiBarFill" class="kpi-bar-fill" style="width:0%"></div></div>
+      </div>
+
+      <div class="kpi-card kpi-card--blue">
+        <div class="kpi-label">Hali işda / Ketganlar</div>
+        <div id="kpiInOffice" class="kpi-value" style="color:var(--blue)">0 / 0</div>
+        <div id="kpiLeftSub" class="kpi-sub">İşda: 0 • Ketgan: 0</div>
+      </div>
+
+      <div class="kpi-card kpi-card--red">
+        <div class="kpi-label">Kelmaganlar</div>
+        <div id="kpiAbsent" class="kpi-value" style="color:var(--red)">0</div>
+        <div id="kpiAbsentPct" class="kpi-sub">0% jami tarkibdan</div>
+      </div>
+    </section>
+
+    <!-- Filtrlash Tablari -->
+    <section style="margin-bottom: 12px;">
+      <div id="dashTabs" class="tabs-bar" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="all" role="tab">
+          Barçasi <span id="tabAll" class="tab-count">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="kelganlar" role="tab">
+          Kelganlar <span id="tabKelganlar" class="tab-count">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="ketganlar" role="tab">
+          Ketganlar <span id="tabKetganlar" class="tab-count">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="kelmaganlar" role="tab">
+          Kelmaganlar <span id="tabKelmaganlar" class="tab-count">0</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Desktop Jadval -->
+    <section class="dash-table-wrap">
+      <table class="dash-table">
+        <thead>
+          <tr>
+            <th style="width:52px;">№</th>
+            <th>Xodim (F.I.Ş.)</th>
+            <th>Holat</th>
+            <th>Keldi</th>
+            <th>Ketdi</th>
+            <th>Izoh</th>
+          </tr>
+        </thead>
+        <tbody id="dashTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- Mobil Kartochkalar -->
+    <section id="dashMobileList" class="dash-mobile-list"></section>
+  </div>
+
+  <!-- Yuklanish animatsiyasi -->
+  <div id="loadingOverlay" class="loading-overlay hidden" aria-live="assertive">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <span id="loadingText">Yuklanmoqda...</span>
+    </div>
+  </div>
+
+  <!-- Toast bildirishnoma -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
