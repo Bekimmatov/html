@@ -5,7 +5,7 @@
 // Google Apps Script Web App URL manzilini şu yerga qöying:
 const API_URL = 'https://script.google.com/macros/s/AKfycbzi3qaRVv2JZJI0W6K3dHfwH1mmBiSv19RslxZpaBb9gm5IGx6T-8fh-UI9izfBWJpC/exec';
 
-const CORRECT_PIN = '26260';
+const PIN_LENGTH = 5;
 const AUTH_KEY = 'kutubxona_admin_auth';
 const DEMO_LOANS_KEY = 'kutubxona_demo_loans_v1';
 const LIBRARIAN_NAME = 'Xuşroy Örozmetova';
@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initPinScreen();
   initControls();
   initBookAutocomplete();
-  if (sessionStorage.getItem(AUTH_KEY) === '1') {
+  if (sessionStorage.getItem(AUTH_KEY)) {
     unlockApp();
   }
 });
@@ -56,25 +56,57 @@ function initPinScreen() {
   });
 }
 
-function appendPin(digit) {
-  if (state.pinInput.length >= CORRECT_PIN.length) return;
+let pinChecking = false;
+
+async function appendPin(digit) {
+  if (pinChecking || state.pinInput.length >= PIN_LENGTH) return;
   state.pinInput += digit;
   document.getElementById('pinError').textContent = '';
   renderPinDots();
-  if (state.pinInput.length === CORRECT_PIN.length) {
-    if (state.pinInput === CORRECT_PIN) {
-      sessionStorage.setItem(AUTH_KEY, '1');
+
+  if (state.pinInput.length === PIN_LENGTH) {
+    await verifyPinOnServer(state.pinInput);
+  }
+}
+
+async function verifyPinOnServer(pin) {
+  if (isDemoMode()) {
+    sessionStorage.setItem(AUTH_KEY, pin);
+    unlockApp();
+    return;
+  }
+
+  pinChecking = true;
+  showLoading('PIN-kod tekşirilmoqda...');
+  try {
+    const res = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'verifyPin', pin })
+    });
+    const data = await res.json();
+    if (data && data.ok) {
+      sessionStorage.setItem(AUTH_KEY, pin);
       unlockApp();
     } else {
-      const card = document.getElementById('pinCard');
-      document.querySelectorAll('.pin-dot').forEach((d) => d.classList.add('error'));
-      document.getElementById('pinError').textContent = 'PIN-kod notöğri. Qayta urinib köring.';
-      card.classList.remove('shake');
-      void card.offsetWidth;
-      card.classList.add('shake');
-      setTimeout(() => { state.pinInput = ''; renderPinDots(); }, 420);
+      showPinError('PIN-kod notöğri. Qayta urinib köring.');
     }
+  } catch (err) {
+    showPinError('Server bilan boğlanişda xatolik. Qayta urinib köring.');
+  } finally {
+    pinChecking = false;
+    hideLoading();
   }
+}
+
+function showPinError(msg) {
+  const card = document.getElementById('pinCard');
+  document.querySelectorAll('.pin-dot').forEach((d) => d.classList.add('error'));
+  document.getElementById('pinError').textContent = msg;
+  card.classList.remove('shake');
+  void card.offsetWidth;
+  card.classList.add('shake');
+  setTimeout(() => { state.pinInput = ''; renderPinDots(); }, 420);
 }
 
 function renderPinDots() {
@@ -735,13 +767,23 @@ async function postApi(payload, loadingMsg) {
       return { ok: false, error: 'Amal bajarilmadi' };
     }
 
+    const securedPayload = { ...payload, pin: sessionStorage.getItem(AUTH_KEY) || '' };
     const res = await fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(securedPayload)
     });
     const data = await res.json();
-    if (!data.ok) throw new Error(data.error || 'Saqlaşda xatolik');
+    if (!data.ok) {
+      if (data.authError) {
+        sessionStorage.removeItem(AUTH_KEY);
+        state.pinInput = '';
+        renderPinDots();
+        document.getElementById('appMain').classList.add('hidden');
+        document.getElementById('pinScreen').classList.remove('hidden');
+      }
+      throw new Error(data.error || 'Saqlaşda xatolik');
+    }
     return data;
   } catch (err) {
     showToast(`Xatolik: ${err.message}`, 'error');
