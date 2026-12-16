@@ -1,0 +1,766 @@
+/* =========================================================
+   26-son Maktab Kutubxonasi — Professional UI/UX & Print CSS
+   ========================================================= */
+
+:root {
+  --bg: #f3f6f5;
+  --surface: #ffffff;
+  --surface-soft: #f8faf9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+
+  --primary: #0f766e;
+  --primary-hover: #115e59;
+  --primary-soft: #ccfbf1;
+  --primary-text: #134e4a;
+
+  --green: #16a34a;
+  --green-hover: #15803d;
+  --green-soft: #dcfce7;
+  --green-text: #166534;
+
+  --amber: #d97706;
+  --amber-hover: #b45309;
+  --amber-soft: #fef3c7;
+  --amber-text: #92400e;
+
+  --blue: #0284c7;
+  --blue-hover: #0369a1;
+  --blue-soft: #e0f2fe;
+  --blue-text: #075985;
+
+  --red: #dc2626;
+  --red-hover: #b91c1c;
+  --red-soft: #fee2e2;
+  --red-text: #991b1b;
+
+  --gold: #eab308;
+  --silver: #94a3b8;
+  --bronze: #c27803;
+
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 18px 44px rgba(15, 23, 42, 0.15);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- PIN-kod Ekrani ---------- */
+.pin-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 20px 64px;
+  background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+}
+
+.pin-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 28px 24px 24px;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+
+.pin-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.pin-title { margin: 0 0 4px; font-size: 1.25rem; font-weight: 700; }
+.pin-subtitle { margin: 0 0 20px; font-size: 0.88rem; color: var(--text-muted); }
+
+.pin-dots { display: flex; justify-content: center; gap: 12px; margin-bottom: 12px; }
+.pin-dot { width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--border-strong); transition: all 0.16s ease; }
+.pin-dot.filled { background: var(--primary); border-color: var(--primary); transform: scale(1.08); }
+.pin-dot.error { background: var(--red); border-color: var(--red); }
+.pin-error { min-height: 20px; font-size: 0.84rem; color: var(--red); font-weight: 500; margin-bottom: 12px; }
+
+.pin-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pin-key {
+  height: 54px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.08s;
+  user-select: none;
+}
+.pin-key:hover { background: var(--primary-soft); border-color: #99f6e4; }
+.pin-key:active { transform: scale(0.95); }
+.pin-key--muted { font-size: 0.9rem; color: var(--text-muted); }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+.shake { animation: shake 0.35s ease; }
+
+/* ---------- Asosiy Konteyner & Header ---------- */
+.app-shell {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 14px 76px;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(243, 246, 245, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 12px 0 10px;
+}
+
+.topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #115e59, #0f766e);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+}
+
+.brand h1 { margin: 0; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.015em; }
+.brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+.topbar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.14s;
+  white-space: nowrap;
+}
+.btn-icon:hover { background: var(--surface-soft); border-color: var(--border-strong); }
+.btn-icon--primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-icon--primary:hover { background: var(--primary-hover); }
+.btn-icon--amber { background: var(--amber-soft); border-color: #fde68a; color: var(--amber-text); }
+.btn-icon--amber:hover { background: #fde68a; }
+
+.demo-banner {
+  margin: 6px 0 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Boshqaruv Kartochkasi ---------- */
+.controls-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 14px;
+  box-shadow: var(--shadow-sm);
+  margin: 8px 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.date-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.date-input, .select-input {
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--surface-soft);
+  color: var(--text);
+  font-weight: 600;
+  font-size: 0.85rem;
+  outline: none;
+}
+.date-input:focus, .select-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12); }
+
+.quick-btn {
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.81rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s;
+  white-space: nowrap;
+}
+.quick-btn:hover { background: var(--surface-soft); }
+.quick-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+.search-wrap { position: relative; flex: 1; min-width: 210px; }
+.search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-light); pointer-events: none; }
+.search-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 34px 0 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 0.88rem;
+  outline: none;
+}
+.search-input:focus { border-color: var(--primary); background: var(--surface); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12); }
+.search-clear { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); border: none; background: transparent; color: var(--text-muted); cursor: pointer; padding: 4px 6px; font-size: 1rem; }
+
+/* ---------- KPI Kartochkalar ---------- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 10px 0 16px;
+}
+@media (min-width: 780px) {
+  .kpi-grid--4 { grid-template-columns: repeat(4, 1fr); }
+  .kpi-grid--5 { grid-template-columns: repeat(5, 1fr); }
+  .kpi-grid--3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 15px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--border-strong); }
+.kpi-card--primary::before { background: var(--primary); }
+.kpi-card--green::before { background: var(--green); }
+.kpi-card--amber::before { background: var(--amber); }
+.kpi-card--blue::before { background: var(--blue); }
+.kpi-card--red::before { background: var(--red); }
+
+.kpi-label { font-size: 0.77rem; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
+.kpi-value { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.kpi-sub { margin-top: 5px; font-size: 0.76rem; color: var(--text-muted); }
+.kpi-bar { margin-top: 8px; height: 5px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.kpi-bar-fill { height: 100%; border-radius: 999px; background: var(--primary); transition: width 0.35s ease; }
+
+/* ---------- Sinflar Papkalari ---------- */
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 16px 0 10px;
+  flex-wrap: wrap;
+}
+.section-heading h2 { margin: 0; font-size: 1rem; font-weight: 800; }
+
+.folder-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 560px) { .folder-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 860px) { .folder-grid { grid-template-columns: repeat(4, 1fr); } }
+
+.folder-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px 16px 16px 16px;
+  padding: 16px 14px 14px;
+  margin-top: 10px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.folder-card::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -1px;
+  width: 46%;
+  height: 11px;
+  background: linear-gradient(135deg, #0f766e, #14b8a6);
+  border-radius: 8px 10px 0 0;
+}
+.folder-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: #99f6e4; }
+.folder-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.folder-name { font-size: 1.2rem; font-weight: 800; color: var(--text); }
+.folder-count { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); background: var(--surface-soft); border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px; }
+.folder-stats { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px; }
+
+/* ---------- Sinf Ichi & Öquvçi Kartochkalari ---------- */
+.class-header-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 8px 0 12px; }
+.back-btn { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-weight: 700; font-size: 0.88rem; cursor: pointer; }
+.back-btn:hover { background: var(--primary-soft); border-color: #99f6e4; color: var(--primary-text); }
+
+.student-list { display: flex; flex-direction: column; gap: 9px; }
+.student-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  transition: border-color 0.14s, box-shadow 0.14s;
+}
+.student-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow); }
+.student-card--active { border-left: 4px solid var(--amber); }
+.student-card--overdue { border-left: 4px solid var(--red); }
+.student-card--returned { border-left: 4px solid var(--green); }
+@media (min-width: 760px) { .student-card { flex-direction: row; align-items: center; justify-content: space-between; } }
+
+.student-info { display: flex; align-items: flex-start; gap: 11px; min-width: 0; flex: 1; }
+.student-num { width: 32px; height: 32px; border-radius: 9px; background: var(--surface-soft); border: 1px solid var(--border); color: var(--text-muted); font-size: 0.8rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.student-name { font-size: 0.96rem; font-weight: 700; color: var(--text); }
+.student-class-tag { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 6px; background: var(--primary-soft); color: var(--primary-text); font-size: 0.74rem; font-weight: 700; }
+
+.badges-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 7px; font-size: 0.76rem; font-weight: 600; }
+.badge--muted { background: var(--surface-soft); color: var(--text-muted); border: 1px solid var(--border); }
+.badge--primary { background: var(--primary-soft); color: var(--primary-text); }
+.badge--green { background: var(--green-soft); color: var(--green-text); }
+.badge--amber { background: var(--amber-soft); color: var(--amber-text); }
+.badge--blue { background: var(--blue-soft); color: var(--blue-text); }
+.badge--red { background: var(--red-soft); color: var(--red-text); }
+
+.student-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; width: 100%; }
+@media (min-width: 760px) { .student-actions { width: auto; min-width: 320px; flex-shrink: 0; } }
+
+.act-btn {
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.13s;
+  white-space: nowrap;
+}
+.act-btn:active { transform: scale(0.97); }
+.act-btn--borrow { background: var(--primary); color: #fff; }
+.act-btn--borrow:hover { background: var(--primary-hover); }
+.act-btn--history { background: var(--amber-soft); color: var(--amber-text); border-color: #fde68a; }
+.act-btn--history:hover { background: #fde68a; }
+.act-btn--print { background: var(--surface-soft); color: var(--text); border-color: var(--border-strong); }
+.act-btn--print:hover { background: var(--border); }
+
+/* ---------- Sinf Tagidagi Qisqa Statistika ---------- */
+.class-footer-stats {
+  margin-top: 16px;
+  background: linear-gradient(135deg, #0f172a, #115e59);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+}
+.class-footer-title { font-size: 0.84rem; font-weight: 700; opacity: 0.9; margin-bottom: 10px; }
+.class-footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (min-width: 640px) { .class-footer-grid { grid-template-columns: repeat(6, 1fr); } }
+.cf-item { background: rgba(255, 255, 255, 0.1); border-radius: 10px; padding: 10px 8px; text-align: center; }
+.cf-item strong { display: block; font-size: 1.15rem; font-weight: 800; }
+.cf-item span { font-size: 0.72rem; opacity: 0.86; }
+
+/* ---------- Tablar ---------- */
+.tabs-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; }
+.tab-btn {
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.14s;
+}
+.tab-btn:hover { background: var(--surface-soft); color: var(--text); }
+.tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.tab-count { padding: 1px 7px; border-radius: 999px; font-size: 0.74rem; background: rgba(148, 163, 184, 0.22); }
+.tab-btn.active .tab-count { background: rgba(255, 255, 255, 0.25); }
+
+.sub-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.sub-pill { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+.sub-pill.active { background: var(--text); border-color: var(--text); color: #fff; }
+
+/* ---------- Grafiklar & Analitika Kartochkalari ---------- */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+@media (min-width: 820px) { .charts-grid { grid-template-columns: 1fr 1fr; } }
+
+.chart-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.chart-card h3 { margin: 0 0 10px; font-size: 0.94rem; font-weight: 700; }
+.chart-wrap { position: relative; height: 240px; width: 100%; }
+
+.tier-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+@media (min-width: 680px) { .tier-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.tier-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px;
+  box-shadow: var(--shadow-sm);
+}
+.tier-title { font-size: 0.92rem; font-weight: 800; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.tier-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.tier-metric { background: var(--surface-soft); border-radius: 9px; padding: 8px 6px; }
+.tier-metric strong { display: block; font-size: 1.08rem; }
+.tier-metric span { font-size: 0.72rem; color: var(--text-muted); }
+
+/* ---------- Jadvallar ---------- */
+.table-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; min-width: 640px; }
+.data-table th {
+  text-align: left;
+  padding: 11px 13px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.data-table td { padding: 11px 13px; border-bottom: 1px solid var(--border); font-size: 0.87rem; vertical-align: middle; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover { background: #f8fcfb; }
+.cell-sub { display: block; font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+
+.mini-progress { width: 82px; height: 7px; background: var(--border); border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
+.mini-progress-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+
+/* ---------- Reyting & Nominatsiya ---------- */
+.formula-note {
+  background: var(--primary-soft);
+  color: var(--primary-text);
+  border: 1px solid #99f6e4;
+  border-radius: 10px;
+  padding: 9px 13px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.winner-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+@media (min-width: 680px) { .winner-grid { grid-template-columns: 1fr 1fr; } }
+
+.winner-card {
+  background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--shadow);
+}
+.winner-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: #5eead4; font-weight: 700; }
+.winner-name { font-size: 1.18rem; font-weight: 800; margin: 3px 0; }
+.winner-meta { font-size: 0.8rem; opacity: 0.88; }
+.winner-btn {
+  padding: 9px 13px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.winner-btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+.podium-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+@media (min-width: 640px) { .podium-grid { grid-template-columns: repeat(3, 1fr); } }
+.podium-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 16px; text-align: center; box-shadow: var(--shadow-sm); }
+.podium-card--1 { border-top: 5px solid var(--gold); background: linear-gradient(180deg, #fefce8 0%, #ffffff 45%); }
+.podium-card--2 { border-top: 5px solid var(--silver); background: linear-gradient(180deg, #f8fafc 0%, #ffffff 45%); }
+.podium-card--3 { border-top: 5px solid var(--bronze); background: linear-gradient(180deg, #fff7ed 0%, #ffffff 45%); }
+.podium-medal { font-size: 2rem; line-height: 1; margin-bottom: 6px; }
+.podium-class { font-size: 1.3rem; font-weight: 800; }
+.podium-score { font-size: 1rem; font-weight: 800; color: var(--primary); margin-top: 4px; }
+.podium-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+.delta-up { color: var(--green); font-weight: 700; font-size: 0.78rem; }
+.delta-down { color: var(--red); font-weight: 700; font-size: 0.78rem; }
+.delta-same { color: var(--text-light); font-weight: 600; font-size: 0.78rem; }
+
+/* ---------- Avto-taklif (Book Autocomplete Dropdown) ---------- */
+.autocomplete-wrap { position: relative; }
+.autocomplete-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 60;
+  background: var(--surface);
+  border: 1.5px solid var(--primary);
+  border-radius: 11px;
+  box-shadow: var(--shadow-lg);
+  max-height: 210px;
+  overflow-y: auto;
+}
+.autocomplete-item {
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.autocomplete-item:last-child { border-bottom: none; }
+.autocomplete-item:hover, .autocomplete-item.is-focused { background: var(--primary-soft); }
+.autocomplete-title { font-weight: 700; font-size: 0.88rem; color: var(--text); }
+.autocomplete-author { font-size: 0.76rem; color: var(--text-muted); display: block; }
+.autocomplete-cnt { font-size: 0.72rem; font-weight: 700; color: var(--primary-text); background: var(--primary-soft); padding: 2px 7px; border-radius: 999px; flex-shrink: 0; }
+
+/* ---------- Modal Oynalar ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+@media (min-width: 620px) { .modal-backdrop { align-items: center; padding: 20px; } }
+
+.modal-box {
+  width: 100%;
+  max-width: 520px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 22px 22px 0 0;
+  padding: 20px 18px 24px;
+  box-shadow: var(--shadow-lg);
+}
+.modal-box--wide { max-width: 740px; }
+@media (min-width: 620px) { .modal-box { border-radius: var(--radius-lg); padding: 24px; } }
+
+.modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.modal-title { margin: 0; font-size: 1.12rem; font-weight: 800; }
+.modal-sub { margin: 3px 0 0; font-size: 0.84rem; color: var(--text-muted); }
+.modal-close { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-muted); font-size: 1.2rem; cursor: pointer; }
+
+.form-group { margin-bottom: 13px; }
+.form-label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 5px; }
+.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.text-input, .textarea-input { width: 100%; padding: 10px 12px; border: 1.5px solid var(--border-strong); border-radius: 10px; background: var(--surface-soft); color: var(--text); font-size: 0.92rem; outline: none; }
+.text-input:focus, .textarea-input:focus { border-color: var(--primary); background: var(--surface); }
+.textarea-input { min-height: 68px; resize: vertical; }
+
+.chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.chip-btn { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--surface); font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+.chip-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary-text); }
+
+.modal-footer { display: flex; gap: 10px; margin-top: 16px; }
+.btn { flex: 1; height: 44px; border-radius: 11px; border: 1px solid transparent; font-size: 0.92rem; font-weight: 700; cursor: pointer; }
+.btn--secondary { background: var(--surface-soft); border-color: var(--border-strong); color: var(--text); }
+.btn--primary { background: var(--primary); color: #fff; }
+.btn--primary:hover { background: var(--primary-hover); }
+
+.loan-item { border: 1px solid var(--border); border-radius: 12px; padding: 12px; background: var(--surface-soft); margin-bottom: 9px; }
+.loan-item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.loan-book { font-weight: 700; font-size: 0.95rem; }
+.loan-dates { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+.loan-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.btn-xs { padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+.btn-xs--green { background: var(--green); border-color: var(--green); color: #fff; }
+.btn-xs--red { background: var(--red-soft); border-color: #fecaca; color: var(--red-text); }
+
+/* ---------- Chop Etish Blankalari (Kartoçka, Rasmiy Hisobot, Faxriy Yorliq) ---------- */
+.card-sheet { border: 1.5px solid #0f172a; border-radius: 10px; padding: 20px; background: #fff; color: #0f172a; }
+.card-sheet-head { text-align: center; border-bottom: 2px solid #0f172a; padding-bottom: 10px; margin-bottom: 12px; }
+.card-sheet-school { font-size: 0.77rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: #1e293b; line-height: 1.4; }
+.card-sheet-addr { font-size: 0.72rem; color: #475569; margin-top: 3px; }
+.card-sheet-title { font-size: 1.12rem; font-weight: 800; margin: 7px 0 0; }
+
+.card-meta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; font-size: 0.85rem; margin-bottom: 12px; background: #f8fafc; padding: 10px 12px; border-radius: 8px; border: 1px solid #cbd5e1; }
+.card-print-table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
+.card-print-table th, .card-print-table td { border: 1px solid #475569; padding: 6px 7px; text-align: left; }
+.card-print-table th { background: #f1f5f9; font-weight: 700; }
+.card-sheet-sign { display: flex; justify-content: space-between; gap: 16px; margin-top: 20px; font-size: 0.83rem; flex-wrap: wrap; }
+
+.cert-sheet {
+  border: 6px double #b45309;
+  border-radius: 12px;
+  padding: 28px 24px;
+  background: linear-gradient(180deg, #fffbeb 0%, #ffffff 35%, #fffbeb 100%);
+  text-align: center;
+  color: #0f172a;
+}
+.cert-title { font-size: 1.9rem; font-weight: 900; color: #b45309; letter-spacing: 0.08em; margin: 14px 0 8px; }
+.cert-recipient { font-size: 1.4rem; font-weight: 800; color: #0f766e; margin: 12px 0; border-bottom: 2px solid #d97706; display: inline-block; padding: 0 18px 4px; }
+.cert-body { font-size: 0.96rem; max-width: 520px; margin: 10px auto 22px; line-height: 1.6; color: #334155; }
+.cert-sign { display: flex; justify-content: space-between; max-width: 500px; margin: 24px auto 0; font-size: 0.86rem; font-weight: 600; }
+
+/* ---------- Qotirilgan Ixcham Footer ---------- */
+.fixed-footer {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 40;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(8px);
+  color: #f8fafc;
+  text-align: center;
+  padding: 7px 14px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.fixed-footer span { color: #5eead4; }
+
+/* ---------- Bo'sh holat, Loading, Toast ---------- */
+.empty-state { text-align: center; padding: 34px 18px; background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius); color: var(--text-muted); font-size: 0.9rem; }
+.loading-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(15, 23, 42, 0.35); backdrop-filter: blur(2px); display: flex; align-items: center; justify-content: center; }
+.loading-box { background: var(--surface); padding: 16px 22px; border-radius: var(--radius); box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 0.9rem; }
+.spinner { width: 22px; height: 22px; border: 3px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toast-container { position: fixed; bottom: 48px; left: 50%; transform: translateX(-50%); z-index: 250; display: flex; flex-direction: column; gap: 8px; width: calc(100% - 28px); max-width: 390px; pointer-events: none; }
+.toast { padding: 11px 16px; border-radius: 12px; color: #fff; font-size: 0.85rem; font-weight: 600; box-shadow: var(--shadow-lg); }
+.toast--success { background: #15803d; }
+.toast--error { background: #b91c1c; }
+.toast--info { background: #0f172a; }
+
+/* ---------- Print Uslublari ---------- */
+@media print {
+  body { background: #fff !important; }
+  .fixed-footer, .topbar, .controls-card, .demo-banner,
+  .modal-head, .modal-footer, .no-print, .toast-container, .loading-overlay {
+    display: none !important;
+  }
+  body.printing-modal > *:not(.print-active-modal) {
+    display: none !important;
+  }
+  body.printing-modal .print-active-modal {
+    position: static !important;
+    background: none !important;
+    display: block !important;
+    padding: 0 !important;
+  }
+  body.printing-modal .print-active-modal .modal-box {
+    max-width: 100% !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  .app-shell { padding: 0 !important; max-width: 100% !important; }
+}

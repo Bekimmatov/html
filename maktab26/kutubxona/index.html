@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>26-son maktab kutubxonasi — Kutubxonaçi paneli</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- PIN-kod himoya ekrani -->
+  <section id="pinScreen" class="pin-screen">
+    <div id="pinCard" class="pin-card">
+      <div class="pin-icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+      </div>
+      <h1 class="pin-title">Kutubxonaçi kirişi</h1>
+      <p class="pin-subtitle">Kitob oldi-berdi tizimini oçiş uçun 5 raqamli PIN-kodni kiriting</p>
+
+      <div id="pinDots" class="pin-dots">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <div id="pinError" class="pin-error" role="alert"></div>
+
+      <div class="pin-keypad">
+        <button type="button" class="pin-key" data-key="1">1</button>
+        <button type="button" class="pin-key" data-key="2">2</button>
+        <button type="button" class="pin-key" data-key="3">3</button>
+        <button type="button" class="pin-key" data-key="4">4</button>
+        <button type="button" class="pin-key" data-key="5">5</button>
+        <button type="button" class="pin-key" data-key="6">6</button>
+        <button type="button" class="pin-key" data-key="7">7</button>
+        <button type="button" class="pin-key" data-key="8">8</button>
+        <button type="button" class="pin-key" data-key="9">9</button>
+        <button type="button" class="pin-key pin-key--muted" data-action="clear">Tozalaş</button>
+        <button type="button" class="pin-key" data-key="0">0</button>
+        <button type="button" class="pin-key pin-key--muted" data-action="back" aria-label="Öçiriş">⌫</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Asosiy kutubxonachi interfeysi -->
+  <div id="appMain" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <h1>26-son maktab kutubxonasi</h1>
+            <div class="brand-sub">Kutubxonaçi: Xuşroy Örozmetova • Oldi-berdi nazorati</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="dashboard.html" class="btn-icon btn-icon--primary">Rahbar paneli</a>
+          <button type="button" id="refreshBtn" class="btn-icon">Yangilaş</button>
+          <button type="button" id="lockBtn" class="btn-icon">Qulflaş</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="demoBanner" class="demo-banner hidden">
+      <span>⚠</span>
+      <span>Namoyiş rejimi: Google Apps Script manzili hali ulanmagan. Ma'lumotlar vaqtinça brauzer xotirasida saqlanmoqda.</span>
+    </div>
+
+    <!-- Umumiy ko'rsatkichlar -->
+    <section class="kpi-grid kpi-grid--4">
+      <div class="kpi-card kpi-card--primary">
+        <div class="kpi-label">Jami öquvçilar</div>
+        <div id="topTotalStudents" class="kpi-value">0</div>
+        <div id="topTotalClasses" class="kpi-sub">0 ta sinf</div>
+      </div>
+      <div class="kpi-card kpi-card--amber">
+        <div class="kpi-label">Hozir qölda</div>
+        <div id="topActiveLoans" class="kpi-value" style="color:var(--amber)">0</div>
+        <div class="kpi-sub">Qaytarilmagan kitoblar</div>
+      </div>
+      <div class="kpi-card kpi-card--red">
+        <div class="kpi-label">Muddati ötgan</div>
+        <div id="topOverdue" class="kpi-value" style="color:var(--red)">0</div>
+        <div class="kpi-sub">Nazorat talab etadi</div>
+      </div>
+      <div class="kpi-card kpi-card--green">
+        <div class="kpi-label">Qaytarilgan</div>
+        <div id="topReturned" class="kpi-value" style="color:var(--green)">0</div>
+        <div class="kpi-sub">Jami öqib topşirilgan</div>
+      </div>
+    </section>
+
+    <!-- 1-KO'RINISH: Sinflar papkalari va umumiy qidiruv -->
+    <section id="foldersView">
+      <div class="controls-card">
+        <div class="search-wrap">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="globalSearchInput" class="search-input" placeholder="Barça sinflar böyiça öquvçi ism-familiyasi qidiriş..." />
+          <button type="button" id="clearGlobalSearch" class="search-clear hidden" aria-label="Tozalaş">×</button>
+        </div>
+      </div>
+
+      <div id="globalSearchResults" class="student-list hidden"></div>
+
+      <div id="foldersContainer">
+        <div class="section-heading">
+          <h2>Sinflar papkalari</h2>
+          <span class="brand-sub">Öquvçilar röyxatini oçiş uçun sinfni bosing</span>
+        </div>
+        <div id="folderGrid" class="folder-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2-KO'RINISH: Tanlangan sinf ichidagi o'quvchilar -->
+    <section id="classDetailView" class="hidden">
+      <div class="class-header-bar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <button type="button" id="backToFoldersBtn" class="back-btn">← Barça sinflar</button>
+          <h2 id="activeClassTitle" style="margin:0; font-size:1.18rem;">1-A sinfi</h2>
+        </div>
+      </div>
+
+      <div class="controls-card">
+        <div class="controls-row">
+          <div class="search-wrap">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="classSearchInput" class="search-input" placeholder="Sinf içida qidiriş..." />
+          </div>
+
+          <div id="classFilterPills" class="sub-pills" style="margin:0;">
+            <button type="button" class="sub-pill active" data-cfilter="all">Barçasi</button>
+            <button type="button" class="sub-pill" data-cfilter="active">Qölda kitobi bor</button>
+            <button type="button" class="sub-pill" data-cfilter="overdue">Muddati ötgan</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="classStudentList" class="student-list"></div>
+
+      <!-- Sinf tagida qisqacha statistika -->
+      <section id="classFooterStats" class="class-footer-stats"></section>
+    </section>
+  </div>
+
+  <!-- MODAL 1: Kitob berish (Avto-taklif bilan) -->
+  <div id="borrowModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title">Kitob beriş</h2>
+          <p id="borrowModalSub" class="modal-sub"></p>
+        </div>
+        <button type="button" class="modal-close" id="closeBorrowModal">×</button>
+      </div>
+
+      <form id="borrowForm" autocomplete="off">
+        <div class="form-group autocomplete-wrap">
+          <label for="bookTitleInput" class="form-label">Kitob nomi * <span class="brand-sub">(avvalgi kitoblar avtomatik taklif qilinadi)</span></label>
+          <input type="text" id="bookTitleInput" class="text-input" placeholder="Kitob nomini yoza boşlang..." required />
+          <div id="bookSuggestions" class="autocomplete-list hidden" role="listbox"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="bookAuthorInput" class="form-label">Muallif (ixtiyoriy)</label>
+          <input type="text" id="bookAuthorInput" class="text-input" placeholder="Masalan: Xudoyberdi Töxtaboyev" />
+        </div>
+
+        <div class="form-grid-2 form-group">
+          <div>
+            <label for="borrowDateInput" class="form-label">Olingan sana</label>
+            <input type="date" id="borrowDateInput" class="text-input" required />
+          </div>
+          <div>
+            <label for="dueDateInput" class="form-label">Qaytariş muddati</label>
+            <input type="date" id="dueDateInput" class="text-input" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Tezkor muddat tanlaş</label>
+          <div class="chip-list" id="dueQuickChips">
+            <button type="button" class="chip-btn" data-days="7">+7 kun</button>
+            <button type="button" class="chip-btn" data-days="14">+14 kun</button>
+            <button type="button" class="chip-btn" data-days="21">+21 kun</button>
+            <button type="button" class="chip-btn" data-days="30">+30 kun</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="borrowNoteInput" class="form-label">Izoh (ixtiyoriy)</label>
+          <textarea id="borrowNoteInput" class="textarea-input" placeholder="Kitob holati yoki qöşimça eslatma..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn--secondary" id="cancelBorrowBtn">Bekor qiliş</button>
+          <button type="submit" class="btn btn--primary">Saqlaş</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: O'quvchi oldi-berdi tarixi va qaytarish -->
+  <div id="historyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box modal-box--wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="historyModalTitle" class="modal-title">Oldi-berdi tarixi</h2>
+          <p id="historyModalSub" class="modal-sub"></p>
+        </div>
+        <button type="button" class="modal-close" id="closeHistoryModal">×</button>
+      </div>
+
+      <div id="historyModalBody"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn--secondary" id="historyPrintCardBtn">🖨 Kartoçkani çop etiş</button>
+        <button type="button" class="btn btn--primary" id="historyAddBookBtn">+ Yangi kitob beriş</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: O'quvchi kitobxon kartochkasini chop etish -->
+  <div id="cardModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box modal-box--wide">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title">Kitobxon kartoçkasi</h2>
+          <p class="modal-sub">Çop etişdan oldin körinişini tekşiring</p>
+        </div>
+        <button type="button" class="modal-close" id="closeCardModal">×</button>
+      </div>
+
+      <div id="printCardArea"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn--secondary" id="cancelCardBtn">Yopiş</button>
+        <button type="button" class="btn btn--primary" id="doPrintCardBtn">🖨 Çop etiş</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yuklanish animatsiyasi -->
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <span id="loadingText">Yuklanmoqda...</span>
+    </div>
+  </div>
+
+  <!-- Toast bildirishnomalar -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Qotirilgan ixcham footer (Maslahatchi faqat shu yerda) -->
+  <footer class="fixed-footer">
+    Maktab maslahatçisi: <span>Bekimmatov Rahmatjon</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

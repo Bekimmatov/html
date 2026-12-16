@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>26-son maktab kutubxonasi — Hisobot, Statistika va Reyting</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </div>
+          <div>
+            <h1>Kutubxona kuzatuv paneli</h1>
+            <div id="dashPeriodLabel" class="brand-sub">26-son umumiy örta ta'lim maktabi • Faqat köriş rejimi</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="copyOverdueBtn" class="btn-icon btn-icon--amber" title="Qarzdorlarni Telegramga nusxalaş">📋 Eslatma nusxalaş</button>
+          <button type="button" id="exportExcelBtn" class="btn-icon" title="Excel fayl yuklab oliş">📥 Excel</button>
+          <button type="button" id="openOfficialReportBtn" class="btn-icon" title="Rasmiy blankada çop etiş">🖨 Rasmiy hisobot</button>
+          <button type="button" id="dashRefreshBtn" class="btn-icon btn-icon--primary">Yangilaş</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="dashDemoBanner" class="demo-banner hidden">
+      <span>⚠</span>
+      <span>Namoyiş rejimi: Google Apps Script manzili hali ulanmagan. Brauzer xotirasidagi namuna ma'lumotlar körsatilmoqda.</span>
+    </div>
+
+    <!-- Davr filtrlari: Oy, Choraklar, O'quv yili -->
+    <section class="controls-card">
+      <div class="controls-row">
+        <div id="periodButtons" class="date-group">
+          <button type="button" class="quick-btn active" data-period="all">Barça davr</button>
+          <button type="button" class="quick-btn" data-period="currMonth">Joriy oy</button>
+          <button type="button" class="quick-btn" data-period="prevMonth">Ötgan oy</button>
+          <button type="button" class="quick-btn" data-period="q1">1-çorak</button>
+          <button type="button" class="quick-btn" data-period="q2">2-çorak</button>
+          <button type="button" class="quick-btn" data-period="q3">3-çorak</button>
+          <button type="button" class="quick-btn" data-period="q4">4-çorak</button>
+          <button type="button" class="quick-btn" data-period="year">Öquv yili</button>
+          <input type="month" id="monthPicker" class="date-input" aria-label="Aniq oyni tanlaş" />
+        </div>
+
+        <div class="search-wrap" style="max-width:260px;">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="dashSearchInput" class="search-input" placeholder="Öquvçi yoki kitob qidiriş..." />
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 ta Executive KPI kartochka -->
+    <section class="kpi-grid kpi-grid--5">
+      <div class="kpi-card kpi-card--primary">
+        <div class="kpi-label">Jami öquvçilar</div>
+        <div id="kpiStudents" class="kpi-value">0</div>
+        <div id="kpiCoverage" class="kpi-sub">Qamrov: 0% • Olmagan: 0%</div>
+        <div class="kpi-bar"><div id="kpiCoverageBar" class="kpi-bar-fill" style="width:0%"></div></div>
+      </div>
+
+      <div class="kpi-card kpi-card--blue">
+        <div class="kpi-label">Berilgan kitoblar</div>
+        <div id="kpiTotalLoans" class="kpi-value" style="color:var(--blue)">0</div>
+        <div id="kpiActiveReaders" class="kpi-sub">0 nafar faol kitobxon</div>
+      </div>
+
+      <div class="kpi-card kpi-card--green">
+        <div class="kpi-label">Qaytarilgan</div>
+        <div id="kpiReturned" class="kpi-value" style="color:var(--green)">0</div>
+        <div id="kpiReturnRate" class="kpi-sub">0% • Örtaça: — kun</div>
+      </div>
+
+      <div class="kpi-card kpi-card--amber">
+        <div class="kpi-label">Hozir qölda</div>
+        <div id="kpiOnHand" class="kpi-value" style="color:var(--amber)">0</div>
+        <div class="kpi-sub">Hali qaytarilmagan</div>
+      </div>
+
+      <div class="kpi-card kpi-card--red">
+        <div class="kpi-label">Muddati ötgan</div>
+        <div id="kpiOverdue" class="kpi-value" style="color:var(--red)">0</div>
+        <div class="kpi-sub">Nazorat talab etadi</div>
+      </div>
+    </section>
+
+    <!-- Asosiy Bo'lim Tablari (5 ta bo'lim) -->
+    <nav id="mainTabs" class="tabs-bar no-print" role="tablist">
+      <button type="button" class="tab-btn active" data-section="loans">
+        Oldi-berdi nazorati <span id="tabLoansCnt" class="tab-count">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-section="analytics">
+        📊 Statistika va grafiklar
+      </button>
+      <button type="button" class="tab-btn" data-section="classes">
+        Sinf kesimida hisobot <span id="tabClassesCnt" class="tab-count">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-section="ranking">
+        🏆 Reyting va ğoliblar
+      </button>
+      <button type="button" class="tab-btn" data-section="monthly">
+        Oylik hisobotlar
+      </button>
+    </nav>
+
+    <!-- 1-BO'LIM: Kim qaytardi / qaytarmadi -->
+    <section id="secLoans">
+      <div class="controls-row no-print" style="margin-bottom:10px;">
+        <div id="loanStatusPills" class="sub-pills" style="margin:0;">
+          <button type="button" class="sub-pill active" data-lstatus="all">Barçasi</button>
+          <button type="button" class="sub-pill" data-lstatus="unreturned">Qaytarmaganlar (Qölda)</button>
+          <button type="button" class="sub-pill" data-lstatus="overdue">Muddati ötganlar</button>
+          <button type="button" class="sub-pill" data-lstatus="returned">Qaytarganlar</button>
+        </div>
+
+        <select id="classFilterSelect" class="select-input" aria-label="Sinf böyiça filtr">
+          <option value="all">Barça sinflar</option>
+        </select>
+      </div>
+
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:44px;">№</th>
+              <th>Öquvçi (F.I.Ş.)</th>
+              <th>Sinf</th>
+              <th>Kitob nomi va muallifi</th>
+              <th>Olingan</th>
+              <th>Muddat</th>
+              <th>Qaytarilgan</th>
+              <th>Holat</th>
+            </tr>
+          </thead>
+          <tbody id="loansTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2-BO'LIM: Statistika, Grafiklar, Bo'g'inlar, Top-10 kitoblar -->
+    <section id="secAnalytics" class="hidden">
+      <div class="section-heading">
+        <h2>Böğinlar kesimida tahlil</h2>
+        <span id="avgReadDaysBadge" class="badge badge--primary">Örtaça öqiş muddati: —</span>
+      </div>
+      <div id="tierGrid" class="tier-grid"></div>
+
+      <div class="charts-grid">
+        <div class="chart-card">
+          <h3>Oylar böyiça kitob aylanmasi dinamikasi</h3>
+          <div class="chart-wrap"><canvas id="monthlyChart"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3>Sinflar kesimida kitobxon qamrovi (%)</h3>
+          <div class="chart-wrap"><canvas id="coverageChart"></canvas></div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>Eng köp öqilgan kitoblar (Top-10)</h2>
+        <span class="brand-sub">Kiritilgan nomlar böyiça avtomatik hisoblanadi</span>
+      </div>
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:52px;">№</th>
+              <th>Kitob nomi</th>
+              <th>Muallif</th>
+              <th>Olingan soni</th>
+              <th>Qaytarilgan</th>
+              <th>Hozir qölda</th>
+            </tr>
+          </thead>
+          <tbody id="topBooksTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3-BO'LIM: Sinf kesimida hisobot -->
+    <section id="secClasses" class="hidden">
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Sinf</th>
+              <th>Öquvçilar</th>
+              <th>Faol kitobxon</th>
+              <th>Qamrov %</th>
+              <th>Berilgan</th>
+              <th>Qaytarilgan</th>
+              <th>Qölda</th>
+              <th>Muddati ötgan</th>
+            </tr>
+          </thead>
+          <tbody id="classesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4-BO'LIM: 100 Ballik Reyting, Dinamika, Bo'g'in filtri, Faxriy Yorliq -->
+    <section id="secRanking" class="hidden">
+      <div class="formula-note">
+        Reyting formulasi (100 ball): <strong>1 öquvçiga kitob (40%)</strong> + <strong>Sinf qamrovi (40%)</strong> + <strong>Vaqtida qaytariş intizomi (20%)</strong>
+      </div>
+
+      <!-- Oyning eng kitobxon sinfi va o'quvchisi -->
+      <div id="winnerSpotlight" class="winner-grid"></div>
+
+      <!-- Bo'g'inlar bo'yicha reyting filtri -->
+      <div class="controls-row no-print" style="margin-bottom:10px;">
+        <div id="rankTierPills" class="sub-pills" style="margin:0;">
+          <button type="button" class="sub-pill active" data-rtier="all">Barça sinflar</button>
+          <button type="button" class="sub-pill" data-rtier="primary">Boşlanğiç (1–4)</button>
+          <button type="button" class="sub-pill" data-rtier="middle">Örta (5–9)</button>
+          <button type="button" class="sub-pill" data-rtier="high">Yuqori (10–11)</button>
+        </div>
+      </div>
+
+      <div id="podiumGrid" class="podium-grid"></div>
+
+      <div class="section-heading">
+        <h2>Sinflar umumiy reytingi</h2>
+        <span class="brand-sub">Ötgan oyga nisbatan özgariş (▲ / ▼) bilan</span>
+      </div>
+      <div class="table-card" style="margin-bottom:20px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:66px;">Örin</th>
+              <th style="width:74px;">Özgariş</th>
+              <th>Sinf</th>
+              <th>Reyting bali</th>
+              <th>Jami kitob</th>
+              <th>1 öquvçiga</th>
+              <th>Qamrov</th>
+              <th>Intizom</th>
+            </tr>
+          </thead>
+          <tbody id="rankingTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-heading">
+        <h2>Eng faol kitobxonlar (Top-10 öquvçi)</h2>
+      </div>
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:58px;">Örin</th>
+              <th>Öquvçi (F.I.Ş.)</th>
+              <th>Sinf</th>
+              <th>Jami olgan</th>
+              <th>Qaytargan</th>
+              <th>Hozir qölda</th>
+            </tr>
+          </thead>
+          <tbody id="topReadersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5-BO'LIM: Avtomatik oylik hisobotlar -->
+    <section id="secMonthly" class="hidden">
+      <div class="section-heading">
+        <h2>Oylar kesimida avtomatik hisobot</h2>
+        <span class="brand-sub">Har oy böyiça kitob aylanmasi dinamikasi</span>
+      </div>
+      <div class="table-card">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Oy</th>
+              <th>Berilgan kitoblar</th>
+              <th>Qaytarilgan</th>
+              <th>Hali qölda</th>
+              <th>Faol kitobxonlar</th>
+              <th>Qaytariş uluşi</th>
+            </tr>
+          </thead>
+          <tbody id="monthlyTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: Rasmiy Blankada Hisobot Chop Etish -->
+  <div id="officialReportModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box modal-box--wide">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title">Rasmiy hisobot blankasi</h2>
+          <p class="modal-sub">A4 qöğozga çop etişga tayyor rasmiy köriniş</p>
+        </div>
+        <button type="button" class="modal-close" id="closeOfficialModal">×</button>
+      </div>
+      <div id="officialReportArea"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn--secondary" id="cancelOfficialBtn">Yopiş</button>
+        <button type="button" class="btn btn--primary" id="doPrintOfficialBtn">🖨 Çop etiş</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Faxriy Yorliq Chop Etish -->
+  <div id="certModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box modal-box--wide">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title">Faxriy yorliq / Taşakkurnoma</h2>
+          <p class="modal-sub">Ğoliblarni taqdirlaş uçun çop etişga tayyor şablon</p>
+        </div>
+        <button type="button" class="modal-close" id="closeCertModal">×</button>
+      </div>
+      <div id="certArea"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn--secondary" id="cancelCertBtn">Yopiş</button>
+        <button type="button" class="btn btn--primary" id="doPrintCertBtn">🖨 Çop etiş</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Yuklanish animatsiyasi -->
+  <div id="loadingOverlay" class="loading-overlay hidden">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <span id="loadingText">Yuklanmoqda...</span>
+    </div>
+  </div>
+
+  <!-- Toast bildirishnoma -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Qotirilgan ixcham footer (Maslahatchi faqat shu yerda) -->
+  <footer class="fixed-footer">
+    Maktab maslahatçisi: <span>Bekimmatov Rahmatjon</span>
+  </footer>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
