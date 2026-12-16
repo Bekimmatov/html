@@ -3,7 +3,7 @@
    ========================================================= */
 
 // Google Apps Script Web App URL manzilini şu yerga qöying:
-const API_URL = 'GOOGLE_APPS_SCRIPT_URL_BU_YERGA';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzi3qaRVv2JZJI0W6K3dHfwH1mmBiSv19RslxZpaBb9gm5IGx6T-8fh-UI9izfBWJpC/exec';
 const DEMO_LOANS_KEY = 'kutubxona_demo_loans_v1';
 
 const SCHOOL_INFO = {
