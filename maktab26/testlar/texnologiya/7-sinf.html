@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#071324" />
+  <title>Texnologiya 7-sinf • 26-sonli maktab test platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #06101f;
+      --bg-mid: #0c1f3a;
+      --bg-glow: #13315c;
+      --glass: rgba(13, 30, 56, 0.72);
+      --glass-strong: rgba(11, 25, 48, 0.88);
+      --glass-soft: rgba(255, 255, 255, 0.06);
+      --border-ice: rgba(186, 230, 253, 0.22);
+      --border-gold: rgba(251, 191, 36, 0.42);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+      --ice: #38bdf8;
+      --ice-light: #bae6fd;
+      --gold: #fbbf24;
+      --gold-deep: #f59e0b;
+      --emerald: #10b981;
+      --emerald-bg: rgba(16, 185, 129, 0.16);
+      --rose: #fb7185;
+      --rose-bg: rgba(251, 113, 133, 0.16);
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 11px;
+      --shadow-card: 0 20px 50px rgba(2, 8, 23, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.18), transparent 42%),
+        radial-gradient(circle at 85% 15%, rgba(251, 191, 36, 0.12), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.12), transparent 45%),
+        linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-mid) 52%, #0a1930 100%);
+      background-attachment: fixed;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Winter snow canvas */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Festive New Year Garland at top */
+    .garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 22px;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 30;
+      overflow: hidden;
+    }
+    .garland::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.35), rgba(251, 191, 36, 0.45), rgba(186, 230, 253, 0.35), transparent);
+    }
+    .bulb {
+      width: 8px;
+      height: 11px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      margin-top: 2px;
+      animation: twinkle 2.4s infinite ease-in-out;
+    }
+    .bulb:nth-child(4n+1) { background: #fbbf24; box-shadow: 0 0 12px #fbbf24; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #38bdf8; box-shadow: 0 0 12px #38bdf8; animation-delay: 0.6s; }
+    .bulb:nth-child(4n+3) { background: #34d399; box-shadow: 0 0 12px #34d399; animation-delay: 1.2s; }
+    .bulb:nth-child(4n+4) { background: #fb7185; box-shadow: 0 0 12px #fb7185; animation-delay: 1.8s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* Layout shell */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 26px 14px 86px;
+      min-height: 100vh;
+    }
+
+    /* Top Nav Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      background: var(--glass);
+      border: 1px solid var(--border-ice);
+      border-radius: 18px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 8px 24px rgba(2, 8, 23, 0.35);
+    }
+
+    .school-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(251, 191, 36, 0.25));
+      border: 1px solid var(--border-gold);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      min-width: 0;
+    }
+    .brand-school {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ice-light);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .grade-switcher {
+      display: inline-flex;
+      background: rgba(6, 16, 31, 0.65);
+      border: 1px solid var(--border-ice);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .grade-pill {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+    .grade-pill.active {
+      background: linear-gradient(135deg, var(--ice), #0284c7);
+      color: #041222;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.35);
+    }
+    .grade-pill:not(.active):hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border-ice);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-size: 15px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+    .icon-btn:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--ice);
+    }
+    .icon-btn.off {
+      opacity: 0.45;
+    }
+
+    /* Main glass card */
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--border-ice);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-card);
+      animation: fadeUp 0.35s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Festive Hero */
+    .festive-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid var(--border-gold);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(22px, 5vw, 30px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffffff 10%, #bae6fd 65%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Stats grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: rgba(6, 16, 31, 0.55);
+      border: 1px solid rgba(186, 230, 253, 0.16);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ice-light);
+      line-height: 1.15;
+    }
+    .stat-val.gold { color: var(--gold); }
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-top: 3px;
+      font-weight: 500;
+    }
+
+    /* Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 560px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ice-light);
+      margin-bottom: 6px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(186, 230, 253, 0.24);
+      background: rgba(6, 16, 31, 0.72);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field input:focus, .field select:focus {
+      border-color: var(--ice);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    /* Primary & Secondary Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 20px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      min-height: 50px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+      color: #031526;
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.34);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 14px 32px rgba(56, 189, 248, 0.48);
+      transform: translateY(-1px);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
+      color: #271502;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.32);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-ice);
+      color: var(--text-main);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.13); }
+    .btn-danger-soft {
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: #fecdd3;
+      font-size: 12px;
+      padding: 7px 12px;
+      min-height: 34px;
+      border-radius: 10px;
+    }
+
+    /* Records section on home */
+    .records-panel {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(186, 230, 253, 0.14);
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--gold);
+    }
+    .record-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .record-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(6, 16, 31, 0.52);
+      border: 1px solid rgba(186, 230, 253, 0.13);
+      font-size: 13px;
+    }
+    .record-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .record-rank {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .record-name {
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .record-meta {
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .record-score {
+      font-weight: 800;
+      color: var(--emerald);
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .empty-state {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-dim);
+      padding: 16px 10px;
+      background: rgba(6, 16, 31, 0.38);
+      border-radius: 12px;
+      border: 1px dashed rgba(186, 230, 253, 0.16);
+    }
+
+    /* Quiz screen */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .meta-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(6, 16, 31, 0.65);
+      border: 1px solid rgba(186, 230, 253, 0.2);
+      color: var(--ice-light);
+    }
+    .badge.score-pill { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .badge.timer-pill { color: #fde68a; border-color: rgba(251, 191, 36, 0.35); }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(6, 16, 31, 0.72);
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgba(186, 230, 253, 0.14);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #fbbf24);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cat-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.28);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: clamp(16px, 3.8vw, 19px);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      min-height: 54px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(186, 230, 253, 0.22);
+      background: rgba(6, 16, 31, 0.58);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--ice);
+      background: rgba(56, 189, 248, 0.12);
+      transform: translateY(-1px);
+    }
+    .option-btn:disabled { cursor: default; }
+    .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(186, 230, 253, 0.12);
+      color: var(--ice-light);
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .option-btn.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+    }
+    .option-btn.correct .opt-letter {
+      background: var(--emerald);
+      color: #022c22;
+    }
+    .option-btn.wrong {
+      border-color: var(--rose);
+      background: var(--rose-bg);
+    }
+    .option-btn.wrong .opt-letter {
+      background: var(--rose);
+      color: #4c0519;
+    }
+    .option-btn.muted {
+      opacity: 0.52;
+    }
+
+    .explain-box {
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(56, 189, 248, 0.1);
+      border-left: 3px solid var(--ice);
+      font-size: 13.5px;
+      color: var(--ice-light);
+      margin-bottom: 14px;
+      animation: fadeUp 0.25s ease;
+    }
+    .explain-box.wrong-exp {
+      background: rgba(251, 113, 133, 0.11);
+      border-left-color: var(--rose);
+      color: #ffe4e6;
+    }
+
+    .quiz-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Result Screen */
+    .result-hero {
+      text-align: center;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(186, 230, 253, 0.15);
+      margin-bottom: 18px;
+    }
+    .ring-wrap {
+      position: relative;
+      width: 138px;
+      height: 138px;
+      margin: 0 auto 14px;
+    }
+    .ring-wrap svg {
+      transform: rotate(-90deg);
+      width: 138px;
+      height: 138px;
+    }
+    .ring-bg { fill: none; stroke: rgba(186, 230, 253, 0.14); stroke-width: 10; }
+    .ring-fg {
+      fill: none;
+      stroke: url(#ringGrad);
+      stroke-width: 10;
+      stroke-linecap: round;
+      stroke-dasharray: 377;
+      stroke-dashoffset: 377;
+      transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-pct { font-size: 28px; font-weight: 800; color: var(--text-main); line-height: 1; }
+    .ring-frac { font-size: 13px; font-weight: 700; color: var(--ice-light); margin-top: 4px; }
+
+    .new-record-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.25), rgba(245, 158, 11, 0.18));
+      border: 1px solid var(--gold);
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 500px) {
+      .result-actions { grid-template-columns: 1fr; }
+    }
+
+    /* Review tabs & cards */
+    .review-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-ice);
+      background: rgba(6, 16, 31, 0.55);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--ice);
+      color: var(--text-main);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .review-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(6, 16, 31, 0.58);
+      border: 1px solid rgba(186, 230, 253, 0.16);
+    }
+    .review-card.is-wrong {
+      border-color: rgba(251, 113, 133, 0.42);
+    }
+    .review-card.is-right {
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .review-q {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+    .review-ans {
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .review-ans.bad { color: #fda4af; }
+    .review-ans.good { color: #6ee7b7; }
+    .review-exp {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Notice pill if opened standalone without external JS */
+    .preview-note {
+      font-size: 12px;
+      color: #fde68a;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 8, 23, 0.72);
+      backdrop-filter: blur(6px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 60;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 380px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border-ice);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .modal-title { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+    .modal-desc { font-size: 13.5px; color: var(--text-muted); margin-bottom: 16px; }
+    .modal-btns { display: flex; gap: 10px; justify-content: flex-end; }
+
+    /* Compact Pinned Footer */
+    .pinned-footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(6, 16, 31, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(186, 230, 253, 0.2);
+      padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+    }
+    .footer-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .creator-name {
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .creator-name strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%);
+      box-shadow: 0 3px 12px rgba(221, 42, 123, 0.35);
+      flex-shrink: 0;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .ig-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+    .ig-link svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 16px; }
+      .top-bar { padding: 9px 11px; }
+      .stats-grid { gap: 7px; }
+      .stat-val { font-size: 17px; }
+      .footer-inner { font-size: 11.5px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Qişki qor animatsiyasi -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Yangi yil çiroqlari -->
+  <div class="garland" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <div class="app-shell">
+    <!-- Yuqori panel -->
+    <header class="top-bar">
+      <div class="school-brand">
+        <div class="brand-icon" aria-hidden="true">❄️</div>
+        <div class="brand-text">
+          <div class="brand-school">Yangibozor tumani • 26-sonli maktab</div>
+          <div class="brand-title">Texnologiya fani • 7-sinf</div>
+        </div>
+      </div>
+      <div class="top-controls">
+        <nav class="grade-switcher" aria-label="Sinfni tanlaş">
+          <a class="grade-pill" href="index.html">5-sinf</a>
+          <a class="grade-pill" href="6-sinf.html">6-sinf</a>
+          <a class="grade-pill active" href="7-sinf.html">7-sinf</a>
+          <a class="grade-pill" href="8-sinf.html">8-sinf</a>
+          <a class="grade-pill" href="9-sinf.html">9-sinf</a>
+        </nav>
+        <button id="snowToggleBtn" class="icon-btn" type="button" title="Qor animatsiyasini yoqiş/öçiriş" aria-label="Qor animatsiyasini yoqiş/öçiriş">❄️</button>
+      </div>
+    </header>
+
+    <!-- 1. BOŞ SAHIFA -->
+    <main id="homeView" class="card">
+      <div class="festive-pill">🎄 Yangi yil qişki bilimlar sinovi • 2022-yil darsligi</div>
+      <h1 class="hero-title">7-sinf Texnologiya fanidan bilimingizni sinang!</h1>
+      <p class="hero-sub">Har safar testni boşlaganingizda darslik asosida tuzilgan 500 ta savoldan tasodifiy 20 ta savol tanlab beriladi.</p>
+
+<div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="bankCountVal">500</div>
+          <div class="stat-lbl">Savollar bazasi</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val gold" id="bestScoreVal">—</div>
+          <div class="stat-lbl">Eng yaxşi rekord</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="attemptsVal">0</div>
+          <div class="stat-lbl">İşlangan testlar</div>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="studentNameInput">İsmingiz (rekordlar uçun)</label>
+          <input id="studentNameInput" type="text" maxlength="32" placeholder="Masalan: Azizbek" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="topicSelect">Mavzu yönalişi</label>
+          <select id="topicSelect">
+            <option value="ALL">Barça mavzular (tasodifiy 20 ta)</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="startQuizBtn" class="btn btn-primary" type="button">
+        ✨ Tasodifiy 20 ta testni boşlaş
+      </button>
+
+      <!-- Rekordlar paneli -->
+      <section class="records-panel">
+        <div class="panel-head">
+          <div class="panel-title">🏆 Şaxsiy rekordlar</div>
+          <button id="clearRecordsBtn" class="btn btn-danger-soft hidden" type="button">Tozalaş</button>
+        </div>
+        <div id="recordsContainer" class="record-list"></div>
+      </section>
+    </main>
+
+    <!-- 2. TEST JARAYONI -->
+    <section id="quizView" class="card hidden" aria-live="polite">
+      <div class="quiz-meta">
+        <div class="meta-badges">
+          <span class="badge" id="qCounterBadge">Savol 1 / 20</span>
+          <span class="badge score-pill" id="liveScoreBadge">✅ 0</span>
+          <span class="badge timer-pill" id="timerBadge">⏱ 00:00</span>
+        </div>
+        <button id="quitQuizBtn" class="btn btn-danger-soft" type="button">Çiqiş</button>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div id="qCatTag" class="cat-tag">Mavzu</div>
+      <h2 id="qText" class="question-text">Savol matni</h2>
+
+      <div id="optionsContainer" class="options-list"></div>
+
+      <div id="explainBox" class="explain-box hidden"></div>
+
+      <div class="quiz-actions">
+        <span style="font-size:12px;color:var(--text-dim);" id="hintText">Javobni tanlang</span>
+        <button id="nextBtn" class="btn btn-primary hidden" style="width:auto;min-width:160px;" type="button">Keyingi savol →</button>
+      </div>
+    </section>
+
+    <!-- 3. NATIJA VA XATO SAVOLLAR TAHLILI -->
+    <section id="resultView" class="card hidden">
+      <div class="result-hero">
+        <div id="newRecordBanner" class="new-record-banner hidden">🏆 Tabriklaymiz! Yangi şaxsiy rekord!</div>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 138 138">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#fbbf24" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="69" cy="69" r="60"></circle>
+            <circle id="ringFg" class="ring-fg" cx="69" cy="69" r="60"></circle>
+          </svg>
+          <div class="ring-center">
+            <div id="resPct" class="ring-pct">0%</div>
+            <div id="resFrac" class="ring-frac">0 / 20</div>
+          </div>
+        </div>
+        <h2 id="resTitle" style="font-size:21px;font-weight:800;margin-bottom:4px;">Natija</h2>
+        <p id="resSub" style="font-size:13.5px;color:var(--text-muted);"></p>
+      </div>
+
+      <div class="result-actions">
+        <button id="retryBtn" class="btn btn-primary" type="button">🔄 Yangi 20 ta tasodifiy test</button>
+        <button id="backHomeBtn" class="btn btn-ghost" type="button">🏠 Boş sahifa va rekordlar</button>
+      </div>
+
+      <div>
+        <div class="review-tabs">
+          <button id="tabWrongBtn" class="tab-btn active" type="button">❌ Xato savollar (0)</button>
+          <button id="tabAllBtn" class="tab-btn" type="button">📋 Barça savollar (20)</button>
+        </div>
+        <div id="reviewContainer" class="review-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Tasdiq modali (alert/confirm örniga) -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div id="modalTitle" class="modal-title">Tasdiqlaş</div>
+      <div id="modalDesc" class="modal-desc">Amalni tasdiqlaysizmi?</div>
+      <div class="modal-btns">
+        <button id="modalCancelBtn" class="btn btn-ghost" style="min-height:40px;padding:8px 16px;font-size:13px;" type="button">Bekor qiliş</button>
+        <button id="modalOkBtn" class="btn btn-gold" style="min-height:40px;padding:8px 16px;font-size:13px;" type="button">Ha, tasdiqlayman</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- İxçam qotirilgan footer -->
+  <footer class="pinned-footer">
+    <div class="footer-inner">
+      <div class="creator-name">Test yaratuvçi: <strong>Bekimmatov Rahmatjon</strong></div>
+      <a class="ig-link" href="https://instagram.com/bekimmatovv" target="_blank" rel="noopener noreferrer" aria-label="Instagram sahifa @bekimmatovv">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        <span>@bekimmatovv</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- 500 ta savollar bazasi (GitHub Pages uçun alohida fayl) -->
+  <script src="questions7.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "yangibozor26_tech_7_records_v1";
+      const NAME_KEY = "yangibozor26_tech_student_name_v1";
+      const QUIZ_SIZE = 20;
+      const LETTERS = ["A", "B", "C", "D"];
+
+      // Fallback (agar HTML fayl alohida özi oçilsa ham işlaşi uçun)
+      const FALLBACK_BANK = [{"id":1,"cat":"Sanoat texnikasi va yoğoç","q":"Dastur asosida avtomatik işlaydigan metall va yoğoç kesuvçi stanok qanday ataladi?","o":["Mexanik dastgoh","Ričagli qayçi","Qöl press stanogi","ÇPU stanogi"],"a":3,"e":"ÇPU (raqamli dasturli boşqaruv) stanogi kompyuter dasturi böyiça yuqori aniqlikda işlaydi."},{"id":2,"cat":"Sanoat texnikasi va yoğoç","q":"Quritiş kamerasida sun'iy quritilgan mebelbop taxtaning standart namligi neça foiz böladi?","o":["35–42%","1–3%","8–12%","22–28%"],"a":2,"e":"Mebel va duradgorlik buyumlari uçun ekspluatatsion namlik 8–12% oraliğida olinadi."},{"id":3,"cat":"Sanoat texnikasi va yoğoç","q":"Tabiiy quritişda ştabellangan taxtalar orasiga quruq reykalar nima maqsadda qöyiladi?","o":["Taxta vaznini kamaytiriş uçun","Qatlam qalinligini ölçaş uçun","Tekis havo aylanişi uçun","Yoğoç rangini töqlaştiriş uçun"],"a":2,"e":"Qistirma reykalar havo oqimini ta'minlab, yoğoçning qiyşayişi va çirişini oldini oladi."},{"id":4,"cat":"Sanoat texnikasi va yoğoç","q":"Quriş jarayonida taxta uçlari (tortsi) yorilib ketmasligi uçun ularga nima surtiladi?","o":["Issiq oş tuzi eritmasi","Söndirilgan ohak qorişmasi","Moyli böyoq yoki parafin","Sovuq mineral suv eritmasi"],"a":2,"e":"Namlik taxta uçlaridan eng tez buğlanadi; böyoq yoki parafin buğlanişni sekinlaştiradi."},{"id":5,"cat":"Sanoat texnikasi va yoğoç","q":"Usta namligi 28% bölgan taxtadan eşik yasab, isitiladigan xonaga örnatdi. Bir oydan söng qanday nuqson yuz beradi?","o":["Lok qatlami qizib, sirtdan oqib tuşadi","Taxtalar qisqarib, birikmalar böşaşadi","Taxta hajmi kengayib, kesakida tiqilib qoladi","Yoğoç tolalari yumşab, egilib qoladi"],"a":1,"e":"Issiq xonada ortiqça namlik buğlangaç, yoğoç qurib qisqaradi va birikmalarda tirqiş hosil böladi."},{"id":6,"cat":"Sanoat texnikasi va yoğoç","q":"Yiğma çizmadagi barça detallar nomi, soni va materiali qaysi hujjatda jadval şaklida beriladi?","o":["Spetsifikatsiyada","Umumiy loyiha eskizida","Kinematik sxemada","Texnologik xaritada"],"a":0,"e":"Spetsifikatsiya yiğma birlik tarkibiga kiruvçi barça detallarning aniq jadval röyxatidir."},{"id":7,"cat":"Sanoat texnikasi va yoğoç","q":"Çizmada buyumning körinmas içki qirralari qaysi çiziq turi bilan tasvirlanadi?","o":["Ştrix-punktir çiziq","Ştrix çiziq","Yaxlit tölqin çiziq","Yaxlit qalin çiziq"],"a":1,"e":"YeSKD standartiga köra körinmas konturlar uzuk-uzuk ştrix çiziq bilan çiziladi."},{"id":8,"cat":"Sanoat texnikasi va yoğoç","q":"Çizmada aylana yoki silindrsimon teşikning diametri qaysi şartli belgi bilan körsatiladi?","o":["S belgisi","R belgisi","Ø belgisi","L belgisi"],"a":2,"e":"Ø — diametr, R — radius, S — detal qalinligi, L — uzunlikni bildiradi."},{"id":9,"cat":"Sanoat texnikasi va yoğoç","q":"Çizmada M 1:2 masştab yozuvi tasvirning asl ölçamga nisbatini qanday ifodalaydi?","o":["Asl ölçamga teng olingan","2 marta kattalaştirilgan","2 marta kiçraytirilgan","12 marta kiçraytirilgan"],"a":2,"e":"1:2 kiçraytiriş masştabi, 2:1 esa kattalaştiriş masştabidir."},{"id":10,"cat":"Sanoat texnikasi va yoğoç","q":"Uzunligi 240 mm bölgan detal M 1:2 masştabda çizilganda çizmadagi uzunligi neça mm böladi?","o":["240 mm","60 mm","480 mm","120 mm"],"a":3,"e":"M 1:2 masştabda tasvir 2 marta kiçraytiriladi (240 / 2 = 120 mm), lekin ölçam soni 240 yoziladi."},{"id":11,"cat":"Sanoat texnikasi va yoğoç","q":"Qöl randasi tiği taglikka nisbatan qiyşiq örnatilsa, yoğoç sirtida qanday nuqson paydo böladi?","o":["Randa sirtni oynadek tekis silliqlaydi","Bir tomoni çuqur kesilib zinapoya qoladi","Yoğoç tolalari ziçlaşib mustahkamlanadi","Payraha bir tekis tasma bölib çiqadi"],"a":1,"e":"Randa tiği taglik tirqişidan bir tekis 0,2–0,5 mm çiqib turişi şart."},{"id":12,"cat":"Sanoat texnikasi va yoğoç","q":"Arra tişlarini navbatma-navbat öng va çap tomonga biroz bukib çiqiş amali nima deyiladi?","o":["Tişlarni yelimlaş","Tişlarni ajratiş","Tişlarni silliqlaş","Tişlarni toblaş"],"a":1,"e":"Razvodka (tişlarni ajratiş) arra qirqimini polotnodan kengroq qilib, qisilib qolişni oldini oladi."},{"id":13,"cat":"Sanoat texnikasi va yoğoç","q":"Yoğoç tolalariga köndalang arralaş uçun qaysi şakldagi tişli arra işlatiladi?","o":["Tişsiz tekis tiğli","Oldinga qiya qirrali","Teng yonli uçburçak","Yumaloq teşikli tiş"],"a":2,"e":"Teng yonli uçburçak tişlar köndalang tolalarni ikki tomondan kesib qirqadi."},{"id":14,"cat":"Sanoat texnikasi va yoğoç","q":"Yoğoç tolalari böylab (uzunasiga) arralaşda tişlari qanday şakldagi arra qulay?","o":["Oldinga qiya egilgan","Teng yonli uçburçak","Tölqinsimon yumaloq","Orqaga egilgan qirrali"],"a":0,"e":"Oldinga qiya egilgan tişlar iskana kabi işlab, tolalar böylab tez va oson kesadi."},{"id":15,"cat":"Sanoat texnikasi va yoğoç","q":"STD-120M yoğoç tokarlik stanogida uzun zagotovka qayerga mahkamlanadi?","o":["Suport va keskiç tutqiçiga","Podruçnik va stanina ustiga","Planşayba va patron diskiga","Trezubets va orqa markazga"],"a":3,"e":"Uzun zagotovkalar oldingi trezubets va orqa babka markazi orasida işonçli qisiladi."},{"id":16,"cat":"Sanoat texnikasi va yoğoç","q":"Tokarlik stanogida kesuvçi iskanani tayab uşlaş vazifasini qaysi qism bajaradi?","o":["Orqa babka markazi","Stanina tayanç asosi","Podruçnik tayançi","Şpindel aylanma vali"],"a":2,"e":"Podruçnik zagotovkadan 2–3 mm masofada va öq çiziğidan biroz yuqorida qotiriladi."},{"id":17,"cat":"Sanoat texnikasi va yoğoç","q":"Yoğoç tokarligida dastlabki dağal (qöra) yöniş qaysi iskana bilan bajariladi?","o":["Yarim aylana reyer","Tekis duradgorlik iskanasi","Ingiçka qirquvçi keskiç","Qiya tekis meysel"],"a":0,"e":"Reyer (yarim aylana) qöra yönişda, meysel (qiya) esa toza pardoz yönişda işlatiladi."},{"id":18,"cat":"Sanoat texnikasi va yoğoç","q":"Tokarlik stanogida detalga silliq şakl beruvçi toza yöniş qaysi asbobda bajariladi?","o":["Uçli temir zubilo","Keng qöl randasi","Yarim aylana reyer","Qiya tekis meysel"],"a":3,"e":"Meysel qiya tiğli bölib, yoğoç sirtini toza va silliq pardozlaş uçun işlatiladi."},{"id":19,"cat":"Sanoat texnikasi va yoğoç","q":"Tokarlik stanogida yönilgan silindr diametri qaysi asbob yordamida tekşiriladi?","o":["Kronsirkul va çizğiç","Gidrouroven va ruletka","Transportir va sirkul","Ugolnik va reysmus"],"a":0,"e":"Kronsirkul (taşqi ölçagiç) aylaniş töxtatilgandan söng silindr diametrini aniq ölçaydi."},{"id":20,"cat":"Sanoat texnikasi va yoğoç","q":"Tokarlik stanogida detal ölçamini tekşirişdan oldin qaysi xavfsizlik qoidasi majburiy?","o":["Detalni qölqop bilan sekinlaştiriş","Aylaniş tezligini past bosqiçga ötkaziş","Podruçnikni detalga yaqinlaştiriş","Stanokni öçirib töliq töxtaşini kutiş"],"a":3,"e":"Aylanayotgan detalni ölçaş yoki qöl bilan töxtatiş oğir jarohatga olib keladi."},{"id":21,"cat":"Sanoat texnikasi va yoğoç","q":"Diskli va tarelka şaklidagi kalta zagotovkalar tokarlik stanogida nimaga mahkamlanadi?","o":["Trezubets şpilkasiga","Podruçnik qisqiçiga","Planşayba diskiga","Orqa babka markaziga"],"a":2,"e":"Kalta va keng buyumlar (likopça, qopqoq) şuruplar bilan planşayba diskiga qotiriladi."},{"id":22,"cat":"Sanoat texnikasi va yoğoç","q":"Badiiy yoğoç öymakorligida uçburçak va qirrali çuqurçalardan iborat uslub qanday ataladi?","o":["Ajur teşikli öymakorlik","Haykaltaroşlik öymasi","Geometrik öymakorlik","Qadama inkrustatsiya"],"a":2,"e":"Geometrik öymakorlik piçoq-kosyak yordamida uçburçak va qirrali naqşlar öyib yaratiladi."},{"id":23,"cat":"Sanoat texnikasi va yoğoç","q":"Geometrik yoğoç öymakorligi uçun qaysi daraxt yoğoçi yumşoq va bir jinsli bölgani uçun eng qulay?","o":["Qayrağoç va tut","Jöka va terak","Eman va yonğoq","Şumtol va akatsiya"],"a":1,"e":"Jöka (lipa) va terak yumşoq, tekis tolali bölgani uçun geometrik öymakorlikka juda mos."},{"id":24,"cat":"Sanoat texnikasi va yoğoç","q":"Yoğoç detallarni tirnoqli biriktirişda çiqib turgan qism va unga kiradigan uya nima deyiladi?","o":["Bolt va şayba","Şip va prouşina","Şkant va faska","Kromka va şpon"],"a":1,"e":"Şip (tirnoq) va prouşina (uya) ziç moslaşib yelimlanganda pişiq burçak birikmasi beradi."},{"id":25,"cat":"Sanoat texnikasi va yoğoç","q":"Oddiy bir tirnoqli biriktirişda şip qalinligi detal qalinligining (S) qança qismiga teng olinadi?","o":["0,4 · S atrofida","0,9 · S atrofida","0,1 · S atrofida","0,8 · S atrofida"],"a":0,"e":"Şip va prouşina yon devorlari teng mustahkam bölişi uçun şip qalinligi taxminan 0,4·S olinadi."}];
+      const externalLoaded = Array.isArray(window.QUESTIONS_7) && window.QUESTIONS_7.length > 0;
+      const FULL_BANK = externalLoaded ? window.QUESTIONS_7 : FALLBACK_BANK;
+
+      // DOM elements
+      const homeView = document.getElementById("homeView");
+      const quizView = document.getElementById("quizView");
+      const resultView = document.getElementById("resultView");
+      const bankCountVal = document.getElementById("bankCountVal");
+      const bestScoreVal = document.getElementById("bestScoreVal");
+      const attemptsVal = document.getElementById("attemptsVal");
+      const studentNameInput = document.getElementById("studentNameInput");
+      const topicSelect = document.getElementById("topicSelect");
+      const startQuizBtn = document.getElementById("startQuizBtn");
+      const recordsContainer = document.getElementById("recordsContainer");
+      const clearRecordsBtn = document.getElementById("clearRecordsBtn");
+
+      const qCounterBadge = document.getElementById("qCounterBadge");
+      const liveScoreBadge = document.getElementById("liveScoreBadge");
+      const timerBadge = document.getElementById("timerBadge");
+      const progressFill = document.getElementById("progressFill");
+      const qCatTag = document.getElementById("qCatTag");
+      const qText = document.getElementById("qText");
+      const optionsContainer = document.getElementById("optionsContainer");
+      const explainBox = document.getElementById("explainBox");
+      const hintText = document.getElementById("hintText");
+      const nextBtn = document.getElementById("nextBtn");
+      const quitQuizBtn = document.getElementById("quitQuizBtn");
+
+      const newRecordBanner = document.getElementById("newRecordBanner");
+      const ringFg = document.getElementById("ringFg");
+      const resPct = document.getElementById("resPct");
+      const resFrac = document.getElementById("resFrac");
+      const resTitle = document.getElementById("resTitle");
+      const resSub = document.getElementById("resSub");
+      const retryBtn = document.getElementById("retryBtn");
+      const backHomeBtn = document.getElementById("backHomeBtn");
+      const tabWrongBtn = document.getElementById("tabWrongBtn");
+      const tabAllBtn = document.getElementById("tabAllBtn");
+      const reviewContainer = document.getElementById("reviewContainer");
+
+      const confirmModal = document.getElementById("confirmModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDesc = document.getElementById("modalDesc");
+      const modalCancelBtn = document.getElementById("modalCancelBtn");
+      const modalOkBtn = document.getElementById("modalOkBtn");
+      const snowToggleBtn = document.getElementById("snowToggleBtn");
+
+      // State
+      let currentQuestions = [];
+      let currentIndex = 0;
+      let score = 0;
+      let answered = false;
+      let answersLog = [];
+      let elapsedSeconds = 0;
+      let timerInterval = null;
+      let reviewMode = "wrong";
+      let modalCallback = null;
+
+      // Ko'p qatlamli xavfsiz xotira (localStorage + sessionStorage + tezkor xotira)
+      const memoryStore = {};
+      function safeGetRaw(storageObj, key) {
+        try {
+          return storageObj ? storageObj.getItem(key) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+      function safeSetRaw(storageObj, key, val) {
+        try {
+          if (storageObj) storageObj.setItem(key, val);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+      function parseArraySafe(raw) {
+        if (!raw) return null;
+        try {
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : null;
+        } catch (e) {
+          return null;
+        }
+      }
+      function readJSON(key, fallback) {
+        const candidates = [
+          parseArraySafe(safeGetRaw(window.localStorage, key)),
+          parseArraySafe(safeGetRaw(window.sessionStorage, key)),
+          Array.isArray(memoryStore[key]) ? memoryStore[key] : null
+        ].filter(Boolean);
+
+        if (candidates.length === 0) return fallback;
+        // Eng to'liq ro'yxatni olish va boshqa qatlamlarga ham sinxronlash
+        candidates.sort((a, b) => b.length - a.length);
+        const best = candidates[0];
+        memoryStore[key] = best.slice();
+        const serialized = JSON.stringify(best);
+        safeSetRaw(window.localStorage, key, serialized);
+        safeSetRaw(window.sessionStorage, key, serialized);
+        return best.slice();
+      }
+      function writeJSON(key, val) {
+        const safeVal = Array.isArray(val) ? val.slice() : val;
+        memoryStore[key] = safeVal;
+        const serialized = JSON.stringify(safeVal);
+        safeSetRaw(window.localStorage, key, serialized);
+        safeSetRaw(window.sessionStorage, key, serialized);
+      }
+      function readText(key, fallback) {
+        const v = safeGetRaw(window.localStorage, key) || safeGetRaw(window.sessionStorage, key) || memoryStore[key];
+        return v ? String(v) : fallback;
+      }
+      function writeText(key, val) {
+        const s = String(val);
+        memoryStore[key] = s;
+        safeSetRaw(window.localStorage, key, s);
+        safeSetRaw(window.sessionStorage, key, s);
+      }
+      function pruneRecords(list) {
+        const seen = new Set();
+        const dedup = [];
+        list.forEach((r, idx) => {
+          const sig = r.id || (r.date + "|" + r.score + "|" + r.seconds + "|" + r.name + "|" + idx);
+          if (!seen.has(sig)) {
+            seen.add(sig);
+            dedup.push(r);
+          }
+        });
+        const topBest = dedup.slice().sort((a, b) => (b.score - a.score) || (a.seconds - b.seconds)).slice(0, 15);
+        const recent = dedup.slice(0, 15);
+        const merged = [];
+        const used = new Set();
+        [...recent, ...topBest].forEach(r => {
+          const k = r.id || (r.date + "|" + r.score + "|" + r.seconds + "|" + r.name);
+          if (!used.has(k)) {
+            used.add(k);
+            merged.push(r);
+          }
+        });
+        return merged.slice(0, 30);
+      }
+
+      // Fisher-Yates shuffle
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        return m + ":" + s;
+      }
+
+      function formatDate(ts) {
+        try {
+          const d = new Date(ts);
+          const dd = String(d.getDate()).padStart(2, "0");
+          const mm = String(d.getMonth() + 1).padStart(2, "0");
+          const hh = String(d.getHours()).padStart(2, "0");
+          const mi = String(d.getMinutes()).padStart(2, "0");
+          return dd + "." + mm + "." + d.getFullYear() + " • " + hh + ":" + mi;
+        } catch (e) {
+          return "";
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Populate topics
+      function initHome() {
+        bankCountVal.textContent = FULL_BANK.length;
+        studentNameInput.value = readText(NAME_KEY, "");
+
+        const counts = {};
+        FULL_BANK.forEach(item => {
+          counts[item.cat] = (counts[item.cat] || 0) + 1;
+        });
+        Object.keys(counts).forEach(cat => {
+          const opt = document.createElement("option");
+          opt.value = cat;
+          opt.textContent = cat + " (" + counts[cat] + " ta)";
+          topicSelect.appendChild(opt);
+        });
+
+        renderRecords();
+      }
+
+      function renderRecords() {
+        const records = readJSON(STORAGE_KEY, []);
+        attemptsVal.textContent = records.length;
+
+        if (records.length === 0) {
+          bestScoreVal.textContent = "—";
+          clearRecordsBtn.classList.add("hidden");
+          recordsContainer.innerHTML = '<div class="empty-state">Hali rekordlar yöq. Birinçi testni işlab rekord örnating! ❄️</div>';
+          return;
+        }
+
+        const sorted = records.slice().sort((a, b) => (b.score - a.score) || (a.seconds - b.seconds));
+        const best = sorted[0];
+        bestScoreVal.textContent = best.score + "/" + best.total;
+        clearRecordsBtn.classList.remove("hidden");
+
+        const top = sorted.slice(0, 6);
+        recordsContainer.innerHTML = top.map((r, idx) => {
+          const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : (idx + 1);
+          return (
+            '<div class="record-item">' +
+              '<div class="record-left">' +
+                '<div class="record-rank">' + medal + '</div>' +
+                '<div style="min-width:0;">' +
+                  '<div class="record-name">' + escapeHtml(r.name) + '</div>' +
+                  '<div class="record-meta">' + escapeHtml(r.date) + ' • ⏱ ' + formatTime(r.seconds) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="record-score">' + r.score + '/' + r.total + ' <span style="font-size:11px;color:var(--text-dim);">(' + r.pct + '%)</span></div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function openModal(title, desc, onConfirm) {
+        modalTitle.textContent = title;
+        modalDesc.textContent = desc;
+        modalCallback = onConfirm;
+        confirmModal.classList.remove("hidden");
+      }
+      function closeModal() {
+        confirmModal.classList.add("hidden");
+        modalCallback = null;
+      }
+      modalCancelBtn.addEventListener("click", closeModal);
+      modalOkBtn.addEventListener("click", () => {
+        const cb = modalCallback;
+        closeModal();
+        if (cb) cb();
+      });
+
+      clearRecordsBtn.addEventListener("click", () => {
+        openModal(
+          "Rekordlarni tozalaş",
+          "7-sinf uçun saqlangan barça şaxsiy rekordlarni öçirişni tasdiqlaysizmi?",
+          () => {
+            writeJSON(STORAGE_KEY, []);
+            renderRecords();
+          }
+        );
+      });
+
+      function startQuiz() {
+        const name = studentNameInput.value.trim();
+        if (name) writeText(NAME_KEY, name);
+
+        const selectedCat = topicSelect.value;
+        const pool = selectedCat === "ALL"
+          ? FULL_BANK
+          : FULL_BANK.filter(item => item.cat === selectedCat);
+
+        const picked = shuffle(pool).slice(0, Math.min(QUIZ_SIZE, pool.length));
+        // Har bir savolning variantlarini ham tasodifiy aralaştiriş
+        currentQuestions = picked.map(item => {
+          const pairs = item.o.map((txt, i) => ({ txt, isCorrect: i === item.a }));
+          const mixed = shuffle(pairs);
+          return {
+            id: item.id,
+            cat: item.cat,
+            q: item.q,
+            o: mixed.map(p => p.txt),
+            a: mixed.findIndex(p => p.isCorrect),
+            e: item.e
+          };
+        });
+
+        currentIndex = 0;
+        score = 0;
+        answered = false;
+        answersLog = [];
+        elapsedSeconds = 0;
+
+        if (timerInterval) clearInterval(timerInterval);
+        timerBadge.textContent = "⏱ 00:00";
+        timerInterval = setInterval(() => {
+          elapsedSeconds++;
+          timerBadge.textContent = "⏱ " + formatTime(elapsedSeconds);
+        }, 1000);
+
+        homeView.classList.add("hidden");
+        resultView.classList.add("hidden");
+        quizView.classList.remove("hidden");
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderQuestion() {
+        answered = false;
+        const item = currentQuestions[currentIndex];
+        const total = currentQuestions.length;
+
+        qCounterBadge.textContent = "Savol " + (currentIndex + 1) + " / " + total;
+        liveScoreBadge.textContent = "✅ " + score;
+        progressFill.style.width = ((currentIndex / total) * 100) + "%";
+        qCatTag.textContent = item.cat;
+        qText.textContent = (currentIndex + 1) + ". " + item.q;
+
+        explainBox.classList.add("hidden");
+        explainBox.classList.remove("wrong-exp");
+        nextBtn.classList.add("hidden");
+        hintText.textContent = "Töğri javobni tanlang";
+
+        optionsContainer.innerHTML = "";
+        item.o.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.innerHTML = '<span class="opt-letter">' + LETTERS[idx] + '</span><span>' + escapeHtml(optText) + '</span>';
+          btn.addEventListener("click", () => selectOption(idx));
+          optionsContainer.appendChild(btn);
+        });
+      }
+
+      function selectOption(chosenIdx) {
+        if (answered) return;
+        answered = true;
+
+        const item = currentQuestions[currentIndex];
+        const isCorrect = chosenIdx === item.a;
+        if (isCorrect) score++;
+
+        answersLog.push({
+          q: item.q,
+          cat: item.cat,
+          chosenIdx: chosenIdx,
+          chosenText: item.o[chosenIdx],
+          correctIdx: item.a,
+          correctText: item.o[item.a],
+          isCorrect: isCorrect,
+          e: item.e
+        });
+
+        liveScoreBadge.textContent = "✅ " + score;
+        const btns = optionsContainer.querySelectorAll(".option-btn");
+        btns.forEach((btn, idx) => {
+          btn.disabled = true;
+          if (idx === item.a) {
+            btn.classList.add("correct");
+          } else if (idx === chosenIdx && !isCorrect) {
+            btn.classList.add("wrong");
+          } else {
+            btn.classList.add("muted");
+          }
+        });
+
+        explainBox.innerHTML = (isCorrect ? "✅ <strong>Töğri!</strong> " : "❌ <strong>Xato.</strong> ") + escapeHtml(item.e);
+        if (!isCorrect) explainBox.classList.add("wrong-exp");
+        explainBox.classList.remove("hidden");
+
+        const isLast = currentIndex === currentQuestions.length - 1;
+        nextBtn.textContent = isLast ? "Natijani köriş 🏆" : "Keyingi savol →";
+        nextBtn.classList.remove("hidden");
+        hintText.textContent = isLast ? "Test yakunlandi" : "Davom etiş uçun bosing";
+      }
+
+      function nextQuestion() {
+        if (!answered) return;
+        if (currentIndex < currentQuestions.length - 1) {
+          currentIndex++;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          finishQuiz();
+        }
+      }
+
+      function finishQuiz() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        progressFill.style.width = "100%";
+
+        const total = currentQuestions.length;
+        const pct = Math.round((score / total) * 100);
+        const studentName = studentNameInput.value.trim() || readText(NAME_KEY, "") || "Öquvçi";
+
+        // Rekordni tekşiriş va saqlaş
+        const records = readJSON(STORAGE_KEY, []);
+        const prevBest = records.length > 0 ? Math.max.apply(null, records.map(r => r.score)) : -1;
+        const isNewRecord = score > prevBest && score > 0;
+
+        const nowTs = Date.now();
+        records.unshift({
+          id: String(nowTs) + "-" + Math.random().toString(36).slice(2, 6),
+          ts: nowTs,
+          name: studentName,
+          score: score,
+          total: total,
+          pct: pct,
+          seconds: elapsedSeconds,
+          date: formatDate(nowTs)
+        });
+        writeJSON(STORAGE_KEY, pruneRecords(records));
+
+        // UI
+        quizView.classList.add("hidden");
+        resultView.classList.remove("hidden");
+
+        resPct.textContent = pct + "%";
+        resFrac.textContent = score + " / " + total;
+        const circumference = 377;
+        ringFg.style.strokeDashoffset = String(circumference);
+        requestAnimationFrame(() => {
+          ringFg.style.strokeDashoffset = String(circumference - (circumference * pct) / 100);
+        });
+
+        if (isNewRecord) {
+          newRecordBanner.classList.remove("hidden");
+        } else {
+          newRecordBanner.classList.add("hidden");
+        }
+
+        let msg = "Yana maşq qiling, albatta uddalaysiz! ❄️";
+        if (pct >= 90) msg = "A'lo natija! Haqiqiy bilimdon! 🌟🎄";
+        else if (pct >= 75) msg = "Juda yaxşi natija! Barakalla! ❄️✨";
+        else if (pct >= 55) msg = "Yaxşi harakat! Xato savollarni körib çiqing.";
+
+        resTitle.textContent = msg;
+        resSub.textContent = studentName + " • Sarflangan vaqt: " + formatTime(elapsedSeconds) + " • Xatolar: " + (total - score) + " ta";
+
+        const wrongCount = answersLog.filter(a => !a.isCorrect).length;
+        tabWrongBtn.textContent = "❌ Xato savollar (" + wrongCount + ")";
+        tabAllBtn.textContent = "📋 Barça savollar (" + total + ")";
+
+        reviewMode = "wrong";
+        tabWrongBtn.classList.add("active");
+        tabAllBtn.classList.remove("active");
+        renderReview();
+        renderRecords();
+
+        if (pct >= 70) triggerFestiveBurst();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function renderReview() {
+        const list = reviewMode === "wrong"
+          ? answersLog.filter(a => !a.isCorrect)
+          : answersLog;
+
+        if (list.length === 0) {
+          reviewContainer.innerHTML = '<div class="empty-state" style="color:#6ee7b7;border-color:rgba(16,185,129,0.35);">🎉 Ajoyib! Birorta ham xato qilmadingiz! Barça 20 ta savol töğri topildi! ❄️</div>';
+          return;
+        }
+
+        reviewContainer.innerHTML = list.map((item, i) => {
+          const num = answersLog.indexOf(item) + 1;
+          return (
+            '<div class="review-card ' + (item.isCorrect ? 'is-right' : 'is-wrong') + '">' +
+              '<div style="font-size:11px;font-weight:700;color:var(--gold);margin-bottom:4px;">' + escapeHtml(item.cat) + '</div>' +
+              '<div class="review-q">' + num + '. ' + escapeHtml(item.q) + '</div>' +
+              (!item.isCorrect ? '<div class="review-ans bad">❌ Sizning javobingiz: ' + escapeHtml(item.chosenText) + '</div>' : '') +
+              '<div class="review-ans good">✅ Töğri javob: ' + escapeHtml(item.correctText) + '</div>' +
+              '<div class="review-exp">💡 ' + escapeHtml(item.e) + '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      // Events
+      startQuizBtn.addEventListener("click", startQuiz);
+      nextBtn.addEventListener("click", nextQuestion);
+      retryBtn.addEventListener("click", startQuiz);
+      backHomeBtn.addEventListener("click", () => {
+        resultView.classList.add("hidden");
+        homeView.classList.remove("hidden");
+        renderRecords();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      quitQuizBtn.addEventListener("click", () => {
+        openModal(
+          "Testdan çiqiş",
+          "Joriy test natijasi saqlanmaydi. Boş sahifaga qaytmoqçimisiz?",
+          () => {
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+            quizView.classList.add("hidden");
+            homeView.classList.remove("hidden");
+            renderRecords();
+          }
+        );
+      });
+
+      tabWrongBtn.addEventListener("click", () => {
+        reviewMode = "wrong";
+        tabWrongBtn.classList.add("active");
+        tabAllBtn.classList.remove("active");
+        renderReview();
+      });
+      tabAllBtn.addEventListener("click", () => {
+        reviewMode = "all";
+        tabAllBtn.classList.add("active");
+        tabWrongBtn.classList.remove("active");
+        renderReview();
+      });
+
+      // Keyboard shortcuts (1-4 and Enter)
+      document.addEventListener("keydown", (e) => {
+        if (quizView.classList.contains("hidden") || !confirmModal.classList.contains("hidden")) return;
+        if (!answered && ["1", "2", "3", "4"].includes(e.key)) {
+          selectOption(Number(e.key) - 1);
+        } else if (answered && e.key === "Enter") {
+          nextQuestion();
+        }
+      });
+
+      // ============================================================
+      // Qişki qor va Yangi yil zarrachalari animatsiyasi (Canvas)
+      // ============================================================
+      const canvas = document.getElementById("snowCanvas");
+      const ctx = canvas.getContext("2d");
+      let snowEnabled = true;
+      let flakes = [];
+      let sparkles = [];
+      let rafId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      function initFlakes() {
+        const count = Math.min(75, Math.max(32, Math.floor(window.innerWidth / 16)));
+        flakes = [];
+        for (let i = 0; i < count; i++) {
+          flakes.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.6 + 0.9,
+            vy: Math.random() * 0.85 + 0.35,
+            vx: Math.random() * 0.4 - 0.2,
+            phase: Math.random() * Math.PI * 2,
+            opacity: Math.random() * 0.55 + 0.25
+          });
+        }
+      }
+      initFlakes();
+
+      function triggerFestiveBurst() {
+        const colors = ["#fbbf24", "#38bdf8", "#34d399", "#fb7185", "#ffffff"];
+        for (let i = 0; i < 45; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 4.2 + 1.5;
+          sparkles.push({
+            x: canvas.width / 2,
+            y: Math.min(260, canvas.height * 0.35),
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 1.5,
+            r: Math.random() * 3.2 + 1.6,
+            color: colors[i % colors.length],
+            life: 1
+          });
+        }
+      }
+
+      function drawSnow() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (snowEnabled) {
+          for (let i = 0; i < flakes.length; i++) {
+            const f = flakes[i];
+            f.phase += 0.012;
+            f.y += f.vy;
+            f.x += f.vx + Math.sin(f.phase) * 0.32;
+            if (f.y > canvas.height + 6) {
+              f.y = -6;
+              f.x = Math.random() * canvas.width;
+            }
+            if (f.x > canvas.width + 6) f.x = -6;
+            if (f.x < -6) f.x = canvas.width + 6;
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = "rgba(224, 242, 254, " + f.opacity + ")";
+            ctx.fill();
+          }
+        }
+
+        if (sparkles.length > 0) {
+          for (let i = sparkles.length - 1; i >= 0; i--) {
+            const s = sparkles[i];
+            s.x += s.vx;
+            s.y += s.vy;
+            s.vy += 0.08;
+            s.life -= 0.016;
+            if (s.life <= 0) {
+              sparkles.splice(i, 1);
+              continue;
+            }
+            ctx.globalAlpha = s.life;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = s.color;
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          }
+        }
+        rafId = requestAnimationFrame(drawSnow);
+      }
+      rafId = requestAnimationFrame(drawSnow);
+
+      snowToggleBtn.addEventListener("click", () => {
+        snowEnabled = !snowEnabled;
+        snowToggleBtn.classList.toggle("off", !snowEnabled);
+      });
+
+      initHome();
+      studentNameInput.addEventListener("change", () => {
+        const val = studentNameInput.value.trim();
+        if (val) writeText(NAME_KEY, val);
+      });
+      window.addEventListener("pageshow", () => {
+        renderRecords();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) renderRecords();
+      });
+      window.addEventListener("storage", (ev) => {
+        if (!ev.key || ev.key === STORAGE_KEY || ev.key === NAME_KEY) {
+          renderRecords();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
